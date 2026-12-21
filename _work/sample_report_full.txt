@@ -1,0 +1,1204 @@
+PAGES 38
+
+===== PAGE 1 =====
+I 
+ 
+ 
+ 
+ 
+ 
+LI-FI AS NEXT-GENERATION COMMUNICATION 
+SOLUTION FOR METRO RAIL SYSTEMS 
+ 
+ PROJECT REPORT 
+ 
+ 
+Submitted by 
+ 
+ 
+VATHANA SREE S 
+113324405004 
+ 
+ 
+ 
+In partial fulfilment  for the award of the degree Of 
+MASTER OF ENGINEERING 
+In 
+COMPUTER SCIENCE AND ENGINEERING 
+VELAMMAL INSTITUTE OF TECHNOLOGY 
+CHENNAI 601 204 
+ 
+ANNA UNIVERSITY: CHENNAI 600 025 
+NOVEMBER 2025 
+
+===== PAGE 2 =====
+II 
+BONAFIDE CERTIFICATE 
+Certified 
+That 
+This 
+Project 
+Report 
+“LI-FI 
+AS 
+NEXT-GENERATION 
+COMMUNICATION SOLUTION FOR METRO RAIL SYSTEMS” is the bonafide work 
+of  Vathana Sree S (113324405004) who carried out the Project work under my supervision. 
+        SIGNATURE 
+Dr. VENKADESH .R  M.Tech.,Ph.D                                            
+Head of the Department,                                                                
+Department of CSE, 
+Velammal Institute of Technology,      
+Panchetti - 601204.  
+                                                                                                         
+                                                                    
+                                            
+                                                                          
+       SIGNATURE  
+Mr. J Sathiya Jebasundar
+SUPERVISOR  
+Assistant Professor 
+Department of CSE, 
+Velammal Institute of Technology,  
+Panchetti - 601204. 
+
+===== PAGE 3 =====
+III 
+ 
+LI-FI AS NEXT-GENERATION COMMUNICATION SOLUTION FOR METRO RAIL 
+SYSTEMS 
+ 
+ 
+VIVA-VOCE EXAMINATION 
+ 
+The viva-voce examination of this project work was done as part of the Master’s 
+Degree in Computer Science and Engineering held on 12.11.2025 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+VATHANA SREE.S 
+ 
+ 
+ 
+113324405004 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+INTERNAL EXAMINER 
+   EXTERNAL EXAMINER 
+
+===== PAGE 4 =====
+IV 
+ 
+ACKNOWLEDGEMENT 
+ 
+I am personally indebted to many who had helped me during this project work. 
+Our deepest gratitude to the God Almighty. 
+I am greatly and profoundly thankful to our beloved Chairman Shri. M. V. 
+Muthuramalingam for facilitating me with this opportunity. My sincere thanks 
+to our respected Director Shri. M. V. M. Sasi Kumar who took keen interest in 
+me. I am also thankful to our Advisors Prof. K. Razak, Shri. M. Vasu and our 
+Principal Dr.N.Balaji and Vice Principal Dr.S.Soundararajan for their never-
+ending encouragement which accelerates me towards innovation. 
+I am extremely thankful to our Head of the Department.Dr.R.Venkadesh, 
+Project Coordinator Mr.R.Subramaniyan, Assistant Professor, Computer 
+Science and Engineering for their valuable teachings and suggestions. 
+From the bottom of my heart, I would like to thank my guide Prof.Mr.J.Sathiya 
+Jebasundar.who has been the pillar of this project without whom I would not 
+have been able to complete the project successfully. 
+The Acknowledgement would be incomplete if I would not mention a word of 
+thanks to our Parents, Teaching and Non-Teaching Staffs, Administrative Staffs 
+and Friends who had motivated and lend their support throughout the project. 
+Thank you one and all.
+
+===== PAGE 5 =====
+V 
+ 
+ABSTRACT 
+ 
+The increasing demand for high-speed, reliable, and secure data communication 
+in modern metro rail systems has created the need for alternatives to traditional 
+wireless technologies such as Wi-Fi and cellular networks. These conventional 
+systems often suffer from signal interference, bandwidth congestion, and 
+security limitations when used in high-mobility environments like underground 
+or elevated metro trains. To address these challenges, this report proposes the 
+adoption of Light Fidelity (Li-Fi)—an optical wireless communication 
+technology that transmits data through visible, ultraviolet, or infrared light 
+emitted by LEDs.The proposed Li-Fi-based metro communication architecture 
+integrates a fiber-optic backhaul with a trackside Li-Fi access point, a train-top 
+receiving unit, and an onboard visible light communication (VLC) network. The 
+system employs a combination of advanced modulation and signal-processing 
+techniques including Wavelength Division Multiplexing (WDM), Orthogonal 
+Frequency Division Multiplexing (OFDM), Multiple Input Multiple Output 
+(MIMO), and Adaptive Digital Signal Processing (DSP). These methods 
+collectively enhance data transmission capacity, spectral efficiency, and signal 
+stability, even at high train speeds. 
+The architecture ensures multi-gigabit per second data rates, low latency, and 
+robust connectivity for both passengers and control systems. It also provides 
+enhanced security, since Li-Fi signals are confined to physical spaces and cannot 
+penetrate walls, minimizing the risk of data interception. Additionally, the dual 
+use of LED lighting for both illumination and communication contributes to 
+energy efficiency and cost savings.In conclusion, the proposed Li-Fi 
+communication system offers a next-generation solution for metro rail networks 
+by combining high-speed data transfer, secure communication, and interference-
+free operation. This approach has the potential to revolutionize smart 
+transportation infrastructure, paving the way for intelligent, sustainable, and 
+connected metro systems of the future. 
+
+===== PAGE 6 =====
+VI 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+===== PAGE 7 =====
+VII 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+===== PAGE 8 =====
+VIII 
+ 
+TABLE OF CONTENTS 
+CHAPTER 
+NO 
+TITLE 
+PAGE NO 
+ABSTRACT ENGLISH 
+V 
+ABSTRACT TAMIL 
+VI 
+LIST OF FIGURES 
+IX 
+LIST OF TABLES 
+IX 
+1 
+INTRODUCTION 
+1 
+2 
+LITERATURE SURVEY 
+2 
+3 
+SYSTEM ANALYSIS 
+3.1 EXISTING SYSTEM 
+6 
+4 
+3.2 PROBLEM STATEMENT 
+3.3 PROPOSED SYSTEM 
+REQUIREMENT SPECIFICATION 
+4.1 INTRODUCTION 
+9 
+5 
+SYSTEM DESIGN 
+5.1 ARCHITECTURE DIAGRAM 
+20 
+6 
+SYSTEM IMPLEMENTATION 
+6.1 MODULE IMPLEMENTATION 
+23 
+7 
+6.2 MODULE DESCRIPTION 
+TESTING 
+7.1 TEST PROCEDURES 
+33 
+8 
+7.2 TEST DATA AND OUTPUT 
+7.3 FUNCTIONAL TESTS 
+CONCLUSION AND FUTUREENHANCEMENT 
+35 
+8.1 CONCLUSION 
+
+===== PAGE 9 =====
+IX 
+ 
+ 
+REFERENCES 
+38 
+ 
+ 
+ 
+LIST OF FIGURES 
+ 
+ 
+FIGURE NO 
+TITLE 
+PAGE NO 
+ 
+3.3.1 
+ARCHITETURE 
+13 
+3.5.1 
+DATAFLOW DIAGRAM - I        
+19 
+3.5.2 
+DATAFLOW DIAGRAM - I I    
+21 
+3.5.3 
+DATAFLOW DIAGRAM - III 
+20 
+    3.5.4 
+DATAFLOW DIAGRAM - IV 
+20 
+     3.6.1 
+COLLABRATION  DIAGRAM 
+24 
+ 
+ 
+ 
+LIST OF TABLES 
+ 
+ 
+TABLE NO 
+TABLE 
+PAGE NO 
+4.1 
+Hardware Requirements 
+9 
+4.2 
+Software Requirements 
+9 
+6.1.1 
+List of Modules 
+23 
+
+===== PAGE 10 =====
+10 
+ 
+CHAPTER 1 
+INTRODUCTION 
+ 
+1.1 VISUAL LIGHT COMUNICATION 
+ 
+               Visible Light Communication (VLC) is a technology that sends data 
+wirelessly using the light we can see. It does this by making the light source 
+flicker incredibly fast (modulating its intensity) in a code of ones and zeroes. A 
+special receiver, a photodiode, turns this light code into information people can 
+use. 
+ 
+VLC has major advantages over standard radio-frequency methods. Most 
+importantly, the visible light spectrum is huge—it’s 10,000 times bigger than 
+the crowded radio spectrum and offers vast amounts of free bandwidth. Also, 
+because light is so fast (186,000 miles per second), VLC provides instant 
+communication. To make this ultra-fast data transfer possible without noticeable 
+flickering, VLC systems rely on LEDs, which are semiconductor lights capable 
+of handling the necessary modulation speeds. 
+1.2 INTRODUCTION TO LI-FI 
+ 
+Light Fidelity (Li-Fi) is VLC, visible light communication 
+technology developed by research team at University of Edinburgh, including 
+Professor Haas. Professor Harald Haas authored term. Light Fidelity is modern 
+wireless communication technology that empowers remote transmission of data 
+using LED light. Light Fidelity depends on novel ability of solid-state lighting 
+systems to create 1s and 0s binary code with human-imperceptible LED 
+illumination.  
+Information may be obtained within vicinity of visible light by 
+
+===== PAGE 11 =====
+11 
+ 
+means of electronic gadgets with photo-diode. This means that light bulbs can 
+bring not only light but wireless connection at same time anywhere where LEDs 
+are used. Generally speaking, Wi-Fi plays an efficient role in wireless data 
+coverage within buildings; while using Li-Fi we will provide excellent density 
+data coverage in particular location without any radio interference issues. Li-Fi 
+provides better latency, performance, accessibility and security than Wi-Fi, and 
+under laboratory conditions has even reached extreme speeds greater than 1 
+Gbps. 
+ 
+1.2.1 LI-FI TECHNOLOGY 
+ 
+Li-Fi is a branch of optical wireless communication (OWC) 
+technology that uses light emitted from LEDs to provide network and high-
+speed mobile connectivity in a way similar to Wi-Fi. Estimates of the Li-Fi 
+market’s growth vary widely—analysts predict a compound annual growth rate 
+(CAGR) between 17% and 63% from 2023 to 2030, with its value expected to 
+reach $10.9 billion to $116.96 billion by 2030. 
+Visible light communication (VLC) operates by rapidly turning 
+LED light on and off at speeds too fast for the human eye to detect. Advanced 
+Li-Fi systems support handover, allowing users to move smoothly between 
+access points. Because light waves cannot pass through walls, Li-Fi has a 
+shorter range but offers better security than Wi-Fi. However, it can still function 
+without a direct line of sight since light signals can reflect off walls, mirrors, or 
+other surfaces. 
+Li-Fi is also suitable for environments sensitive to electromagnetic 
+interference, as it doesn’t disrupt such systems. Both Wi-Fi and Li-Fi use the 
+electromagnetic spectrum, but while Wi-Fi relies on radio waves, Li-Fi employs 
+visible, ultraviolet, and infrared light. Researchers have achieved data speeds 
+exceeding 224 Gbit/s, and Li-Fi is projected to be around ten times cheaper than 
+Wi-Fi. 
+
+===== PAGE 12 =====
+12 
+ 
+ 
+Several companies—such as PureLiFi, Signify, Oledcomm, and 
+Terra Ferma—are producing Li-Fi solutions, though Wi-Fi and cellular 
+networks remain dominant in most sectors. The first commercial Li-Fi system 
+debuted at the 2014 Mobile World Congress in Barcelona. 
+Key Features of Li-Fi Technology 
+ 
+1. Light-Based Communication 
+Li-Fi uses light waves—specifically visible, ultraviolet, or infrared light—to 
+transmit data instead of radio waves used in Wi-Fi. The light is emitted from 
+LED (Light-Emitting Diode) sources, which can switch on and off at incredibly 
+high speeds to encode digital data (binary 1s and 0s). These flickers are too fast 
+for the human eye to detect, so normal lighting and data transfer can occur 
+simultaneously. 
+2. High Data Transmission Speed 
+One of Li-Fi’s most remarkable features is its high data rate. Laboratory tests 
+have demonstrated speeds exceeding 224 Gbit/s, much faster than traditional 
+Wi-Fi connections. The high bandwidth available in the visible light spectrum 
+enables the transfer of large amounts of data in a very short time. Theoretical 
+data rates are far greater because light frequencies are 10,000 times higher than 
+radio frequencies. 
+3. Enhanced Security 
+Li-Fi signals cannot penetrate walls or opaque objects. This limits data 
+transmission to a confined physical space, reducing the risk of unauthorized 
+access or signal interception. 
+Unlike Wi-Fi, where signals can pass through walls and be picked up from 
+outside a building, Li-Fi provides localized communication and better protection 
+
+===== PAGE 13 =====
+13 
+ 
+against hacking. 
+4. Electromagnetic Interference-Free 
+Since Li-Fi uses light instead of radio frequencies, it does not cause or suffer 
+from electromagnetic interference (EMI). This makes it ideal for use in 
+hospitals, aircraft cabins, power plants, and military environments, where radio 
+signals might disrupt sensitive equipment. 
+5. Dual Functionality (Lighting + Data Transmission) 
+LEDs used for Li-Fi serve a dual purpose: 
+They provide illumination while simultaneously transmitting data. 
+This allows for energy efficiency and cost savings, as existing lighting 
+infrastructure can be adapted for data communication. 
+6. Limited Range and Line-of-Sight Dependency 
+Li-Fi has a shorter range compared to Wi-Fi because light cannot travel through 
+walls or opaque objects. Direct line-of-sight communication is preferred for the 
+best performance, although reflected light from surfaces (walls, mirrors, 
+ceilings) can still carry data. This characteristic also provides natural spatial 
+confinement, enhancing security. 
+7. High Bandwidth Availability 
+The visible light spectrum is about 10,000 times larger than the radio frequency 
+spectrum, offering much more room for data transmission. This alleviates 
+spectrum congestion, a growing issue with the increasing number of Wi-Fi and 
+cellular devices. 
+8. Energy Efficiency 
+Because Li-Fi uses LED lighting, it is energy-efficient by nature. Data 
+transmission uses only small variations in light intensity, consuming minimal 
+additional power beyond normal illumination needs. This makes it 
+
+===== PAGE 14 =====
+14 
+ 
+environmentally friendly and cost-effective in the long term. 
+9. Seamless Handover Between Access Points 
+Advanced Li-Fi systems support handover—the ability to move between 
+multiple Li-Fi access points without losing connection. This feature enables 
+continuous connectivity in large spaces such as offices, airports, or factories 
+where multiple light sources overlap. 
+10. Cost-Effectiveness 
+Li-Fi is expected to be cheaper than Wi-Fi, with estimates suggesting it could be 
+up to ten times less expensive. The widespread adoption of LED lighting means 
+the infrastructure for Li-Fi is already in place in many environments.  
+Applications of Li-Fi Technology 
+1. Indoor Networking and High-Speed Internet 
+Purpose: 
+To provide high-speed wireless connectivity in homes, offices, and public 
+spaces using LED lighting systems. 
+Use Cases: 
+Smart Homes and Offices: Ceiling LED lights transmit data to devices such as 
+laptops, TVs, or smartphones. 
+Libraries and Museums: Offer silent, interference-free internet access to visitors. 
+Shopping Malls and Airports: Use Li-Fi lamps to deliver fast, secure data 
+connections and localized information services. 
+2. Healthcare and Hospitals 
+Purpose: 
+
+===== PAGE 15 =====
+15 
+ 
+To ensure reliable communication in electromagnetically sensitive environments 
+where Wi-Fi or radio waves can interfere with medical instruments. 
+Use Cases: 
+Operation Theatres and ICUs: Safe data transmission without electromagnetic 
+interference affecting equipment like MRI or ECG machines. 
+Patient Monitoring: Li-Fi-enabled sensors can transmit patient health data 
+securely. 
+Hospital Rooms: Patients can access the internet through Li-Fi lighting without 
+disturbing sensitive devices. 
+3. Aviation and Aerospace 
+Purpose: 
+To replace radio-based communication systems inside aircraft with light-based 
+systems for improved data security and efficiency. 
+Use Cases: 
+In-Flight Entertainment: Cabin lights provide internet access to passengers. 
+Cockpit Communication: Secure data exchange between flight systems without 
+radio interference. 
+Satellite Communication: Optical wireless links for fast, interference-free data 
+transmission in space. 
+4. Underwater Communication 
+Purpose: 
+To enable communication where radio waves cannot propagate effectively—
+underwater environments. 
+
+===== PAGE 16 =====
+16 
+ 
+Use Cases: 
+Submarine Communication: Li-Fi enables data transfer between submarines or 
+with underwater drones. 
+Marine Research: Scientists can use Li-Fi to communicate with underwater 
+sensors and robots. 
+5. Industrial and Manufacturing Automation 
+Purpose: 
+To provide reliable, secure, and interference-free communication in industrial 
+environments with high electromagnetic noise. 
+Use Cases: 
+Smart Factories: Li-Fi links connect robotic systems, sensors, and control units. 
+Hazardous Environments: Safe communication in areas where radio frequency 
+could ignite flammable materials. 
+6. Transportation and Vehicle-to-Vehicle Communication 
+Purpose: 
+To enable vehicle-to-vehicle (V2V) and vehicle-to-infrastructure (V2I) 
+communication using headlights and streetlights. 
+Use Cases: 
+Smart Traffic Management: Streetlights transmit real-time traffic or weather 
+data to vehicles. 
+Autonomous Vehicles: Cars exchange data using their LED headlights and 
+taillights for collision avoidance and coordination. 
+7. Education and Research Institutions 
+
+===== PAGE 17 =====
+17 
+ 
+Purpose: 
+To provide students and researchers with high-speed, secure internet access 
+while reducing electromagnetic interference. 
+Use Cases: 
+Smart Classrooms: LED-based internet systems provide connectivity to multiple 
+devices simultaneously. 
+Research Labs: Secure, interference-free communication for sensitive 
+experiments. 
+ 
+1.3 
+ARCHITECTURE OVERVIEW 
+ 
+The Li-Fi Next-Generation Communication Architecture illustrated in the 
+diagram represents a high-speed optical wireless communication system 
+designed for moving environments such as trains. The system integrates fiber-
+optic backhaul with Li-Fi (Light Fidelity) technology to provide seamless, 
+multi-gigabit connectivity. The architecture is divided into four main 
+components: the Trackside Unit, Train-Top Unit, Onboard Network Server, and 
+Carriage-Level VLC Network. 
+ 
+The Trackside Unit (Fiber–Li-Fi Giga Access Point) serves as the main 
+transmitter, converting data from the fiber-optic backbone into high-speed 
+optical signals using an RGB Micro-LED array, microlensing optics, and 
+Wavelength Division Multiplexing (WDM) encoding. These modulated light 
+signals are then directed toward the train. The Train-Top Unit (ATU) acts as the 
+receiver, equipped with photodetector arrays, optical filters, and FPGA-based 
+MIMO decoding modules that demodulate and equalize the incoming Li-Fi 
+signals. It ensures stable communication even when the train is moving at high 
+speeds. 
+
+===== PAGE 18 =====
+18 
+ 
+ 
+Once the signals are decoded, they are processed by the Onboard Network 
+Server, which handles data routing, switching, and temporary storage for 
+efficient onboard data distribution. The final stage, the Carriage-Level Visible 
+Light Communication (VLC) Network, delivers internet access to passengers 
+through ceiling-mounted Li-Fi transceivers. These use OFDM and MIMO 
+techniques to provide secure, multi-gigabit connections to users’ devices within 
+each carriage. 
+ 
+Overall, this architecture employs advanced modulation and processing 
+techniques—WDM, OFDM, MIMO, and adaptive DSP—to achieve high data 
+rates, reliability, and low latency. It enables continuous, secure, and 
+interference-free broadband connectivity for high-speed transportation systems. 
+Multi-Gbps Secure Internet access to end users via a local area network, 
+completing the high-speed communication link between the fiber backbone and 
+the individual passenger. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+===== PAGE 19 =====
+19 
+ 
+Architecture diagram 
+ 
+ 
+Fig 1.3 : Architecture diagram 
+
+===== PAGE 20 =====
+20 
+ 
+CHAPTER 2 
+LITERATURE REVIEW 
+A scholarly , which includes the current knowledge including 
+substantive findings, as well as theoretical and methodological contributions to a 
+particular topic. Literature reviews are secondary sources, and do not report new 
+or original experimental work. Most often associated with academic-oriented 
+literature, such reviews are found in academic journals, and are not to be confused 
+with book reviews that may also appear in the same publication. Literature 
+reviews are a basis for research in nearly every academic field. A narrow-scope 
+literature review may be included as part of a peer-reviewed journal article 
+presenting new research, serving to situate the current study within the body of 
+the relevant literature and to provide context for the reader. In such a case, the 
+review usually precedes the methodology and results sections of the work. 
+2.1  Li-Fi technology based long range free-space communication 
+data transmit system evaluation 
+ 
+The abstract discusses the limitations of Wi-Fi networks (related to power, 
+availability, efficiency, and security) and the danger of radio waves near 
+medical devices. It proposes a line-of-sight communication system using LED 
+technology for high-speed, efficient data transmission of audio data, which is 
+faster than Wi-Fi. The paper is an in-depth study of Light Fidelity (Li-Fi) that 
+uses light as a high-speed transmission medium across a wide spectrum in free 
+space optical communication systems. The proposed model was tested to 
+transmit and receive audio, video, and other data, achieving speeds near the 2 
+GB/s range 
+AUTHOR: Omar Faruq, Kazi Rubaiyat Shahriar Rahman, 
+YEAR: 2023 
+
+===== PAGE 21 =====
+21 
+ 
+ 
+2.2 The Technology of Li-Fi: A Brief Introduction 
+The paper introduces Light Fidelity (LiFi), a Visible Light Communication 
+(VLC) based technology that uses light as a communication medium, replacing 
+traditional wired communication. LiFi was developed to overcome Wi-Fi speed 
+limitations, potentially reaching speeds of up to 14 Gbps. It presents an 
+introduction to LiFi technology, covering its architecture, modulation, 
+performance, and challenges. The paper concludes that LiFi provides a more 
+secure communication method than Wi-Fi and that the two can be used together 
+for more efficient and secure networks 
+AUTHOR : E Ramadhani, G P Mahardika 
+YEAR : 2018 
+2.3 Up-and-Coming 
+Li-Fi 
+technology 
+under 
+Visible 
+Light 
+Communication To transfer the data among multiple users in 
+train 
+The abstract states that the continually increasing traffic demand is stressing the 
+accessible RF spectrum. It positions Wi-Fi as suitable for general wireless 
+exposure in less dense areas and Li-Fi as ideal for high-density wireless data 
+coverage in cramped spaces, such as onboard rail networks, while also helping 
+to eliminate RF interference issues. It highlights that the 5G VLC technology 
+uses the visible light spectrum, offering hundreds of terahertz of license-free 
+bandwidth, high data rates, and inherent security. The paper focuses on a smart 
+way of data transfer to multiple users in a train using Li-Fi under VLC. 
+AUTHOR : B. Anitha Vijayalakshmi, K. Ramkumar, A. Aruna 
+YEAR : 2018 
+ 
+
+===== PAGE 22 =====
+22 
+ 
+2.4 Utility of Li-Fi in Railways  
+This paper introduces Li-Fi as a new wireless technology for connectivity in a 
+limited network environment. The core principle is data transmission using LED 
+light illumination, which is faster than the human eye can follow, replacing radio 
+frequency media used in Wi-Fi. It concentrates on the utility of Li-Fi over Wi-Fi, 
+which is becoming congested. The paper focuses on the application of Li-Fi in 
+Indian Railways to provide Wi-Fi facilities at stations and reduce the need for 
+multiple routers. 
+AUTHOR: Arpit Porwal, Garima Ojha, Geet Kalani 
+YEAR: 2018 
+2.5 A Review of LiFi Technology 
+ 
+This paper reviews Light Fidelity (LiFi), a wireless visible light 
+communication technology, as a solution to the challenges of 5G. It explains the 
+need for LiFi over Wi-Fi due to the radio spectrum's limitations in capacity, 
+availability, efficiency, and security. It describes the working methodology, 
+briefly discusses various modulation techniques (Single Carrier and Multi 
+Carrier), and gives an overview of the evolution of VLC. The paper also 
+describes LiFi applications in different domains to highlight new research areas. 
+AUTHOR: Kanchan Tiwari Swami, Asmita A. Moghe 
+YEAR : 2020 
+ 
+ 
+
+===== PAGE 23 =====
+23 
+ 
+2.6 LiFi - the Path to a New Way of Communication 
+ 
+The paper focuses on research efforts exploring alternative parts of the 
+electromagnetic spectrum to offload network traffic from the overcrowded RF 
+domain. It positions LiFi (related to VLC) as a viable OWC solution that offers 
+advantages in certain indoor situations. The paper summarizes the strengths, 
+weaknesses, implementations, challenges, VLC IEEE standard, and data 
+modulation techniques of VLC and LiFi. Strengths include high speed (up to 
+224 Gbps in lab conditions), high security (light cannot penetrate walls), and the 
+license-free bandwidth of the visible light spectrum 
+AUTHOR: Monica Leba, Simona Riurean, Andreea Ionica 
+ YEAR: 2023 
+2.7 Light Fidelity (Li-Fi) based Indoor Communication. 
+The abstract notes that Wi-Fi and Bluetooth, which use radio waves, 
+require alternatives due to limitations and interference in the RF band. It 
+presents Li-Fi as a viable alternative that uses visible light for very high-speed 
+communication, superior to Wi-Fi in availability, bandwidth, security, and 
+efficiency. The paper proposes an indoor communication system prototype for a 
+single-user scenario using the visible light spectrum for audio data 
+communication. LED and a photoresistor are used as the optical source and 
+receiver. A major drawback is that the system only works when pointed directly 
+at the target. 
+AUTHOR: Md. Alamgir Kabir, Md. Tabil Ahammed, Chinmoy Das, Mehedi 
+Hasan Kaium, Md. Abu Zardar, and Soma Prathibha 
+YEAR: 2022 
+ 
+
+===== PAGE 24 =====
+24 
+ 
+ 
+2.8 Li-Fi Data Transmission Using Visible Light Communication 
+Technology  
+This paper introduces Li-Fi (Light fidelity/optical Wi-Fi) as a crucial alternative 
+to address the challenge of data transfer for radio signals. Li-Fi, a VLC 
+technology, is a novel method for transmitting data using light signals. It is 
+positioned as superior to Wi-Fi by overcoming drawbacks like security 
+concerns, media restrictions, and radio interference. The paper's goal is to 
+examine the effectiveness of VLC-based data transfer, demonstrating a 
+successful audio and text transmission using VLC technology. 
+AUTHOR: Sonam Sirohi, Abhishek Kumar, Pallavi Kumari, Prince Kumar, 
+Jaidyumna Arya 
+ YEAR: 2023 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+===== PAGE 25 =====
+25 
+ 
+CHAPTER 3 
+ 
+SYSTEM ANALYSIS 
+ 
+3.1 FEASIBILITY STUDY 
+ 
+Feasibility study is a process which defines exactly what a project is and 
+what strategic issues need to be considered to assess its feasibility, or likelihood 
+of succeeding. Feasibility studies are useful both when starting a new business, 
+and identifying a new opportunity for an existing business. Ideally, the feasibility 
+study process involves making rational decisions about a number of enduring 
+characteristics of a project, including: 
+ Technical feasibility – do we’ have the technology’? If not, can we get it? 
+ Operational feasibility – do we have the resources to build the system? Will 
+the system be acceptable? Will people use it? 
+ Economic feasibility, technical feasibility, schedule feasibility and 
+operational feasibility - are the benefits greater than the costs? 
+3.2 EXISTING SYSTEM 
+ 
+1. Onboard Wi-Fi (Access Points) 
+Technology & Problem: Access Points (APs) installed inside the car use the 
+same congested 2.4/5 GHz radio frequency (RF) bands as all passenger devices. 
+Consequence: In a crowded car, this leads to massive interference and 
+"jamming," resulting in slow speeds and frequent dropped connections for 
+passengers. 
+Security: Public Wi-Fi networks are vulnerable to hacking and man-in-the-
+middle attacks from other passengers sharing the same network. 
+ 
+2. Cellular (4G/5G) 
+Technology & Problem: Cellular service relies on external signals from cell 
+
+===== PAGE 26 =====
+26 
+ 
+towers or internal "leaky-feeder" repeaters in tunnels. 
+Consequence: The metal body of the train car acts as a "Faraday cage", blocking 
+signals. This results in unstable connectivity, frequent "dead zones" (especially 
+in tunnels), and problematic handoffs between different cellular coverage areas. 
+ 
+3.3 PROPOSED SYSTEM 
+ 
+The proposed Li-Fi communication architecture for metro rail systems is 
+designed to provide continuous, high-speed data connectivity between trackside 
+infrastructure and moving trains. 
+The system consists of four main components: 
+ Trackside Unit (Fiber–Li-Fi Giga Access Point – TX) 
+ Train-Top Unit (Access Terminal Unit – ATU) 
+ Onboard Network Server 
+ Carriage-Level VLC Network 
+The system employs fiber-optic backhaul for data transmission along the railway 
+and uses Li-Fi optical links to transfer data between the trackside and moving 
+trains. This ensures uninterrupted, low-latency, and secure broadband 
+communication for passengers and onboard systems. 
+ 
+3.4 ADVANTAGE 
+ 
+ Ultra-High Data Rates: Multi-Gbps throughput achievable using WDM and 
+MIMO. 
+ High Security: Light-based transmission prevents data leakage outside the 
+train. 
+ No Electromagnetic Interference: Ideal for sensitive environments like control 
+rooms or hospitals. 
+
+===== PAGE 27 =====
+27 
+ 
+ Energy Efficiency: Utilizes existing LED lighting for dual-purpose 
+illumination and data transfer. 
+ Seamless Connectivity: Continuous handover between trackside units ensures 
+uninterrupted service.
+
+===== PAGE 28 =====
+28 
+ 
+CHAPTER 4 
+SYSTEM DESIGN 
+1.1 ACTIVITY DIAGRAM 
+ 
+ 
+User device 
+photodiode cluster 
+ADC 
+OFDM demod 
+MIMO combiner 
+Equalizer/FEC 
+onboard LAN 
+onboard LAN 
+onboard LAN 
+Core network 
+ 
+
+===== PAGE 29 =====
+29 
+ 
+Activity diagram is an important diagram in UML to describe the 
+dynamic aspects of the system. Activity diagram is basically a flowchart to 
+represent the flow from one activity to another activity. The activity can be 
+described as an operation of the system. The control flow is drawn from one 
+operation to another. 
+1.2 COLLABORATION DIAGRAM 
+ 
+ 
+ 
+ 
+ 
+A collaboration diagram, also known as a communication diagram is an 
+illustration of the relationships and interactions among software objects in the 
+Unified Modeling Language (UML). Developers can use these diagrams to 
+portray the dynamic behavior of a particular use case and define the role of each 
+object. 
+
+===== PAGE 30 =====
+30 
+ 
+CHAPTER 5  
+PROJECT MODULES 
+The project consists of Four modules. They are as follows, 
+a. Trackside Unit (Fiber–Li-Fi Giga Access Point – TX) 
+b. Train-Top Unit (Access Terminal Unit – ATU) 
+c. Onboard Network Server 
+d. Carriage-Level VLC Network 
+ 
+5.1 Trackside Unit(Fiber- Li-Fi Giga Access Point Tx) 
+ 
+The Trackside Unit is responsible for converting high-speed data from the fiber 
+optic backbone into optical Li-Fi signals. 
+Key Components: 
+Fiber Optic Backbone: Provides the primary high-capacity data connection 
+along the metro route. 
+High-Speed Data Switch: Manages routing and distributes data to multiple Li-
+Fi transmitters. 
+RGB Micro-LED Array: Converts electrical data signals into optical signals 
+using high-speed LED modulation. 
+Microlens Arrays: Focus and direct the optical beams toward the moving train 
+for precise alignment. 
+WDM Encoder: Implements Wavelength Division Multiplexing, allowing 
+multiple wavelengths (colors of light) to carry different data channels 
+simultaneously. 
+Function: 
+This module acts as the transmitting station, sending high-speed modulated 
+light signals to the train’s receiving unit using multiple wavelengths and data 
+channels. 
+
+===== PAGE 31 =====
+31 
+ 
+ 
+5.2 Train Top Unit(Access Terminal Unit – ATU) 
+ 
+The Train-Top Unit is the receiver of the optical Li-Fi signals transmitted by 
+the Trackside Unit. 
+Key Components: 
+ Photodetector Array (MIMO RX): Captures the optical signals using multiple 
+receivers for enhanced reliability. 
+ Optical Filters: Separate the received WDM channels for parallel data 
+decoding. 
+ FPGA-Based MIMO Decoder: Utilizes Multiple Input Multiple Output 
+(MIMO) to process multiple data streams simultaneously. 
+ OFDM Demodulator: Decodes the data transmitted over multiple subcarriers 
+using Orthogonal Frequency Division Multiplexing. 
+ Adaptive DSP Equalizer: Dynamically compensates for signal distortion due to 
+train motion, vibration, or environmental interference. 
+Function: 
+This module ensures stable and error-free signal reception, even at high speeds. 
+It converts the optical signals into digital data for onboard distribution. 
+ 
+5.3 Onboard Network Server 
+The Onboard Network Server functions as the central communication hub within 
+the train. 
+Key Components: 
+Data Routing and Switching Unit: Manages data flow between the external Li-Fi 
+network and internal passenger systems. 
+Onboard Storage System: Caches frequently accessed data to reduce latency and 
+bandwidth load. 
+Function: 
+This module ensures continuous data availability, content management, and 
+
+===== PAGE 32 =====
+32 
+ 
+connection handover between trackside access points as the train moves 
+along  the  train 
+ 
+5.4 Carriage Level VLC Network 
+ 
+Within each carriage, a Visible Light Communication (VLC) network provides 
+end-user connectivity. 
+Key Components: 
+VLC Transceiver Modules: Installed in LED lighting fixtures to transmit Li-Fi 
+signals throughout the carriage. 
+OFDM/MIMO Processing Unit: Maintains multi-user connectivity and high 
+throughput for all passengers. 
+Local Area Network (LAN) Interface: Connects passengers’ devices (laptops, 
+smartphones, etc.) to the onboard network. 
+Function: 
+This module delivers multi-Gbps internet access to passengers via LED 
+lights, ensuring low latency and secure data transfer. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+===== PAGE 33 =====
+33 
+ 
+ 
+CHAPTER 6  
+SYSTEM REQUIREMENTS 
+6.1 Introduction 
+This chapter involves the technology used, the hardware requirements 
+and the software requirements for the project. 
+ 
+6.2 Requirements 
+ 
+6.2.1 Hardware Requirements 
+ 
+ OEC: Xilinx/Intel FPGA + ARM SoC (e.g., Zynq UltraScale+) with PCIe 
+ADC/DAC modules. 
+ LED driver: high-bandwidth LED drivers (hundreds of MHz bandwidth). 
+ Photodiode front-end: transimpedance amplifiers with >200 MHz BW. 
+ Filters: thin-film optical filters for WDM separation. 
+ Power: redundant DC power with UPS / train power integration. 
+ 
+6.2.2 Software Requirements 
+ 
+ 
+ 
+ PGA bitstream: OFDM PHY, MIMO routines, DMA to host. 
+ Embedded Linux on SoC: OEC control plane, security stack, API 
+endpoints. 
+ DSP libs: fixed-point optimized lib for adaptive LMS, FFT/IFFT, LDPC. 
+ Monitoring dashboard: web UI, telemetry ingestion (Prometheus/Grafana). 
+ 
+
+===== PAGE 34 =====
+34 
+ 
+ 
+6.3 Server-Side Script 
+ 
+FPGA bitstream (hardware accelerated PHY) 
+Implementations: 
+OFDM 
+mod/demod 
+(FFT/IFFT), 
+cyclic 
+prefix 
+insertion/removal, pilot insertion, subcarrier mapping, per-subcarrier equalizer 
+primitives, MIMO precoder/decoder blocks, LDPC/Polar FEC accelerators, 
+DMA engines. 
+ 
+Real-time scheduling for low-latency pipeline and deterministic buffering. 
+Embedded OS & Control (ARM on SoC) 
+Embedded Linux (Yocto-based custom image) running control-plane, device 
+drivers, management APIs. 
+Components: network stack, TLS/DTLS libraries, 802.1X supplicant (if 
+required), telemetry agent (Prometheus node exporter or custom), config agent 
+(NETCONF/RESTCONF). 
+DSP Libraries & Algorithms 
+Fixed-point optimized libraries for: FFT/IFFT (size tunable), adaptive 
+LMS/MMSE equalizers, channel estimation, MIMO SVD/ZF, adaptive bit 
+loading, AGC, AGC lock. 
+FEC: LDPC encoder/decoder or Polar codes with configurable code rates (1/2, 
+2/3, 3/4). 
+Link adaptation: scheduler that sets per-subcarrier QAM (QPSK → 4096-QAM 
+depending on SNR) and MIMO spatial streams. 
+ 
+Monitoring & Management 
+Telemetry: Prometheus exporters on OEC, Grafana dashboards for SNR/BER, 
+per-channel throughput, temperature, power. 
+Remote firmware update: secure image update (signed images) + A/B 
+partitioning for rollback. 
+
+===== PAGE 35 =====
+35 
+ 
+Security: TLS 1.3, AES-GCM crypto offload (if available), audit logs. 
+APIs & Higher layers 
+RESTCONF/NETCONF for orchestration; gNMI optional for telemetry. 
+Local web UI for diagnostics. 
+Integration adapters to train control systems (strictly separated VLANs). 
+ 
+6.4 Programming Language 
+ 
+ 
+Python: Python is a high-level, general-purpose programming language. Its 
+design philosophy emphasizes code readability with the use of significant 
+indentation. Its support multiple programming paradigms, including structured 
+(particular procedural), object-oriented and functional programming. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+===== PAGE 36 =====
+36 
+ 
+                                             CHAPTER 7 
+                                               CONCLUDING REMARKS 
+ 
+7.1 CONCLUSION 
+ 
+ 
+The implementation of Li-Fi technology as a communication solution for metro 
+rail systems represents a major advancement in modern transportation 
+infrastructure. By leveraging visible light communication (VLC) instead of 
+traditional radio frequency (RF) transmission, Li-Fi provides a high-speed, 
+secure, and interference-free method for data exchange between trains, 
+passengers, and control systems. The proposed system integrates fiber-optic 
+backhaul networks with Li-Fi access points and onboard VLC networks, 
+ensuring a seamless flow of high-bandwidth data throughout the entire metro 
+system. 
+ 
+One of the most significant advantages of this proposed architecture lies in the 
+use of advanced modulation and signal processing techniques — namely, 
+Wavelength Division Multiplexing (WDM), Orthogonal Frequency Division 
+Multiplexing (OFDM), Multiple Input Multiple Output (MIMO), and Adaptive 
+Digital Signal Processing (DSP). Together, these technologies enhance the 
+system’s data handling capacity, reduce signal interference, and maintain stable 
+connectivity even at high train speeds. WDM enables the transmission of 
+multiple data streams through different light wavelengths, significantly 
+increasing total bandwidth. OFDM improves spectral efficiency and mitigates 
+channel distortion, while MIMO allows simultaneous data transfer through 
+multiple transmitter-receiver pairs, maximizing throughput. Additionally, 
+Adaptive DSP ensures that signal quality remains consistent by dynamically 
+correcting errors and adjusting modulation parameters in real-time, which is 
+crucial in high-mobility environments like metro trains. 
+
+===== PAGE 37 =====
+37 
+ 
+ 
+Beyond speed and reliability, the Li-Fi system enhances security and energy 
+efficiency. Since light cannot penetrate opaque barriers, communication remains 
+confined to specific physical spaces, greatly reducing the risk of eavesdropping 
+or unauthorized access. The dual functionality of LEDs—serving both as 
+illumination and data transmitters—also makes this solution highly energy-
+efficient and cost-effective. Furthermore, because Li-Fi operates without 
+electromagnetic interference, it is ideal for use near sensitive electronics and 
+control equipment found in modern rail systems. 
+ 
+In essence, the proposed Li-Fi-based metro communication network offers a 
+transformative alternative to conventional wireless technologies. It not only 
+provides multi-Gbps connectivity to passengers but also facilitates real-time 
+communication for operational control, safety monitoring, and system 
+diagnostics. By combining optical communication with intelligent modulation 
+techniques, this architecture sets the foundation for future-ready, smart, and 
+sustainable metro systems capable of supporting the growing demands of urban 
+mobility.
+
+===== PAGE 38 =====
+38 
+ 
+REFERENCES 
+ 
+[1] Haas, H., Yin, L., Wang, Y., & Chen, C. (2016). What is LiFi? Journal of Lightwave 
+Technology, 34(6), 1533-1544.  
+ 
+[2] Leba, M., Riurean, S., & Ionica, A. (Year not explicitly cited on main document page, refer to 
+original publication) Li-Fi – The Path to a New Way of Communication. (Source: Monica 
+Leba, Simona Riurean, Andreea Ionica - Full Content)  
+ 
+[3] Ramadhani, E., & Mahardika, G. P. (2018). The Technology of LiFi: A Brief Introduction. 
+IOP Conference Series: Materials Science and Engineering, 325(1), 012013.  
+ 
+[4] Sirohi, S., Kumar, A., Kumari, P., Kumar, P., & Arya, J. (2023). Li-Fi Data Transmission 
+Using Visible Light Communication Technology. 2023 3rd International Conference on 
+Advancement in Electronics & Communication Engineering (AECE).  
+ 
+[5] Swami, K. T., & Moghe, A. A. (2020). A Review of LiFi Technology. 5th IEEE International 
+Conference on Recent Advances and Innovations in Engineering (ICRAIE 2020). 
+ 
+[6] Vijayalakshmi, B. A., Ramkumar, K., & Aruna, A. (2018). Up-and-Coming Li-Fi technology 
+under Visible Light Communication To transfer the data among multiple users in train. 
+International Journal of Pure and Applied Mathematics, 119(16), 1587-1598.  
+ 
+[7] Porwal, A., Ojha, G., & Kalani, G. (2018). Utility of Li-Fi in Railways. Proceedings on 
+International Conference on Emerging Trends in Expert Applications & Security (ICETEAS), 
+37-42.  
+ 
+[8] Kabir, M. A., Ahammed, M. T., et al. (2022). Light Fidelity (Li-Fi) based Indoor 
+Communication System. 2022 International Conference on Advances in Computing, 
+Communication and Applied Informatics (ACCAI). 
+ 
+[9] Faruq, O., et al. (2023). Li-Fi technology based long range free-space communication data 
+transmit system evaluation. International Review of Applied Sciences and Engineering, 14(3), 
+413-425.  
+ 
+[10] Sree, S. V. (2025). Li-Fi as Next-Generation Communication Solution for Metro Rail Systems 
+(Project Phase I Presentation).  
+ 
+[11] Dimitrov, S., & Haas, H. (2015). Principles of LED Light Communications: Towards 
+Networked Li-Fi. Cambridge University Press.  
+ 
+[12] Cossu, G., Khalid, A. M., Choudhury, P., Corsini, R., & Ciaramella, E. (2012). 3.4 Gbit/s 
+visible optical wireless transmission based on RGB LED. Optics Express, 20(26), B501-B506 
+ 
+ 
+ 
+ 

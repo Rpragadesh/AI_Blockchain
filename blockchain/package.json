@@ -1,0 +1,17 @@
+{
+  "name": "model-fingerprint-registry-chain",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Hardhat local chain and ModelFingerprintRegistry contract for the AI behavioral fingerprint project",
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "node": "hardhat node",
+    "deploy:local": "hardhat run scripts/deploy.js --network localhost",
+    "register:baseline": "hardhat run scripts/register-baseline.js --network localhost"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "5.0.0",
+    "hardhat": "2.29.1"
+  }
+}

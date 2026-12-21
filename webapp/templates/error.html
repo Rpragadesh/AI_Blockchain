@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block page_eyebrow %}Error {{ code }}{% endblock %}
+{% block page_title %}{{ title }}{% endblock %}
+{% block page_subtitle %}The application could not complete this request{% endblock %}
+{% block content %}
+<section class="panel">
+  <div class="error-screen">
+    <div class="error-code">{{ code }}</div>
+    <h2>{{ title }}</h2>
+    <p>{{ message }}</p>
+    <div class="d-flex flex-wrap gap-2 justify-content-center">
+      <a class="btn btn-brand" href="{{ url_for('main.dashboard') }}">Back to dashboard</a>
+      <a class="btn btn-outline-secondary" href="{{ url_for('main.candidates') }}">Candidates</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

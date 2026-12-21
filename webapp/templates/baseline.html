@@ -1,0 +1,265 @@
+{% extends "base.html" %}
+{% block title %}Trusted Baseline{% endblock %}
+{% block page_eyebrow %}Model management{% endblock %}
+{% block page_title %}Trusted baseline model{% endblock %}
+{% block page_subtitle %}The reference behavior against which every candidate is evaluated{% endblock %}
+{% block page_actions %}
+  <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('main.baseline_fingerprint_download') }}">Download fingerprint</a>
+  <a class="btn btn-sm btn-brand" href="{{ url_for('main.candidates') }}">Analyze candidate</a>
+{% endblock %}
+
+{% block content %}
+{% set chain_status = chain.status %}
+<section class="row g-3">
+  <div class="col-xl-8">
+    <div class="panel h-100">
+      <div class="panel-header">
+        <div>
+          <div class="d-flex flex-wrap align-items-center gap-2">
+            <h3 class="panel-title mb-0">{{ baseline.display_name }}</h3>
+            {% if baseline.ready %}
+              <span class="badge status-badge text-bg-success">Trusted baseline ready</span>
+            {% else %}
+              <span class="badge status-badge text-bg-danger">Not ready</span>
+            {% endif %}
+          </div>
+          <p class="panel-subtitle mt-1">Model ID: <code>{{ baseline.model_id }}</code></p>
+        </div>
+        <span class="badge status-badge text-bg-light">Local artifact integrity checked</span>
+      </div>
+
+      {% if baseline.ready %}
+      <div class="row g-3">
+        <div class="col-md-6">
+          <div class="mini-stat">
+            <span class="mini-label">Artifact SHA-256</span>
+            <div class="hash-row">
+              <code class="hash" title="{{ baseline.artifact_sha256 }}">{{ baseline.artifact_sha256|short_hash(16) }}</code>
+              <button class="btn btn-xs btn-outline-secondary" type="button" data-copy="{{ baseline.artifact_sha256 }}">Copy</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="mini-stat">
+            <span class="mini-label">Fingerprint SHA-256</span>
+            <div class="hash-row">
+              <code class="hash" title="{{ baseline.fingerprint_hash }}">{{ baseline.fingerprint_hash|short_hash(16) }}</code>
+              <button class="btn btn-xs btn-outline-secondary" type="button" data-copy="{{ baseline.fingerprint_hash }}">Copy</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-responsive mt-3">
+        <table class="table table-modern mb-0">
+          <tbody>
+            <tr><th scope="row">Algorithm</th><td>{{ baseline.algorithm }}</td></tr>
+            <tr><th scope="row">Trained at</th><td>{{ baseline.trained_at|datetime }}</td></tr>
+            <tr><th scope="row">Random seed</th><td>{{ metadata.random_state }}</td></tr>
+            <tr><th scope="row">Reference dataset</th><td>{{ baseline.reference.dataset_id if baseline.reference else '—' }} · {{ baseline.reference.n_samples if baseline.reference else '—' }} samples</td></tr>
+            <tr><th scope="row">Preprocessing</th><td><code>{{ metadata.preprocessing_version }}</code></td></tr>
+            <tr><th scope="row">Fingerprint schema</th><td><code>{{ metadata.fingerprint.schema if metadata.fingerprint else settings.fingerprint_schema_version }}</code></td></tr>
+            <tr><th scope="row">Candidate artifacts</th><td>{{ baseline.candidate_count }} registered in a separate directory</td></tr>
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <div class="alert alert-danger">{{ baseline.error or 'Baseline is not initialized.' }}</div>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="col-xl-4">
+    <div class="panel h-100">
+      <div class="panel-header">
+        <div>
+          <h3 class="panel-title">Reference dataset integrity</h3>
+          <p class="panel-subtitle">Fingerprints are only comparable on identical inputs.</p>
+        </div>
+      </div>
+      {% if reference_meta %}
+      <ul class="detail-list">
+        <li><span>Dataset ID</span><strong>{{ reference_meta.dataset_id }}</strong></li>
+        <li><span>Reference rows</span><strong>{{ reference_meta.n_samples }}</strong></li>
+        <li><span>Training rows</span><strong>{{ reference_meta.n_training_samples }}</strong></li>
+        <li><span>Stratified split</span><strong>{{ 'Yes' if reference_meta.stratified else 'No' }}</strong></li>
+        <li><span>Random state</span><strong>{{ reference_meta.random_state }}</strong></li>
+        <li><span>Features</span><strong>{{ reference_meta.n_features }}</strong></li>
+      </ul>
+      <div class="mini-stat mt-2">
+        <span class="mini-label">Reference CSV SHA-256</span>
+        <div class="hash-row">
+          <code class="hash" title="{{ reference_meta.sha256 }}">{{ reference_meta.sha256|short_hash(16) }}</code>
+          <button class="btn btn-xs btn-outline-secondary" type="button" data-copy="{{ reference_meta.sha256 }}">Copy</button>
+        </div>
+      </div>
+      <div class="info-callout mt-3">
+        The fixed 45-row reference set makes comparisons reproducible. It does not
+        cover behavior on inputs outside this set.
+      </div>
+      {% else %}
+      <div class="text-muted">Reference metadata unavailable.</div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<section class="row g-3 mt-1">
+  <div class="col-xl-7">
+    <div class="panel h-100">
+      <div class="panel-header">
+        <div>
+          <h3 class="panel-title">Blockchain anchoring</h3>
+          <p class="panel-subtitle">Only the SHA-256 fingerprint commitment is registered on-chain.</p>
+        </div>
+        <span class="badge status-badge text-bg-{{ chain_status.status|status_class }}">{{ chain_status.status|status_label }}</span>
+      </div>
+
+      {% if chain_status.status != 'available' %}
+        <div class="alert alert-secondary">
+          <strong>Blockchain verification unavailable.</strong> {{ chain_status.error }}
+          Local model comparison remains available, but no on-chain integrity claim is made.
+          <a href="{{ url_for('main.blockchain') }}" class="alert-link">Troubleshooting and status</a>
+        </div>
+      {% endif %}
+
+      <div class="row g-2 mb-3">
+        <div class="col-md-6">
+          <div class="mini-stat">
+            <span class="mini-label">Local baseline fingerprint</span>
+            <code class="hash d-block">{{ baseline.fingerprint_hash|short_hash(20) }}</code>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="mini-stat">
+            <span class="mini-label">On-chain registered hash</span>
+            {% if chain.record and chain.record.fingerprint_hash %}
+              <code class="hash d-block">{{ chain.record.fingerprint_hash|short_hash(20) }}</code>
+            {% else %}
+              <span class="text-muted">Not registered</span>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+
+      {% if chain.record and chain.record.exists %}
+        <div class="d-flex align-items-center gap-2 mb-3">
+          {% if chain.anchor_matches_baseline %}
+            <span class="badge status-badge text-bg-success">Anchor matches local baseline</span>
+          {% else %}
+            <span class="badge status-badge text-bg-danger">Anchor does not match local baseline</span>
+          {% endif %}
+          <span class="text-muted small">Record version {{ chain.record.version }}</span>
+        </div>
+        <ul class="detail-list">
+          <li><span>Registrant</span><strong class="hash">{{ chain.record.registrant }}</strong></li>
+          <li><span>Registered</span><strong>{{ chain.record.registered_at|datetime }}</strong></li>
+          <li><span>Last updated</span><strong>{{ chain.record.updated_at|datetime }}</strong></li>
+          <li><span>Metadata URI</span><strong>{{ chain.record.metadata_uri or '—' }}</strong></li>
+        </ul>
+      {% else %}
+        <div class="empty-state compact">
+          <h4>Baseline not anchored</h4>
+          <p>Register the trusted fingerprint to enable on-chain verification of candidates.</p>
+          <form method="post" action="{{ url_for('main.baseline_register') }}" data-loading>
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="btn btn-success btn-sm" type="submit" {% if chain_status.status != 'available' or not baseline.ready %}disabled{% endif %}>
+              Register trusted baseline on-chain
+            </button>
+          </form>
+          {% if chain_status.status != 'available' %}
+            <div class="small text-muted mt-2">Start the local Hardhat node and deploy the contract first.</div>
+          {% endif %}
+        </div>
+      {% endif %}
+
+      {% if chain_status.status == 'available' and chain.record and chain.record.exists %}
+      <hr class="my-3">
+      <h4 class="subheading">Authorized owner update</h4>
+      <p class="text-muted small mb-2">
+        Only the contract owner can replace a trusted fingerprint. The action requires
+        an audit reason and emits an on-chain event. Registrars cannot overwrite records.
+      </p>
+      <form method="post" action="{{ url_for('main.baseline_update') }}" class="row g-2" data-loading data-confirm="Replace the on-chain trusted fingerprint with the current local baseline?">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="col-md-8">
+          <input class="form-control form-control-sm" name="reason" maxlength="256" minlength="3" required placeholder="Reason for authorized baseline update">
+        </div>
+        <div class="col-md-4 d-grid">
+          <button class="btn btn-outline-warning btn-sm" type="submit" {% if not chain.write_key_configured %}disabled{% endif %}>Update anchored hash</button>
+        </div>
+        {% if not chain.write_key_configured %}
+          <div class="col-12"><div class="small text-muted">BLOCKCHAIN_PRIVATE_KEY is not configured, so writes are disabled.</div></div>
+        {% endif %}
+      </form>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="col-xl-5">
+    <div class="panel h-100">
+      <div class="panel-header">
+        <div>
+          <h3 class="panel-title">Baseline controls</h3>
+          <p class="panel-subtitle">Operations are explicit and never triggered by candidate uploads.</p>
+        </div>
+      </div>
+      <div class="control-block">
+        <h4 class="subheading">Recompute the trusted baseline</h4>
+        <p class="text-muted small">
+          Retraining uses the same fixed training split and seed. It creates a new
+          fingerprint, so a previous on-chain anchor becomes stale until authorized update.
+        </p>
+        <form method="post" action="{{ url_for('main.baseline_retrain') }}" data-loading data-confirm="Retrain the trusted baseline? This replaces the local trusted artifact and fingerprint. Existing on-chain anchors will no longer match until updated by the owner.">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="btn btn-outline-danger btn-sm" type="submit">Retrain trusted baseline</button>
+        </form>
+      </div>
+      <div class="control-block">
+        <h4 class="subheading">Detection thresholds</h4>
+        <ul class="detail-list">
+          <li><span>Min. prediction agreement</span><strong>{{ thresholds.min_prediction_agreement }}%</strong></li>
+          <li><span>Max. mean probability shift</span><strong>{{ thresholds.max_mean_probability_shift }}</strong></li>
+          <li><span>Max. single probability shift</span><strong>{{ thresholds.max_max_probability_shift }}</strong></li>
+          <li><span>Max. accuracy drop</span><strong>{{ thresholds.max_accuracy_drop }}</strong></li>
+        </ul>
+        <p class="small text-muted mt-2 mb-0">Configured through environment variables; see <code>.env.example</code>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% if fingerprint %}
+<section class="panel mt-3">
+  <div class="panel-header">
+    <div>
+      <h3 class="panel-title">Canonical fingerprint document</h3>
+      <p class="panel-subtitle">The SHA-256 is computed over this canonical document. Anyone can reproduce it independently.</p>
+    </div>
+    <span class="badge status-badge text-bg-light">Schema {{ fingerprint.canonical_document.fingerprint_schema }}</span>
+  </div>
+  <div class="row g-3">
+    <div class="col-lg-4">
+      <ul class="detail-list">
+        <li><span>Predictions</span><strong>{{ fingerprint.canonical_document.predictions|length }}</strong></li>
+        <li><span>Probability vectors</span><strong>{{ 'Yes' if fingerprint.canonical_document.probabilities else 'No' }}</strong></li>
+        <li><span>Reference samples</span><strong>{{ fingerprint.canonical_document.reference.n_samples }}</strong></li>
+        <li><span>Accuracy</span><strong>{{ '%.4f'|format(fingerprint.canonical_document.evaluation.accuracy) }}</strong></li>
+        <li><span>F1 (macro)</span><strong>{{ '%.4f'|format(fingerprint.canonical_document.evaluation.f1_macro) }}</strong></li>
+      </ul>
+      <div class="info-callout">
+        A behavioral fingerprint is not necessarily unique to model weights. Two
+        independently trained models can produce the same fingerprint if they behave
+        identically on these reference inputs.
+      </div>
+    </div>
+    <div class="col-lg-8">
+      <details class="json-details">
+        <summary>Show canonical JSON and fingerprint hash</summary>
+        <pre class="code-block">{{ fingerprint|tojson(indent=2) }}</pre>
+      </details>
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

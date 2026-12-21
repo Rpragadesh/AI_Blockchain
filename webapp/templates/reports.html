@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Reports{% endblock %}
+{% block page_eyebrow %}Deliverables{% endblock %}
+{% block page_title %}Reports &amp; exports{% endblock %}
+{% block page_subtitle %}Export audit evidence as JSON, CSV, or a printable PDF{% endblock %}
+{% block page_actions %}
+  <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('main.audits') }}">Audit history</a>
+{% endblock %}
+
+{% block content %}
+<section class="panel">
+  <div class="panel-header">
+    <div>
+      <h3 class="panel-title">Available audit reports</h3>
+      <p class="panel-subtitle">Every report includes hashes, thresholds, anomalies, and the verification result.</p>
+    </div>
+    <span class="badge status-badge text-bg-light">{{ audits|length }} reports</span>
+  </div>
+  {% if audits %}
+  <div class="report-grid">
+    {% for row in audits %}
+    <div class="report-card">
+      <div class="d-flex justify-content-between align-items-start gap-2">
+        <div>
+          <div class="report-candidate">{{ row.candidate_name }}</div>
+          <div class="small text-muted">{{ row.created_at|datetime }}</div>
+        </div>
+        <span class="badge status-badge text-bg-{{ row.assessment|assessment_class }}">{{ row.assessment|assessment_label }}</span>
+      </div>
+      <div class="report-meta">
+        <div><span>Agreement</span><strong>{{ '%.2f'|format(row.agreement) ~ '%' if row.agreement is not none else '—' }}</strong></div>
+        <div><span>Rules fired</span><strong>{{ row.anomaly_count }}</strong></div>
+        <div><span>Chain</span><strong>{{ row.blockchain_status|status_label }}</strong></div>
+      </div>
+      <code class="hash d-block mb-2" title="{{ row.candidate_hash }}">{{ row.candidate_hash|short_hash(14) }}</code>
+      <div class="d-flex flex-wrap gap-2">
+        <a class="btn btn-xs btn-outline-secondary" href="{{ url_for('main.audit_detail', audit_id=row.audit_id) }}">Open</a>
+        <a class="btn btn-xs btn-outline-secondary" href="{{ url_for('main.export_audit', audit_id=row.audit_id, format_name='json') }}">JSON</a>
+        <a class="btn btn-xs btn-outline-secondary" href="{{ url_for('main.export_audit', audit_id=row.audit_id, format_name='csv') }}">CSV</a>
+        <a class="btn btn-xs btn-outline-secondary" href="{{ url_for('main.export_audit', audit_id=row.audit_id, format_name='pdf') }}">PDF</a>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state">
+    <h4>No reports available yet</h4>
+    <p>Run an analysis from the Candidates page. Each completed analysis generates a report you can export as JSON, CSV, or PDF.</p>
+    <a class="btn btn-sm btn-brand" href="{{ url_for('main.candidates') }}">Go to Candidates</a>
+  </div>
+  {% endif %}
+</section>
+
+<section class="panel mt-3">
+  <div class="panel-header"><div><h3 class="panel-title">What is in each report?</h3></div></div>
+  <div class="row g-3">
+    <div class="col-md-6 col-xl-3"><div class="report-field"><strong>Identity</strong><p>Model ID, candidate ID, artifact hashes, timestamps, report schema.</p></div></div>
+    <div class="col-md-6 col-xl-3"><div class="report-field"><strong>Behavior</strong><p>Prediction agreement, mismatches, probability divergence, metric deltas.</p></div></div>
+    <div class="col-md-6 col-xl-3"><div class="report-field"><strong>Findings</strong><p>Rule violations with observed values, thresholds, and severity.</p></div></div>
+    <div class="col-md-6 col-xl-3"><div class="report-field"><strong>Verification</strong><p>On-chain hook status, registered hash, registration transaction, assessment.</p></div></div>
+  </div>
+  <div class="info-callout mt-3">
+    Full model artifacts and reference data remain off-chain. Only the trusted
+    fingerprint hash and minimal metadata are registered in the smart contract.
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,271 @@
+{% extends "base.html" %}
+{% block title %}Blockchain Anchor{% endblock %}
+{% block page_eyebrow %}Integrity anchor{% endblock %}
+{% block page_title %}Blockchain verification{% endblock %}
+{% block page_subtitle %}ModelFingerprintRegistry on a local Hardhat development chain{% endblock %}
+{% block page_actions %}
+  <form method="post" action="{{ url_for('main.blockchain_refresh') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button class="btn btn-sm btn-outline-secondary" type="submit">Refresh status</button>
+  </form>
+  <a class="btn btn-sm btn-brand" href="{{ url_for('main.candidates') }}">Analyze candidate</a>
+{% endblock %}
+
+{% block content %}
+{% set status = chain.status %}
+{% set record = chain.record %}
+<section class="panel">
+  <div class="panel-header">
+    <div>
+      <div class="d-flex flex-wrap align-items-center gap-2">
+        <h3 class="panel-title mb-0">Registry connectivity</h3>
+        <span class="badge status-badge text-bg-{{ status.status|status_class }}">{{ status.status|status_label }}</span>
+        {% if status.is_local_development_chain %}<span class="badge status-badge text-bg-warning">Local development chain</span>{% endif %}
+      </div>
+      <p class="panel-subtitle mt-1">Read-only verification remains available even if writes are disabled.</p>
+    </div>
+  </div>
+
+  {% if status.status != 'available' %}
+    <div class="alert alert-warning">
+      <strong>Blockchain unavailable.</strong> {{ status.error }}
+    </div>
+    <div class="troubleshoot-grid">
+      <div><span>1</span><p>Start the local chain: <code>npx hardhat node</code> from <code>blockchain/</code>.</p></div>
+      <div><span>2</span><p>Deploy: <code>npx hardhat run scripts/deploy.js --network localhost</code>.</p></div>
+      <div><span>3</span><p>Set <code>RPC_URL</code> and <code>CHAIN_ID</code> in <code>.env</code> if different.</p></div>
+      <div><span>4</span><p>Register the baseline from this page or with the Hardhat script.</p></div>
+    </div>
+  {% endif %}
+
+  <div class="row g-3 mt-1">
+    <div class="col-md-6 col-xl-3"><div class="mini-stat"><span class="mini-label">RPC endpoint</span><div class="mini-value"><code>{{ chain.rpc_url }}</code></div></div></div>
+    <div class="col-md-6 col-xl-3"><div class="mini-stat"><span class="mini-label">Chain ID</span><div class="mini-value">{{ status.chain_id or '—' }}</div></div></div>
+    <div class="col-md-6 col-xl-3"><div class="mini-stat"><span class="mini-label">Registry models</span><div class="mini-value">{{ status.model_count if status.model_count is not none else '—' }}</div></div></div>
+    <div class="col-md-6 col-xl-3"><div class="mini-stat"><span class="mini-label">Current block</span><div class="mini-value">{{ status.block_number if status.block_number is not none else '—' }}</div></div></div>
+  </div>
+  <div class="row g-3 mt-1">
+    <div class="col-lg-8"><div class="mini-stat"><span class="mini-label">Contract address</span><code class="hash d-block">{{ status.contract_address or 'Not configured' }}</code></div></div>
+    <div class="col-lg-4"><div class="mini-stat"><span class="mini-label">Owner</span><code class="hash d-block">{{ status.owner or '—' }}</code></div></div>
+  </div>
+</section>
+
+<section class="row g-3 mt-1">
+  <div class="col-xl-7">
+    <div class="panel h-100">
+      <div class="panel-header">
+        <div>
+          <h3 class="panel-title">Trusted fingerprint anchor</h3>
+          <p class="panel-subtitle">The blockchain stores the SHA-256 commitment, not the model.</p>
+        </div>
+        {% if record and record.exists %}
+          {% if chain.anchor_matches_baseline %}
+            <span class="badge status-badge text-bg-success">Anchor matches</span>
+          {% else %}
+            <span class="badge status-badge text-bg-danger">Anchor mismatch</span>
+          {% endif %}
+        {% else %}
+          <span class="badge status-badge text-bg-warning">Not registered</span>
+        {% endif %}
+      </div>
+
+      <div class="anchor-compare">
+        <div class="anchor-side">
+          <span class="mini-label">Local trusted baseline</span>
+          <code class="hash-block-value">{{ chain.baseline_fingerprint_hash or 'Baseline unavailable' }}</code>
+        </div>
+        <div class="anchor-arrow">→</div>
+        <div class="anchor-side">
+          <span class="mini-label">On-chain record</span>
+          <code class="hash-block-value">{{ record.fingerprint_hash if record and record.fingerprint_hash else 'No registered record' }}</code>
+        </div>
+      </div>
+
+      {% if record and record.exists %}
+      <ul class="detail-list mt-3">
+        <li><span>Model ID</span><strong><code>{{ chain.model_id }}</code></strong></li>
+        <li><span>Registrant</span><strong class="hash-break">{{ record.registrant }}</strong></li>
+        <li><span>Registered at</span><strong>{{ record.registered_at|datetime }}</strong></li>
+        <li><span>Last updated</span><strong>{{ record.updated_at|datetime }}</strong></li>
+        <li><span>Record version</span><strong>{{ record.version }}</strong></li>
+        <li><span>Metadata URI</span><strong><code>{{ record.metadata_uri or '—' }}</code></strong></li>
+        <li><span>Registration tx</span><strong class="hash-break">{{ chain.registration.transaction_hash if chain.registration else 'Not recorded locally' }}</strong></li>
+      </ul>
+      {% else %}
+      <div class="info-callout mt-3">
+        The trusted baseline has no on-chain record yet. Registering is a write operation
+        and requires an authorized local Hardhat account.
+      </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="col-xl-5">
+    <div class="panel h-100">
+      <div class="panel-header"><div><h3 class="panel-title">Authorized actions</h3><p class="panel-subtitle">Access control is enforced in Solidity.</p></div></div>
+
+      {% if chain.baseline_fingerprint_hash and (not record or not record.exists) %}
+      <div class="control-block">
+        <h4 class="subheading">Register trusted baseline</h4>
+        <p class="text-muted small">Creates a new record. Duplicate registration is rejected by the contract.</p>
+        <form method="post" action="{{ url_for('main.baseline_register') }}" data-loading>
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="btn btn-success btn-sm" type="submit" {% if status.status != 'available' or not chain.write_key_configured %}disabled{% endif %}>Register baseline fingerprint</button>
+        </form>
+        {% if not chain.write_key_configured %}<div class="small text-muted mt-2">Set <code>BLOCKCHAIN_PRIVATE_KEY</code> to enable Python writes.</div>{% endif %}
+      </div>
+      {% endif %}
+
+      {% if record and record.exists %}
+      <div class="control-block">
+        <h4 class="subheading">Authorized owner update</h4>
+        <p class="text-muted small">Only the contract owner may replace the anchored fingerprint. An audit reason is mandatory.</p>
+        <form method="post" action="{{ url_for('main.baseline_update') }}" class="d-grid gap-2" data-loading data-confirm="Replace the trusted on-chain fingerprint? This emits an update event and requires owner authorization.">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <input class="form-control form-control-sm" name="reason" minlength="3" maxlength="256" required placeholder="Reason, e.g. approved retrain 2026-10">
+          <button class="btn btn-outline-warning btn-sm" type="submit" {% if status.status != 'available' or not chain.write_key_configured %}disabled{% endif %}>Update anchored fingerprint</button>
+        </form>
+      </div>
+      {% endif %}
+
+      <div class="control-block mb-0">
+        <h4 class="subheading">What the contract enforces</h4>
+        <ul class="compact-list">
+          <li>Owner and authorized registrars can register.</li>
+          <li>Duplicate model registration is rejected.</li>
+          <li>Only the owner can update a trusted hash.</li>
+          <li>Verification is a read-only view.</li>
+          <li>Registration and update events are emitted.</li>
+        </ul>
+      </div>
+
+      {% if chain.updates %}
+      <div class="control-block mb-0">
+        <h4 class="subheading">Local update history</h4>
+        {% for update in chain.updates %}
+        <div class="update-row">
+          <div class="small fw-semibold">{{ update.reason }}</div>
+          <div class="small text-muted">{{ update.updated_at|datetime }}</div>
+          <code class="hash" title="{{ update.transaction_hash }}">{{ update.transaction_hash|short_hash(12) }}</code>
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<section class="row g-3 mt-1">
+  <div class="col-xl-7">
+    <div class="panel h-100">
+      <div class="panel-header">
+        <div>
+          <h3 class="panel-title">Deployment record</h3>
+          <p class="panel-subtitle">Generated by Hardhat. Addresses and transaction hashes are never fabricated.</p>
+        </div>
+      </div>
+      <ul class="detail-list">
+        <li><span>Network</span><strong>{{ chain.deployment.network or '—' }}</strong></li>
+        <li><span>Chain ID</span><strong>{{ chain.deployment.chain_id or '—' }}</strong></li>
+        <li><span>Contract</span><strong class="hash-break">{{ chain.deployment.address or '—' }}</strong></li>
+        <li><span>Deployer</span><strong class="hash-break">{{ chain.deployment.deployer or '—' }}</strong></li>
+        <li><span>Deployment tx</span><strong class="hash-break">{{ chain.deployment.transaction_hash or '—' }}</strong></li>
+        <li><span>Deployed at</span><strong>{{ chain.deployment.deployed_at|datetime }}</strong></li>
+        <li><span>Deployment file</span><strong><code>{{ chain.deployment.deployment_file }}</code></strong></li>
+        <li><span>Artifact file</span><strong><code>{{ chain.deployment.artifact_file }}</code></strong></li>
+      </ul>
+    </div>
+  </div>
+  <div class="col-xl-5">
+    <div class="panel h-100">
+      <div class="panel-header">
+        <div>
+          <h3 class="panel-title">Independent hash verifier</h3>
+          <p class="panel-subtitle">Recompute SHA-256 over canonical JSON in the browser-facing API.</p>
+        </div>
+      </div>
+      <form id="fingerprintVerifyForm">
+        <label class="form-label" for="verifyDocument">Canonical fingerprint JSON</label>
+        <textarea class="form-control form-control-sm font-monospace mb-2" id="verifyDocument" rows="6" placeholder='{"fingerprint_schema": ...}'></textarea>
+        <label class="form-label" for="verifyHash">Claimed SHA-256 hash</label>
+        <input class="form-control form-control-sm font-monospace mb-2" id="verifyHash" placeholder="64 hex characters" autocomplete="off">
+        <button class="btn btn-outline-secondary btn-sm w-100" type="submit">Recompute and compare</button>
+      </form>
+      <div id="verifyResult" class="mt-3" aria-live="polite"></div>
+      <p class="small text-muted mt-3 mb-0">
+        This endpoint validates reproducibility of the fingerprint commitment. It does
+        not verify that the JSON came from a trusted source.
+      </p>
+    </div>
+  </div>
+</section>
+
+{% if audits %}
+<section class="panel mt-3">
+  <div class="panel-header">
+    <div><h3 class="panel-title">Recent verification results</h3><p class="panel-subtitle">Each analysis re-reads the registered hash.</p></div>
+    <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('main.audits') }}">Full history</a>
+  </div>
+  <div class="table-responsive">
+    <table class="table table-modern mb-0">
+      <thead><tr><th>When</th><th>Candidate</th><th>Assessment</th><th>Chain result</th><th class="text-end">Report</th></tr></thead>
+      <tbody>
+        {% for row in audits %}
+        <tr>
+          <td class="text-muted small text-nowrap">{{ row.created_at|datetime }}</td>
+          <td>{{ row.candidate_name }}</td>
+          <td><span class="badge status-badge text-bg-{{ row.assessment|assessment_class }}">{{ row.assessment|assessment_label }}</span></td>
+          <td><span class="badge status-badge text-bg-{{ row.blockchain_status|status_class }}">{{ row.blockchain_status|status_label }}</span></td>
+          <td class="text-end"><a class="btn btn-xs btn-outline-secondary" href="{{ url_for('main.comparison', audit_id=row.audit_id) }}">View</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endif %}
+
+<section class="panel mt-3">
+  <div class="panel-header"><div><h3 class="panel-title">Important limitation</h3></div></div>
+  <div class="alert alert-secondary mb-0">
+    The local Hardhat chain is a demonstration environment. It is not a public or
+    independently distributed production blockchain, and its records do not have the
+    persistence or decentralization guarantees of a production network. The framework
+    uses blockchain anchoring to verify the integrity of a previously registered
+    fingerprint; it does not rely on blockchain alone to detect model tampering.
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  (function () {
+    const form = document.getElementById('fingerprintVerifyForm');
+    const result = document.getElementById('verifyResult');
+    if (!form) return;
+    form.addEventListener('submit', async function (event) {
+      event.preventDefault();
+      result.innerHTML = '<div class="text-muted small">Computing canonical SHA-256…</div>';
+      const csrf = document.querySelector('meta[name="csrf-token"]').content;
+      try {
+        const response = await fetch('{{ url_for("api.api_verify_fingerprint") }}', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': csrf },
+          body: JSON.stringify({
+            document: document.getElementById('verifyDocument').value,
+            hash: document.getElementById('verifyHash').value
+          })
+        });
+        const data = await response.json();
+        if (!response.ok || !data.ok) throw new Error(data.error || 'Verification failed');
+        const alertClass = data.match ? 'success' : 'danger';
+        const label = data.match ? 'Hashes match' : 'Hashes differ';
+        result.innerHTML = '<div class="alert alert-' + alertClass + ' py-2 mb-0 small"><strong>' +
+          label + '.</strong><br>Recomputed: <code>' + data.recomputed_hash + '</code></div>';
+      } catch (error) {
+        result.innerHTML = '<div class="alert alert-danger py-2 mb-0 small">' + error.message + '</div>';
+      }
+    });
+  })();
+</script>
+{% endblock %}

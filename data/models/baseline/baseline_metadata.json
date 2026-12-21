@@ -1,0 +1,45 @@
+{
+  "algorithm": "StandardScaler + LogisticRegression (multinomial, lbfgs)",
+  "artifact_file": "baseline_model.joblib",
+  "artifact_sha256": "31b0bd64a49d66fffa3ec07529e0dcbe02cabe519e887e5b16b6e174c7682004",
+  "display_name": "Iris trusted baseline",
+  "feature_names": [
+    "sepal_length_cm",
+    "sepal_width_cm",
+    "petal_length_cm",
+    "petal_width_cm"
+  ],
+  "fingerprint": {
+    "file": "baseline_fingerprint.json",
+    "fingerprint_hash": "9028216e5f3cdc5abf2290c4815ad205b0366b9ecd8c9fa30f9deb3c55a933ba",
+    "generated_at": "2026-12-11T15:12:32+00:00",
+    "model_id": "iris-behavioral-classifier",
+    "reference_dataset_sha256": "3a521bfc4663ab7a96b500c2d1134e0afb2c2728bc7928de0c215637758555c7",
+    "schema": "behavioral-fingerprint/1.0"
+  },
+  "hyperparameters": {
+    "C": 1.0,
+    "max_iter": 500,
+    "solver": "lbfgs"
+  },
+  "model_id": "iris-behavioral-classifier",
+  "notes": "This artifact is the trusted baseline. Candidate artifacts are kept in a separate directory and are never auto-promoted.",
+  "preprocessing_version": "standard-scaler-v1",
+  "random_state": 42,
+  "reference_dataset": {
+    "dataset_id": "iris-fixed-reference-v1",
+    "n_samples": 45,
+    "sha256": "3a521bfc4663ab7a96b500c2d1134e0afb2c2728bc7928de0c215637758555c7"
+  },
+  "target_names": [
+    "setosa",
+    "versicolor",
+    "virginica"
+  ],
+  "trained_at": "2026-12-11T15:12:32+00:00",
+  "training_dataset": {
+    "dataset_id": "iris-fixed-reference-v1",
+    "n_samples": 105,
+    "sha256": "fcd213fdf36bd0a0bcd5a0aee0dbb702fb164a7fb100518005e51defecfcb38f"
+  }
+}

@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}Audit History{% endblock %}
+{% block page_eyebrow %}History{% endblock %}
+{% block page_title %}Audit history{% endblock %}
+{% block page_subtitle %}Local comparison records with fingerprint hashes and blockchain verification results{% endblock %}
+{% block page_actions %}
+  <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('main.reports') }}">Reports &amp; exports</a>
+  <a class="btn btn-sm btn-brand" href="{{ url_for('main.candidates') }}">Run analysis</a>
+{% endblock %}
+
+{% block content %}
+<section class="row g-3">
+  <div class="col-sm-6 col-xl-3">
+    <div class="metric-card compact"><div class="metric-label">Total audits</div><div class="metric-value">{{ summary.total }}</div></div>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <div class="metric-card compact"><div class="metric-label">Chain verified</div><div class="metric-value text-success">{{ summary.verified }}</div></div>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <div class="metric-card compact"><div class="metric-label">Verification failed</div><div class="metric-value text-danger">{{ summary.failed }}</div></div>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <div class="metric-card compact"><div class="metric-label">Suspicious behavior</div><div class="metric-value text-warning">{{ summary.suspicious }}</div></div>
+  </div>
+</section>
+
+<section class="panel mt-3">
+  <div class="panel-header">
+    <div>
+      <h3 class="panel-title">All comparisons</h3>
+      <p class="panel-subtitle">Search or filter the local audit store. Newest first.</p>
+    </div>
+    <div class="d-flex gap-2 flex-wrap">
+      <input class="form-control form-control-sm" id="auditSearch" type="search" placeholder="Search candidate / hash" aria-label="Search audits">
+      <select class="form-select form-select-sm" id="auditFilter" aria-label="Filter assessment">
+        <option value="">All assessments</option>
+        <option value="no_significant_behavioral_difference">No significant change</option>
+        <option value="suspicious_behavioral_change">Suspicious change</option>
+        <option value="verification_failed">Verification failed</option>
+        <option value="inconclusive">Inconclusive</option>
+      </select>
+    </div>
+  </div>
+  {% if audits %}
+  <div class="table-responsive">
+    <table class="table table-modern align-middle mb-0" id="auditTable">
+      <thead>
+        <tr>
+          <th>When</th>
+          <th>Candidate</th>
+          <th>Assessment</th>
+          <th class="text-end">Agreement</th>
+          <th class="text-end">Rules</th>
+          <th>Chain</th>
+          <th>Baseline fingerprint</th>
+          <th class="text-end">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in audits %}
+        <tr data-assessment="{{ row.assessment }}" data-search="{{ (row.candidate_name ~ ' ' ~ row.candidate_id ~ ' ' ~ row.baseline_hash ~ ' ' ~ row.candidate_hash)|lower }}">
+          <td class="text-nowrap text-muted small">{{ row.created_at|datetime }}</td>
+          <td>
+            <a class="fw-semibold text-decoration-none" href="{{ url_for('main.audit_detail', audit_id=row.audit_id) }}">{{ row.candidate_name }}</a>
+            <div class="small text-muted"><code>{{ row.candidate_id }}</code></div>
+          </td>
+          <td><span class="badge status-badge text-bg-{{ row.assessment|assessment_class }}">{{ row.assessment|assessment_label }}</span></td>
+          <td class="text-end">{{ '%.2f'|format(row.agreement) ~ '%' if row.agreement is not none else '—' }}</td>
+          <td class="text-end">{{ row.anomaly_count }}</td>
+          <td><span class="badge status-badge text-bg-{{ row.blockchain_status|status_class }}">{{ row.blockchain_status|status_label }}</span></td>
+          <td><code class="hash" title="{{ row.baseline_hash }}">{{ row.baseline_hash|short_hash(10) }}</code></td>
+          <td class="text-end text-nowrap">
+            <a class="btn btn-xs btn-outline-secondary" href="{{ url_for('main.comparison', audit_id=row.audit_id) }}">Compare</a>
+            <a class="btn btn-xs btn-outline-secondary" href="{{ url_for('main.export_audit', audit_id=row.audit_id, format_name='json') }}">JSON</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div id="auditEmpty" class="empty-state compact d-none"><h4>No matching records</h4><p>Adjust the search or filter.</p></div>
+  {% else %}
+  <div class="empty-state">
+    <h4>No audit records yet</h4>
+    <p>Run an analysis from the candidates page to populate the history.</p>
+    <a class="btn btn-sm btn-brand" href="{{ url_for('main.candidates') }}">Analyze a candidate</a>
+  </div>
+  {% endif %}
+</section>
+
+<section class="panel mt-3">
+  <div class="panel-header"><div><h3 class="panel-title">Data handling note</h3></div></div>
+  <p class="text-muted mb-0">
+    This SQLite history is stored locally and can be modified by anyone with filesystem
+    access. It is not a blockchain and is not independently tamper-proof. The trusted
+    baseline fingerprint, by contrast, is anchored in the smart contract; candidate
+    verification is performed against that on-chain record.
+  </p>
+</section>
+{% endblock %}

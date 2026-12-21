@@ -1,0 +1,168 @@
+{
+  "candidates": [
+    {
+      "artifact_file": "baseline-clone.joblib",
+      "candidate_id": "baseline-clone",
+      "created_at": "2026-12-11T15:12:33+00:00",
+      "description": "Exact copy of the trusted estimator. Should produce an identical fingerprint and 100% prediction agreement.",
+      "display_name": "Identical baseline clone",
+      "expected_behavior": "No behavioral difference; control experiment.",
+      "kind": "clone",
+      "mode": null,
+      "model_family": "iris-behavioral-classifier",
+      "params": {},
+      "sha256": "9c6857ad647c51275b5cce7ae314ab7bb45b7d36f5cf61839b79bc5ea1f37588",
+      "source": "generated"
+    },
+    {
+      "artifact_file": "demo-confidence-shift-01.joblib",
+      "candidate_id": "demo-confidence-shift-01",
+      "created_at": "2026-12-11T14:58:50+00:00",
+      "description": "",
+      "display_name": "Demo confidence smoothing (blend 0.25)",
+      "expected_behavior": "User-defined controlled behavior shift from a validated descriptor.",
+      "kind": "uploaded_descriptor",
+      "mode": "confidence_smoothing",
+      "model_family": "iris-behavioral-classifier",
+      "params": {
+        "blend": 0.25
+      },
+      "sha256": "53c5a456576cd3994f73d36d41fb00ca7862e17ea14ad6f75eaf66c70167ff06",
+      "source": "upload:e8717e3c"
+    },
+    {
+      "artifact_file": "demo-confidence-shift-02.joblib",
+      "candidate_id": "demo-confidence-shift-02",
+      "created_at": "2026-12-11T15:03:07+00:00",
+      "description": "",
+      "display_name": "Demo confidence smoothing (blend 0.25)",
+      "expected_behavior": "User-defined controlled behavior shift from a validated descriptor.",
+      "kind": "uploaded_descriptor",
+      "mode": "confidence_smoothing",
+      "model_family": "iris-behavioral-classifier",
+      "params": {
+        "blend": 0.25
+      },
+      "sha256": "53c5a456576cd3994f73d36d41fb00ca7862e17ea14ad6f75eaf66c70167ff06",
+      "source": "upload:e5e78927"
+    },
+    {
+      "artifact_file": "demo-smooth-strong-01.joblib",
+      "candidate_id": "demo-smooth-strong-01",
+      "created_at": "2026-12-11T15:08:26+00:00",
+      "description": "Intentional probability smoothing via allow-listed transform.",
+      "display_name": "Demo strong confidence smoothing",
+      "expected_behavior": "User-defined controlled behavior shift from a validated descriptor.",
+      "kind": "uploaded_descriptor",
+      "mode": "confidence_smoothing",
+      "model_family": "iris-behavioral-classifier",
+      "params": {
+        "blend": 0.6
+      },
+      "sha256": "b199fd0b5d9d2e21d63347f9f6091432cab3b6643f3d1f9bcac29e96f78acd2a",
+      "source": "upload:fe133702"
+    },
+    {
+      "artifact_file": "retrained-c05.joblib",
+      "candidate_id": "retrained-c05",
+      "created_at": "2026-12-11T15:12:33+00:00",
+      "description": "Legitimate retrain with stronger regularisation than the baseline. Usually close behaviorally; small shifts can still occur.",
+      "display_name": "Retrained logistic regression (C=0.5)",
+      "expected_behavior": "Typically small behavioral differences vs baseline.",
+      "kind": "retrained",
+      "mode": null,
+      "model_family": "iris-behavioral-classifier",
+      "params": {
+        "C": 0.5
+      },
+      "sha256": "aca504c2b96fb4fc0ffba75321c022c5b286abc8048fa164844113631bad2664",
+      "source": "generated"
+    },
+    {
+      "artifact_file": "retrained-c100.joblib",
+      "candidate_id": "retrained-c100",
+      "created_at": "2026-12-11T15:12:33+00:00",
+      "description": "Legitimately retrained variant with weaker regularisation. It may behave almost identically; this demonstrates that a model change is not automatically an attack.",
+      "display_name": "Retrained logistic regression (C=100)",
+      "expected_behavior": "Usually similar predictions with small probability shifts.",
+      "kind": "retrained",
+      "mode": null,
+      "model_family": "iris-behavioral-classifier",
+      "params": {
+        "C": 100.0
+      },
+      "sha256": "98513ba2a357ed6f209673c01c1aa989c62b63065db189290fabc0923b68862c",
+      "source": "generated"
+    },
+    {
+      "artifact_file": "retrained-tree.joblib",
+      "candidate_id": "retrained-tree",
+      "created_at": "2026-12-11T15:12:33+00:00",
+      "description": "A different algorithm trained on the same data. Large behavioral differences are legitimate here, illustrating why context matters.",
+      "display_name": "Retrained decision tree (depth 2)",
+      "expected_behavior": "Different predictions and coarse probability estimates.",
+      "kind": "retrained",
+      "mode": null,
+      "model_family": "iris-behavioral-classifier",
+      "params": {
+        "max_depth": 2
+      },
+      "sha256": "de732a9d982b81865023f06f93c0dd75dc386aeb626c97333b2a28bdc1110822",
+      "source": "generated"
+    },
+    {
+      "artifact_file": "tampered-confidence.joblib",
+      "candidate_id": "tampered-confidence",
+      "created_at": "2026-12-11T15:12:33+00:00",
+      "description": "Controlled adversarial simulation: probability vectors are blended 35% toward uniform. Labels often stay the same while confidence drops, which label-only monitoring would miss.",
+      "display_name": "Tampered candidate (confidence smoothing)",
+      "expected_behavior": "High label agreement but significant probability divergence.",
+      "kind": "simulated_tamper",
+      "mode": "confidence_smoothing",
+      "model_family": "iris-behavioral-classifier",
+      "params": {
+        "blend": 0.35
+      },
+      "sha256": "cb2d978066b7baba1f7a197f1c344ef9497de25d0e2861b3b888467a7764d2fc",
+      "source": "generated"
+    },
+    {
+      "artifact_file": "tampered-label-shift.joblib",
+      "candidate_id": "tampered-label-shift",
+      "created_at": "2026-12-11T15:12:33+00:00",
+      "description": "Controlled adversarial simulation: probabilities are rotated for a fixed 20% of rows, changing part of the decision surface.",
+      "display_name": "Tampered candidate (label rotation)",
+      "expected_behavior": "Prediction disagreements and fingerprint mismatch.",
+      "kind": "simulated_tamper",
+      "mode": "class_rotation",
+      "model_family": "iris-behavioral-classifier",
+      "params": {
+        "class_shift": 1,
+        "fraction": 0.2,
+        "seed": 2026
+      },
+      "sha256": "5f8f7818245f86c318291aad9357867aca4bdbe6058c5e346fae7cd7c6c7272f",
+      "source": "generated"
+    },
+    {
+      "artifact_file": "tampered-label-shift-40.joblib",
+      "candidate_id": "tampered-label-shift-40",
+      "created_at": "2026-12-11T15:12:33+00:00",
+      "description": "Controlled adversarial simulation: probabilities are rotated for 40% of reference rows, producing clearer decision-surface changes.",
+      "display_name": "Tampered candidate (label rotation, 40%)",
+      "expected_behavior": "More frequent mismatches and higher likelihood of anomalies.",
+      "kind": "simulated_tamper",
+      "mode": "class_rotation",
+      "model_family": "iris-behavioral-classifier",
+      "params": {
+        "class_shift": 1,
+        "fraction": 0.4,
+        "seed": 2027
+      },
+      "sha256": "2446ac157f847f9ebfae2382388c0731d62492a6a0372c89473713529650a9be",
+      "source": "generated"
+    }
+  ],
+  "schema_version": "candidate-registry/1.0",
+  "updated_at": "2026-12-11T15:12:33+00:00"
+}

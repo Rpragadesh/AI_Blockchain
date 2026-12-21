@@ -1,0 +1,339 @@
+{% extends "base.html" %}
+{% block title %}Comparison {{ audit_id }}{% endblock %}
+{% block page_eyebrow %}Behavioral comparison{% endblock %}
+{% block page_title %}{{ report.candidate.display_name }}{% endblock %}
+{% block page_subtitle %}Baseline vs candidate fingerprint · {{ report.created_at|datetime }}{% endblock %}
+{% block page_actions %}
+  <form method="post" action="{{ url_for('main.analyze') }}" class="d-inline" data-loading>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="candidate_id" value="{{ report.candidate.candidate_id }}">
+    <button class="btn btn-sm btn-brand" type="submit">Re-run analysis</button>
+  </form>
+  <div class="dropdown">
+    <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Export report</button>
+    <ul class="dropdown-menu dropdown-menu-end">
+      <li><a class="dropdown-item" href="{{ url_for('main.export_audit', audit_id=audit_id, format_name='json') }}">Download JSON</a></li>
+      <li><a class="dropdown-item" href="{{ url_for('main.export_audit', audit_id=audit_id, format_name='csv') }}">Download CSV</a></li>
+      <li><a class="dropdown-item" href="{{ url_for('main.export_audit', audit_id=audit_id, format_name='pdf') }}">Download PDF</a></li>
+    </ul>
+  </div>
+  <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('main.audits') }}">Audit history</a>
+{% endblock %}
+
+{% block content %}
+{% set assessment = report.final_assessment %}
+{% set chain = report.blockchain_verification %}
+{% set divergence = comparison.probability_divergence %}
+<section class="assessment-banner assessment-{{ assessment.assessment }}">
+  <div class="assessment-main">
+    <span class="badge status-badge text-bg-{{ assessment.assessment|assessment_class }}">{{ assessment.assessment|assessment_label }}</span>
+    <h2>{{ assessment.headline }}</h2>
+    <p>{{ assessment.explanation }}</p>
+    <div class="assessment-flags">
+      <span class="flag {% if assessment.behavioral_anomaly %}flag-warn{% endif %}">
+        Behavioral anomaly: {{ 'Yes' if assessment.behavioral_anomaly else 'No' }}
+      </span>
+      <span class="flag {% if assessment.blockchain_verified %}flag-ok{% endif %}">
+        Blockchain verified: {{ 'Yes' if assessment.blockchain_verified else 'No' }}
+      </span>
+      <span class="flag">Proof of attack: No</span>
+    </div>
+  </div>
+  <div class="assessment-side">
+    <div class="assessment-score">
+      <span>{{ '%.2f'|format(comparison.agreement.agreement_percentage) }}%</span>
+      <small>prediction agreement</small>
+    </div>
+    <div class="assessment-meta">
+      <div><span>Mismatches</span><strong>{{ comparison.agreement.n_mismatches }} / {{ comparison.agreement.n_samples }}</strong></div>
+      <div><span>Rules fired</span><strong>{{ comparison.anomaly_count }}</strong></div>
+      <div><span>Chain</span><strong>{{ chain.status|status_label }}</strong></div>
+    </div>
+  </div>
+</section>
+
+<div class="disclaimer-strip">
+  <strong>Interpretation guardrail.</strong> {{ assessment.disclaimer }}
+</div>
+
+<section class="row g-3 mt-1">
+  <div class="col-sm-6 col-xl-3">
+    <div class="metric-card">
+      <div class="metric-label">Prediction agreement</div>
+      <div class="metric-value">{{ '%.2f'|format(comparison.agreement.agreement_percentage) }}%</div>
+      <div class="metric-foot">{{ comparison.agreement.n_matches }} matching labels</div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <div class="metric-card">
+      <div class="metric-label">Mean probability shift</div>
+      <div class="metric-value">{{ divergence.mean_total_variation if divergence.available else '—' }}</div>
+      <div class="metric-foot">Total variation, averaged over {{ comparison.agreement.n_samples }} rows</div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <div class="metric-card">
+      <div class="metric-label">Jensen-Shannon divergence</div>
+      <div class="metric-value">{{ divergence.mean_jensen_shannon_bits if divergence.available else '—' }}</div>
+      <div class="metric-foot">Bits, averaged across samples</div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <div class="metric-card">
+      <div class="metric-label">Fingerprint match</div>
+      <div class="metric-value">{{ 'Match' if comparison.fingerprint_match else 'Mismatch' }}</div>
+      <div class="metric-foot">SHA-256 canonical documents</div>
+    </div>
+  </div>
+</section>
+
+<section class="row g-3 mt-1">
+  <div class="col-xl-7">
+    <div class="panel h-100">
+      <div class="panel-header">
+        <div>
+          <h3 class="panel-title">Evaluation metric comparison</h3>
+          <p class="panel-subtitle">Reference-set metrics only. A metric drop is not an attack verdict.</p>
+        </div>
+      </div>
+      <div class="chart-wrap chart-wrap-sm"><canvas id="metricChart" aria-label="Metric comparison chart" role="img"></canvas></div>
+      <div class="table-responsive mt-2">
+        <table class="table table-modern mb-0">
+          <thead><tr><th>Metric</th><th class="text-end">Baseline</th><th class="text-end">Candidate</th><th class="text-end">Delta</th></tr></thead>
+          <tbody>
+            {% for name, values in comparison.metrics.items() %}
+            <tr>
+              <td class="text-capitalize">{{ name.replace('_', ' ') }}</td>
+              <td class="text-end">{{ '%.4f'|format(values.baseline) }}</td>
+              <td class="text-end">{{ '%.4f'|format(values.candidate) }}</td>
+              <td class="text-end {% if values.delta < 0 %}text-danger{% elif values.delta > 0 %}text-success{% endif %}">{{ '%+.4f'|format(values.delta) }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-xl-5">
+    <div class="panel h-100">
+      <div class="panel-header">
+        <div>
+          <h3 class="panel-title">On-chain verification</h3>
+          <p class="panel-subtitle">Read-only contract call; no transaction is created.</p>
+        </div>
+        <span class="badge status-badge text-bg-{{ chain.status|status_class }}">{{ chain.status|status_label }}</span>
+      </div>
+      <div class="hash-stack">
+        <div class="hash-block">
+          <span>Baseline fingerprint</span>
+          <code>{{ comparison.baseline_fingerprint_hash }}</code>
+        </div>
+        <div class="hash-block">
+          <span>Candidate fingerprint</span>
+          <code>{{ comparison.candidate_fingerprint_hash }}</code>
+        </div>
+        <div class="hash-block">
+          <span>Registered on-chain</span>
+          <code>{{ chain.registered_hash or 'Not registered / unavailable' }}</code>
+        </div>
+      </div>
+      {% if chain.error %}
+        <div class="alert alert-{{ 'danger' if chain.status == 'mismatch' else 'secondary' }} mt-3 mb-2">{{ chain.error }}</div>
+      {% endif %}
+      <ul class="detail-list">
+        <li><span>Baseline anchor match</span><strong>{{ 'Yes' if chain.baseline_anchor_match else ('No' if chain.baseline_anchor_match is sameas false else '—') }}</strong></li>
+        <li><span>Verification transaction</span><strong>{{ chain.transaction_hash or 'None (read-only)' }}</strong></li>
+        <li><span>Registration tx</span><strong class="hash-break">{{ chain.registration_transaction_hash or 'Not available' }}</strong></li>
+      </ul>
+      <p class="small text-muted mb-0">{{ chain.transaction_note }}</p>
+      <a class="btn btn-sm btn-outline-secondary mt-3" href="{{ url_for('main.blockchain') }}">Open blockchain status</a>
+    </div>
+  </div>
+</section>
+
+<section class="panel mt-3">
+  <div class="panel-header">
+    <div>
+      <h3 class="panel-title">Detected anomalies and rules</h3>
+      <p class="panel-subtitle">Transparent, configurable rules. Fingerprint mismatch is recorded as evidence, not an attack label.</p>
+    </div>
+    <span class="badge status-badge text-bg-{{ comparison.max_severity|status_class }}">Max severity: {{ comparison.max_severity|status_label }}</span>
+  </div>
+  <div class="table-responsive">
+    <table class="table table-modern align-middle mb-0">
+      <thead><tr><th>Rule</th><th>Severity</th><th>Observed</th><th>Threshold</th><th>Finding</th></tr></thead>
+      <tbody>
+        {% for anomaly in comparison.anomalies %}
+        <tr>
+          <td><code>{{ anomaly.code }}</code></td>
+          <td><span class="badge status-badge text-bg-{{ anomaly.severity|status_class }}">{{ anomaly.severity|status_label }}</span></td>
+          <td>{{ anomaly.value if anomaly.value is not none else '—' }}</td>
+          <td>{{ anomaly.threshold if anomaly.threshold is not none else '—' }}</td>
+          <td class="small">{{ anomaly.message }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="row g-3 mt-1">
+  <div class="col-xl-6">
+    <div class="panel h-100">
+      <div class="panel-header">
+        <div>
+          <h3 class="panel-title">Prediction mismatches</h3>
+          <p class="panel-subtitle">Reference rows where the predicted class differs.</p>
+        </div>
+        <span class="badge status-badge text-bg-light">{{ mismatch_rows|length }}</span>
+      </div>
+      {% if mismatch_rows %}
+      <div class="table-responsive">
+        <table class="table table-modern mb-0">
+          <thead><tr><th>Sample</th><th>Baseline</th><th>Candidate</th><th class="text-end">Candidate confidence</th></tr></thead>
+          <tbody>
+            {% for row in mismatch_rows %}
+            <tr>
+              <td>#{{ row.index }}</td>
+              <td><span class="class-pill class-{{ row.baseline }}">class {{ row.baseline }}</span></td>
+              <td><span class="class-pill class-{{ row.candidate }}">class {{ row.candidate }}</span></td>
+              <td class="text-end">{{ '%.4f'|format(row.candidate_confidence) if row.candidate_confidence is not none else '—' }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+        <div class="empty-state compact"><h4>No label mismatches</h4><p>All reference predictions agree. Probability changes may still be flagged.</p></div>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="col-xl-6">
+    <div class="panel h-100">
+      <div class="panel-header">
+        <div>
+          <h3 class="panel-title">Largest probability shifts</h3>
+          <p class="panel-subtitle">Top five rows by total-variation distance.</p>
+        </div>
+      </div>
+      {% if comparison.largest_probability_shifts %}
+      <div class="table-responsive">
+        <table class="table table-modern mb-0">
+          <thead><tr><th>Sample</th><th>Baseline probability</th><th>Candidate probability</th><th class="text-end">TV</th></tr></thead>
+          <tbody>
+            {% for row in comparison.largest_probability_shifts %}
+            <tr>
+              <td>#{{ row.reference_index }}<div class="small text-muted">{{ row.baseline_prediction }} → {{ row.candidate_prediction }}</div></td>
+              <td><span class="prob-vector">{{ row.baseline_probabilities|join(', ') }}</span></td>
+              <td><span class="prob-vector">{{ row.candidate_probabilities|join(', ') }}</span></td>
+              <td class="text-end">{{ '%.4f'|format(row.total_variation) }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+        <div class="empty-state compact"><h4>No probability differences</h4><p>Probability vectors are identical or unavailable.</p></div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<section class="row g-3 mt-1">
+  <div class="col-xl-8">
+    <div class="panel h-100">
+      <div class="panel-header">
+        <div>
+          <h3 class="panel-title">Fingerprint commitments</h3>
+          <p class="panel-subtitle">Hashes can be reproduced from the canonical document using SHA-256 over canonical JSON.</p>
+        </div>
+      </div>
+      <div class="hash-stack">
+        <div class="hash-block">
+          <span>Baseline artifact SHA-256</span>
+          <code>{{ report.baseline.artifact_sha256 }}</code>
+        </div>
+        <div class="hash-block">
+          <span>Candidate artifact SHA-256</span>
+          <code>{{ report.candidate.artifact_sha256 }}</code>
+        </div>
+        <div class="hash-block">
+          <span>Reference dataset SHA-256</span>
+          <code>{{ report.reference_dataset.sha256 }}</code>
+        </div>
+      </div>
+      <details class="json-details mt-3">
+        <summary>Show candidate canonical fingerprint document</summary>
+        <pre class="code-block">{{ report.fingerprints.candidate|tojson(indent=2) }}</pre>
+      </details>
+    </div>
+  </div>
+  <div class="col-xl-4">
+    <div class="panel h-100">
+      <div class="panel-header">
+        <div>
+          <h3 class="panel-title">Audit trail</h3>
+          <p class="panel-subtitle">Local record plus cryptographic anchors.</p>
+        </div>
+      </div>
+      <ul class="detail-list">
+        <li><span>Audit ID</span><strong class="hash-break">{{ report.audit_id }}</strong></li>
+        <li><span>Created</span><strong>{{ report.created_at|datetime }}</strong></li>
+        <li><span>Candidate ID</span><strong>{{ report.candidate.candidate_id }}</strong></li>
+        <li><span>Fingerprint schema</span><strong>{{ report.reference_dataset.fingerprint_schema }}</strong></li>
+        <li><span>Preprocessing</span><strong>{{ report.reference_dataset.preprocessing_version }}</strong></li>
+        <li><span>Report schema</span><strong>{{ report.report_schema }}</strong></li>
+      </ul>
+      <div class="d-grid gap-2">
+        <a class="btn btn-outline-secondary btn-sm" href="{{ url_for('main.audit_detail', audit_id=audit_id) }}">Open audit record</a>
+        <a class="btn btn-outline-secondary btn-sm" href="{{ url_for('main.export_audit', audit_id=audit_id, format_name='json') }}">Download full JSON</a>
+        <a class="btn btn-outline-secondary btn-sm" href="{{ url_for('main.export_audit', audit_id=audit_id, format_name='pdf') }}">Download PDF</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="panel mt-3">
+  <div class="panel-header">
+    <div>
+      <h3 class="panel-title">Scope and limitations</h3>
+      <p class="panel-subtitle">Stated explicitly so results are not over-claimed.</p>
+    </div>
+  </div>
+  <ul class="limitation-list">
+    {% for item in report.scope_and_limitations %}<li>{{ item }}</li>{% endfor %}
+  </ul>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='vendor/chart.umd.min.js') }}"></script>
+<script>
+  (function () {
+    const canvas = document.getElementById('metricChart');
+    if (!canvas || !window.Chart) return;
+    const raw = {{ chart|tojson }};
+    new Chart(canvas, {
+      type: 'bar',
+      data: {
+        labels: raw.labels,
+        datasets: [
+          { label: 'Baseline', data: raw.baseline, backgroundColor: '#94a3b8', borderRadius: 5, maxBarThickness: 28 },
+          { label: 'Candidate', data: raw.candidate, backgroundColor: '#4f46e5', borderRadius: 5, maxBarThickness: 28 }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { position: 'top', labels: { boxWidth: 10, color: '#475569' } } },
+        scales: {
+          y: { beginAtZero: true, max: 1, grid: { color: 'rgba(148,163,184,0.15)' }, ticks: { color: '#9aa8bc' } },
+          x: { grid: { display: false }, ticks: { color: '#64748b' } }
+        }
+      }
+    });
+  })();
+</script>
+{% endblock %}

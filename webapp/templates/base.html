@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <meta name="description" content="Blockchain-anchored behavioral fingerprint verification for machine learning models">
+  <title>{% block title %}{{ page_title|default('Dashboard') }}{% endblock %} · {{ app_title }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="icon" href="{{ url_for('static', filename='img/favicon.svg') }}" type="image/svg+xml">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true">
+          <path d="M12 2.5 4.5 5.6v5.3c0 4.7 3.2 8.9 7.5 10.6 4.3-1.7 7.5-5.9 7.5-10.6V5.6L12 2.5Z" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M9 11.5h6M9 14.5h4M9.5 8.5h5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-name">{{ app_title }}</div>
+        <div class="brand-sub">Model integrity console</div>
+      </div>
+      <button class="btn sidebar-close" type="button" data-sidebar-close aria-label="Close navigation">
+        <span aria-hidden="true">&times;</span>
+      </button>
+    </div>
+
+    <div class="nav-section-label">Workspace</div>
+    <nav class="side-nav" aria-label="Main navigation">
+      <a class="nav-item {% if active == 'dashboard' %}active{% endif %}" href="{{ url_for('main.dashboard') }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        Dashboard
+      </a>
+      <a class="nav-item {% if active == 'baseline' %}active{% endif %}" href="{{ url_for('main.baseline') }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5c0-1.4 3.6-2.5 8-2.5s8 1.1 8 2.5S16.4 9 12 9 4 7.9 4 6.5Z"/><path d="M4 6.5v11c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5v-11"/><path d="M4 12c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5"/></svg>
+        Trusted baseline
+      </a>
+      <a class="nav-item {% if active == 'candidates' %}active{% endif %}" href="{{ url_for('main.candidates') }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 3h5"/><path d="M10 3v5.2L5.2 17a2.5 2.5 0 0 0 2.1 3.8h9.4a2.5 2.5 0 0 0 2.1-3.8L14 8.2V3"/><path d="M7 15.5h10"/></svg>
+        Candidates
+      </a>
+      <a class="nav-item {% if active == 'audits' %}active{% endif %}" href="{{ url_for('main.audits') }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/></svg>
+        Audit history
+      </a>
+      <a class="nav-item {% if active == 'blockchain' %}active{% endif %}" href="{{ url_for('main.blockchain') }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 13.5a4 4 0 0 0 5.7 0l2.1-2.1a4 4 0 0 0-5.7-5.7l-1.2 1.2"/><path d="M13.5 10.5a4 4 0 0 0-5.7 0l-2.1 2.1a4 4 0 0 0 5.7 5.7l1.2-1.2"/></svg>
+        Blockchain anchor
+      </a>
+      <a class="nav-item {% if active == 'reports' %}active{% endif %}" href="{{ url_for('main.reports') }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.8h8l4 4V21H6z"/><path d="M14 2.8V7h4"/><path d="M9 12h6M9 15.5h6M9 8.5h2"/></svg>
+        Reports
+      </a>
+    </nav>
+
+    <div class="nav-section-label">Reference</div>
+    <nav class="side-nav" aria-label="Reference navigation">
+      <a class="nav-item {% if active == 'about' %}active{% endif %}" href="{{ url_for('main.about') }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r=".9" fill="currentColor" stroke="none"/></svg>
+        Architecture &amp; limits
+      </a>
+    </nav>
+
+    <div class="sidebar-spacer"></div>
+    <div class="chain-mini">
+      <div class="d-flex align-items-center justify-content-between mb-2">
+        <span class="chain-mini-label">Blockchain</span>
+        <span class="chain-dot {% if chain_sidebar.status == 'available' %}online{% else %}offline{% endif %}"></span>
+      </div>
+      {% if chain_sidebar.status == 'available' %}
+        <div class="chain-mini-value">Hardhat local · {{ chain_sidebar.chain_id }}</div>
+        <div class="chain-mini-address" title="{{ chain_sidebar.contract_address }}">{{ chain_sidebar.contract_address|short_hash(8) }}</div>
+      {% else %}
+        <div class="chain-mini-value">Node unavailable</div>
+        <div class="chain-mini-note">Local comparison still works</div>
+      {% endif %}
+      <a class="chain-mini-link" href="{{ url_for('main.blockchain') }}">View anchor status →</a>
+    </div>
+    <div class="sidebar-note">
+      <span class="demo-tag">ME CSE · Demo</span>
+      <p>Behavioral evidence + hash anchoring. Not a proof of malicious intent.</p>
+    </div>
+  </aside>
+
+  <div class="sidebar-backdrop" data-sidebar-close></div>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="d-flex align-items-center gap-3 min-w-0">
+        <button class="btn icon-btn" type="button" data-sidebar-open aria-label="Open navigation">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <div class="min-w-0">
+          <div class="page-eyebrow">{% block page_eyebrow %}Model integrity workspace{% endblock %}</div>
+          <h1 class="page-title">{% block page_title %}Dashboard{% endblock %}</h1>
+          <div class="page-subtitle">{% block page_subtitle %}Behavioral fingerprint monitoring and blockchain verification{% endblock %}</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        {% block page_actions %}{% endblock %}
+        <span class="badge status-badge text-bg-{{ chain_sidebar.status|status_class }}">
+          Chain {{ chain_sidebar.status|status_label }}
+        </span>
+      </div>
+    </header>
+
+    <div class="content">
+      {% if bootstrap_error %}
+      <div class="alert alert-danger d-flex gap-2" role="alert">
+        <strong>Bootstrap problem.</strong>
+        <span>{{ bootstrap_error }}</span>
+      </div>
+      {% endif %}
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <div class="flash-stack" aria-live="polite">
+          {% for category, message in messages %}
+            <div class="alert alert-{{ category if category in ['success','danger','warning','info'] else 'info' }} alert-dismissible fade show shadow-sm" role="alert">
+              {{ message }}
+              <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+          {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+    </div>
+
+        <footer class="app-footer">
+      <span>{{ project_title }}</span>
+      <span>Local demo - {{ current_year }}</span>
+    </footer>
+  </main>
+</div>
+
+<!-- Guidance Chatbot -->
+<button class="chat-fab" id="chatFab" type="button" aria-label="Open AI guidance assistant" aria-expanded="false" aria-controls="chatPanel">
+  <span class="chat-fab-icon" aria-hidden="true">
+    <svg viewBox="0 0 64 64" width="34" height="34" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="catG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#a5b4fc"/><stop offset="100%" stop-color="#67e8f9"/></linearGradient></defs>
+      <path d="M16 20 L10 8 L24 14 Z" fill="url(#catG)"/>
+      <path d="M48 20 L54 8 L40 14 Z" fill="url(#catG)"/>
+      <rect x="12" y="16" width="40" height="34" rx="16" fill="url(#catG)"/>
+      <circle cx="24" cy="30" r="4" fill="#0f1728"/><circle cx="40" cy="30" r="4" fill="#0f1728"/>
+      <circle cx="25.5" cy="28.5" r="1.4" fill="#fff"/><circle cx="41.5" cy="28.5" r="1.4" fill="#fff"/>
+      <path d="M29 38 Q32 41 35 38" stroke="#0f1728" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M32 35 L32 38" stroke="#0f1728" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M10 36h8M10 40h8M46 36h8M46 40h8" stroke="#0f1728" stroke-width="1.4" stroke-linecap="round"/>
+    </svg>
+  </span>
+  <span class="chat-fab-dot"></span>
+</button>
+<section class="chat-panel" id="chatPanel" aria-label="Guidance assistant" aria-hidden="true">
+  <div class="chat-head">
+    <div class="chat-head-left">
+      <div class="chat-head-logo" aria-hidden="true">🐱</div>
+      <div>
+        <div class="chat-title">AI Assistant (Guide)</div>
+        <div class="chat-sub">Fixed answers for key project questions</div>
+      </div>
+    </div>
+    <button class="chat-close" id="chatClose" type="button" aria-label="Close chat">x</button>
+  </div>
+  <div class="chat-body" id="chatBody">
+    <div class="chat-msg bot">Hi! I’m your ModelSentinel AI guide. Pick a key question below or type your own.</div>
+    <div class="chat-quick" id="chatQuick">
+      <button type="button" class="chat-chip" data-q="How do I run this project?">Run project</button>
+      <button type="button" class="chat-chip" data-q="How to analyze a candidate model?">Analyze candidate</button>
+      <button type="button" class="chat-chip" data-q="What does blockchain verification mean?">Blockchain verify</button>
+      <button type="button" class="chat-chip" data-q="How to export reports?">Export reports</button>
+      <button type="button" class="chat-chip" data-q="What does verification failed mean?">Verification failed</button>
+      <button type="button" class="chat-chip" data-q="How to upload a candidate JSON?">Upload JSON</button>
+    </div>
+  </div>
+  <form class="chat-input-row" id="chatForm">
+    <input id="chatInput" class="chat-input" type="text" maxlength="300" placeholder="Ask a question..." autocomplete="off" />
+    <button class="chat-send" type="submit" aria-label="Send">Send</button>
+  </form>
+</section>
+
+<script src="{{ url_for('static', filename='vendor/bootstrap.bundle.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

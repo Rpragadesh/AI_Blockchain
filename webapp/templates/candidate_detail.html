@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% block title %}{{ candidate.display_name }}{% endblock %}
+{% block page_eyebrow %}Candidate detail{% endblock %}
+{% block page_title %}{{ candidate.display_name }}{% endblock %}
+{% block page_subtitle %}<code>{{ candidate.candidate_id }}</code> · {{ candidate.kind|status_label }}{% endblock %}
+{% block page_actions %}
+  <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('main.candidates') }}">Back to candidates</a>
+  <form method="post" action="{{ url_for('main.analyze') }}" data-loading>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="candidate_id" value="{{ candidate.candidate_id }}">
+    <button class="btn btn-sm btn-brand" type="submit">Analyze against baseline</button>
+  </form>
+{% endblock %}
+
+{% block content %}
+<section class="row g-3">
+  <div class="col-xl-7">
+    <div class="panel h-100">
+      <div class="panel-header">
+        <div>
+          <h3 class="panel-title">Candidate provenance</h3>
+          <p class="panel-subtitle">Artifact hashes are verified before loading.</p>
+        </div>
+        <span class="badge status-badge text-bg-{{ candidate.kind|status_class }}">{{ candidate.kind|status_label }}</span>
+      </div>
+      <ul class="detail-list">
+        <li><span>Display name</span><strong>{{ candidate.display_name }}</strong></li>
+        <li><span>Logical model family</span><strong><code>{{ candidate.model_family }}</code></strong></li>
+        <li><span>Source</span><strong>{{ candidate.source }}</strong></li>
+        <li><span>Mode</span><strong>{{ candidate.mode or 'Standard estimator' }}</strong></li>
+        <li><span>Parameters</span><strong><code>{{ candidate.params|tojson }}</code></strong></li>
+        <li><span>Created</span><strong>{{ candidate.created_at|datetime }}</strong></li>
+        <li><span>Artifact</span><strong><code>{{ candidate.artifact_file }}</code></strong></li>
+      </ul>
+      <div class="mini-stat mt-2">
+        <span class="mini-label">Artifact SHA-256</span>
+        <div class="hash-row">
+          <code class="hash" title="{{ candidate.sha256 }}">{{ candidate.sha256|short_hash(18) }}</code>
+          <button class="btn btn-xs btn-outline-secondary" type="button" data-copy="{{ candidate.sha256 }}">Copy</button>
+        </div>
+      </div>
+      <div class="info-callout mt-3">{{ candidate.description }}</div>
+      <div class="info-callout mt-2">
+        <strong>Expected behavior:</strong> {{ candidate.expected_behavior }}
+      </div>
+    </div>
+  </div>
+
+  <div class="col-xl-5">
+    <div class="panel h-100">
+      <div class="panel-header">
+        <div>
+          <h3 class="panel-title">Stored fingerprint</h3>
+          <p class="panel-subtitle">Generated on the fixed reference dataset.</p>
+        </div>
+        {% if fingerprint %}
+          <span class="badge status-badge text-bg-success">Available</span>
+        {% else %}
+          <span class="badge status-badge text-bg-secondary">Not analyzed</span>
+        {% endif %}
+      </div>
+      {% if fingerprint %}
+        <div class="mini-stat">
+          <span class="mini-label">Fingerprint SHA-256</span>
+          <div class="hash-row">
+            <code class="hash" title="{{ fingerprint.fingerprint_hash }}">{{ fingerprint.fingerprint_hash|short_hash(18) }}</code>
+            <button class="btn btn-xs btn-outline-secondary" type="button" data-copy="{{ fingerprint.fingerprint_hash }}">Copy</button>
+          </div>
+        </div>
+        <ul class="detail-list mt-3">
+          <li><span>Reference samples</span><strong>{{ fingerprint.canonical_document.reference.n_samples }}</strong></li>
+          <li><span>Accuracy</span><strong>{{ '%.4f'|format(fingerprint.canonical_document.evaluation.accuracy) }}</strong></li>
+          <li><span>F1 (macro)</span><strong>{{ '%.4f'|format(fingerprint.canonical_document.evaluation.f1_macro) }}</strong></li>
+          <li><span>Mean max confidence</span><strong>{{ fingerprint.canonical_document.probability_summary.mean_max_confidence }}</strong></li>
+          <li><span>Mean entropy (bits)</span><strong>{{ fingerprint.canonical_document.probability_summary.mean_entropy_bits }}</strong></li>
+        </ul>
+        <details class="json-details mt-2">
+          <summary>Show canonical fingerprint JSON</summary>
+          <pre class="code-block">{{ fingerprint|tojson(indent=2) }}</pre>
+        </details>
+      {% else %}
+        <div class="empty-state compact">
+          <h4>No fingerprint yet</h4>
+          <p>Run an analysis to generate and store this candidate's behavioral fingerprint.</p>
+          <form method="post" action="{{ url_for('main.analyze') }}" data-loading>
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="candidate_id" value="{{ candidate.candidate_id }}">
+            <button class="btn btn-brand btn-sm" type="submit">Run analysis</button>
+          </form>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<section class="panel mt-3">
+  <div class="panel-header">
+    <div>
+      <h3 class="panel-title">Security boundary</h3>
+      <p class="panel-subtitle">How this candidate is loaded.</p>
+    </div>
+  </div>
+  <div class="row g-3">
+    <div class="col-md-4"><div class="security-step"><span>1</span><p>Registry entry is found by candidate ID; path traversal is rejected.</p></div></div>
+    <div class="col-md-4"><div class="security-step"><span>2</span><p>The artifact SHA-256 must match the registry before deserialisation.</p></div></div>
+    <div class="col-md-4"><div class="security-step"><span>3</span><p>A controlled inference probe validates classes, shapes, and probability sums.</p></div></div>
+  </div>
+  <div class="alert alert-secondary mt-3 mb-0">
+    Only application-generated artifacts are loaded. User uploads are declarative JSON
+    descriptors, not executable model files.
+  </div>
+</section>
+{% endblock %}

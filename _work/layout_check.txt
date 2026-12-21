@@ -1,0 +1,598 @@
+
+===== PAGE 1 size=595x842 =====
+  x= 296.2 y= 791.0 size=11.0 font=ArialMT                    | I
+  x= 101.5 y= 176.7 size=17.0 font=TimesNewRomanPS-BoldMT     | MODELSENTINEL: AN AI-BASED FRAMEWORK
+  x= 109.9 y= 196.2 size=17.0 font=TimesNewRomanPS-BoldMT     | FOR DETECTING UNAUTHORIZED MACHINE
+  x= 144.5 y= 215.7 size=17.0 font=TimesNewRomanPS-BoldMT     | LEARNING MODEL CHANGES USING
+  x= 126.0 y= 235.3 size=17.0 font=TimesNewRomanPS-BoldMT     | BLOCKCHAIN-ANCHORED BEHAVIORAL
+  x= 233.4 y= 254.9 size=17.0 font=TimesNewRomanPS-BoldMT     | FINGERPRINTS
+  x= 229.6 y= 290.5 size=15.0 font=TimesNewRomanPS-BoldMT     | PROJECT REPORT
+  x= 260.2 y= 341.7 size=14.0 font=TimesNewRomanPS-BoldItal   | Submitted by
+  x= 144.0 y= 379.7 size=14.0 font=TimesNewRomanPS-BoldMT     | R. PRAGADESH
+  x= 360.1 y= 379.7 size=14.0 font=TimesNewRomanPS-BoldMT     | 113325405003
+  x= 150.9 y= 435.9 size=14.0 font=TimesNewRomanPS-BoldItal   | In partial fulfilment for the award of the degree Of
+  x= 203.9 y= 455.9 size=14.0 font=TimesNewRomanPS-BoldMT     | MASTER OF ENGINEERING
+  x= 291.2 y= 476.1 size=14.0 font=TimesNewRomanPS-BoldItal   | In
+  x= 154.7 y= 496.1 size=14.0 font=TimesNewRomanPS-BoldMT     | COMPUTER SCIENCE AND ENGINEERING
+  x= 151.3 y= 516.3 size=14.0 font=TimesNewRomanPS-BoldMT     | VELAMMAL INSTITUTE OF TECHNOLOGY
+  x= 240.2 y= 536.4 size=14.0 font=TimesNewRomanPS-BoldMT     | CHENNAI 601 204
+  x= 170.1 y= 576.4 size=14.0 font=TimesNewRomanPS-BoldMT     | ANNA UNIVERSITY: CHENNAI 600 025
+  x= 240.8 y= 596.6 size=14.0 font=TimesNewRomanPS-BoldMT     | NOVEMBER 2026
+
+===== PAGE 2 size=595x842 =====
+  x= 294.7 y= 791.0 size=11.0 font=ArialMT                    | II
+  x= 210.4 y=  72.7 size=14.0 font=TimesNewRomanPS-BoldMT     | BONAFIDE CERTIFICATE
+  x=  72.0 y= 112.7 size=12.0 font=TimesNewRomanPSMT          | Certified that this Project Report titled "MODELSENTINEL: AN AI-BASED
+  x=  72.0 y= 133.3 size=12.0 font=TimesNewRomanPS-BoldMT     | FRAMEWORK FOR DETECTING UNAUTHORIZED MACHINE LEARNING
+  x=  72.0 y= 154.1 size=12.0 font=TimesNewRomanPS-BoldMT     | MODEL
+  x= 134.7 y= 154.1 size=12.0 font=TimesNewRomanPS-BoldMT     | CHANGES
+  x= 211.4 y= 154.1 size=12.0 font=TimesNewRomanPS-BoldMT     | USING
+  x= 266.8 y= 154.1 size=12.0 font=TimesNewRomanPS-BoldMT     | BLOCKCHAIN-ANCHORED
+  x= 441.5 y= 154.1 size=12.0 font=TimesNewRomanPS-BoldMT     | BEHAVIORAL
+  x=  72.0 y= 174.7 size=12.0 font=TimesNewRomanPS-BoldMT     | FINGERPRINTS" is the bonafide work of R. PRAGADESH (113325405003) who carried
+  x=  72.0 y= 193.7 size=12.0 font=TimesNewRomanPSMT          | out the project work under my supervision.
+  x= 152.1 y= 503.6 size=12.0 font=TimesNewRomanPSMT          | SIGNATURE
+  x=  76.3 y= 525.3 size=12.0 font=TimesNewRomanPS-BoldMT     | Dr. R. VENKADESH, M.E., Ph.D.
+  x=  76.3 y= 541.2 size=12.0 font=TimesNewRomanPSMT          | Head of the Department,
+  x=  76.3 y= 557.0 size=12.0 font=TimesNewRomanPSMT          | Department of CSE,
+  x=  76.3 y= 572.7 size=12.0 font=TimesNewRomanPSMT          | Velammal Institute of Technology,
+  x=  76.3 y= 588.6 size=12.0 font=TimesNewRomanPSMT          | Panchetti - 601204.
+  x= 378.9 y= 503.6 size=12.0 font=TimesNewRomanPSMT          | SIGNATURE
+  x= 306.8 y= 525.3 size=12.0 font=TimesNewRomanPS-BoldMT     | Mr. K. GOVINDASAMY, M.E.
+  x= 306.8 y= 541.2 size=12.0 font=TimesNewRomanPSMT          | SUPERVISOR
+  x= 306.8 y= 557.0 size=12.0 font=TimesNewRomanPSMT          | Assistant Professor
+  x= 306.8 y= 572.7 size=12.0 font=TimesNewRomanPSMT          | Department of CSE,
+  x= 306.8 y= 588.6 size=12.0 font=TimesNewRomanPSMT          | Velammal Institute of Technology,
+  x= 306.8 y= 604.4 size=12.0 font=TimesNewRomanPSMT          | Panchetti - 601204.
+
+===== PAGE 3 size=595x842 =====
+  x= 293.2 y= 791.0 size=11.0 font=ArialMT                    | III
+  x= 107.5 y=  72.5 size=12.0 font=TimesNewRomanPS-BoldMT     | MODELSENTINEL: AN AI-BASED FRAMEWORK FOR DETECTING
+  x= 107.2 y=  86.3 size=12.0 font=TimesNewRomanPS-BoldMT     | UNAUTHORIZED MACHINE LEARNING MODEL CHANGES USING
+  x= 129.7 y=  98.3 size=12.0 font=TimesNewRomanPS-BoldMT     | BLOCKCHAIN-ANCHORED BEHAVIORAL FINGERPRINTS
+  x= 203.4 y= 128.0 size=14.0 font=TimesNewRomanPS-BoldMT     | VIVA-VOCE EXAMINATION
+  x=  72.0 y= 160.0 size=12.0 font=TimesNewRomanPSMT          | The viva-voce examination of this project work was done as part of the Master's Degree in
+  x=  72.0 y= 178.9 size=12.0 font=TimesNewRomanPSMT          | Computer Science and Engineering held on 12.11.2026
+  x= 136.8 y= 390.6 size=14.0 font=TimesNewRomanPS-BoldMT     | R. PRAGADESH
+  x= 381.7 y= 390.6 size=14.0 font=TimesNewRomanPS-BoldMT     | 113325405003
+  x= 119.5 y= 619.0 size=12.0 font=TimesNewRomanPS-BoldMT     | INTERNAL EXAMINER
+  x= 341.2 y= 619.0 size=12.0 font=TimesNewRomanPS-BoldMT     | EXTERNAL EXAMINER
+
+===== PAGE 4 size=595x842 =====
+  x= 292.5 y= 791.0 size=11.0 font=ArialMT                    | IV
+  x= 219.2 y=  72.7 size=14.0 font=TimesNewRomanPS-BoldMT     | ACKNOWLEDGEMENT
+  x= 136.8 y= 112.8 size=14.0 font=TimesNewRomanPSMT          | I express my sincere gratitude to the Almighty God for His abundant
+  x=  72.0 y= 136.9 size=14.0 font=TimesNewRomanPSMT          | blessings and grace, which enabled me to complete this project work
+  x=  72.0 y= 161.0 size=14.0 font=TimesNewRomanPSMT          | successfully.
+  x= 136.8 y= 197.2 size=14.0 font=TimesNewRomanPSMT          | I extend my heartfelt thanks to our beloved Chairman Shri. M. V.
+  x=  72.0 y= 221.3 size=14.0 font=TimesNewRomanPSMT          | Muthuramalingam, our respected Director Shri. M. V. M. Sasi Kumar, our
+  x=  72.0 y= 245.5 size=14.0 font=TimesNewRomanPSMT          | Advisors Prof. K. Razak and Shri. M. Vasu, our Principal Dr. N. Balaji and
+  x=  72.0 y= 269.7 size=14.0 font=TimesNewRomanPSMT          | Vice Principal Dr. S. Soundararajan for providing the necessary facilities, a
+  x=  72.0 y= 293.8 size=14.0 font=TimesNewRomanPSMT          | conducive environment and constant encouragement throughout the course of
+  x=  72.0 y= 317.9 size=14.0 font=TimesNewRomanPSMT          | this project.
+  x= 136.8 y= 354.1 size=14.0 font=TimesNewRomanPSMT          | I am extremely thankful to Dr. R. Venkadesh, M.E., Ph.D., Head of
+  x=  72.0 y= 378.3 size=14.0 font=TimesNewRomanPSMT          | the Department, Department of Computer Science and Engineering, for his
+  x=  72.0 y= 402.4 size=14.0 font=TimesNewRomanPSMT          | valuable guidance and support. I also thank the Project Coordinator and the
+  x=  72.0 y= 426.5 size=14.0 font=TimesNewRomanPSMT          | teaching and non-teaching staff of the department for their timely help and
+  x=  72.0 y= 450.8 size=14.0 font=TimesNewRomanPSMT          | suggestions.
+  x= 136.8 y= 486.9 size=14.0 font=TimesNewRomanPSMT          | I am deeply indebted to my guide Mr. K. Govindasamy, M.E.,
+  x=  72.0 y= 511.0 size=14.0 font=TimesNewRomanPSMT          | Assistant Professor, Department of Computer Science and Engineering, for his
+  x=  72.0 y= 535.2 size=14.0 font=TimesNewRomanPSMT          | inspiring guidance, patient supervision, constructive criticism and constant
+  x=  72.0 y= 559.4 size=14.0 font=TimesNewRomanPSMT          | encouragement at every stage of this work. His insights into machine learning
+  x=  72.0 y= 583.5 size=14.0 font=TimesNewRomanPSMT          | security and blockchain systems shaped both the design and the implementation
+  x=  72.0 y= 607.6 size=14.0 font=TimesNewRomanPSMT          | of this project.
+  x= 136.8 y= 643.8 size=14.0 font=TimesNewRomanPSMT          | I sincerely thank my parents and friends for their moral support,
+  x=  72.0 y= 667.9 size=14.0 font=TimesNewRomanPSMT          | patience and cooperation, which kept me motivated throughout the project.
+  x=  72.0 y= 692.1 size=14.0 font=TimesNewRomanPSMT          | Their encouragement made the completion of this report possible.
+  x= 418.5 y= 728.3 size=14.0 font=TimesNewRomanPS-BoldMT     | R. PRAGADESH
+
+===== PAGE 5 size=595x842 =====
+  x= 294.1 y= 791.0 size=11.0 font=ArialMT                    | V
+  x= 259.6 y=  72.7 size=14.0 font=TimesNewRomanPS-BoldMT     | ABSTRACT
+  x=  72.0 y= 112.8 size=14.0 font=TimesNewRomanPSMT          | Machine learning models drive decisions in finance, healthcare and public
+  x=  72.0 y= 136.9 size=14.0 font=TimesNewRomanPSMT          | services, and a silently swapped model can go unnoticed. File hashing and
+  x=  72.0 y= 161.0 size=14.0 font=TimesNewRomanPSMT          | digital signatures verify the stored artifact, but they cannot distinguish a
+  x=  72.0 y= 185.2 size=14.0 font=TimesNewRomanPSMT          | legitimate retrain from a malicious change: every retrained model produces a
+  x=  72.0 y= 209.3 size=14.0 font=TimesNewRomanPSMT          | new hash. Watermarking and drift monitoring address ownership and input
+  x=  72.0 y= 233.5 size=14.0 font=TimesNewRomanPSMT          | distribution, not behaviour-level integrity.
+  x=  72.0 y= 269.7 size=14.0 font=TimesNewRomanPSMT          | ModelSentinel identifies a model by its predictions on a fixed, versioned
+  x=  72.0 y= 293.8 size=14.0 font=TimesNewRomanPSMT          | reference set. Prediction labels and probability vectors are canonicalised into
+  x=  72.0 y= 317.9 size=14.0 font=TimesNewRomanPSMT          | deterministic JSON and hashed with SHA-256 to produce a behavioural
+  x=  72.0 y= 342.1 size=14.0 font=TimesNewRomanPSMT          | fingerprint. The fingerprint, manifest hash and metadata are registered in the
+  x=  72.0 y= 366.3 size=14.0 font=TimesNewRomanPSMT          | ModelFingerprintRegistry smart contract on a local Hardhat blockchain, making
+  x=  72.0 y= 390.4 size=14.0 font=TimesNewRomanPSMT          | later alteration evident.
+  x=  72.0 y= 426.5 size=14.0 font=TimesNewRomanPSMT          | Candidates are submitted as safe JSON descriptors, so untrusted model files are
+  x=  72.0 y= 450.8 size=14.0 font=TimesNewRomanPSMT          | never executed. The framework recomputes the candidate fingerprint, compares
+  x=  72.0 y= 474.9 size=14.0 font=TimesNewRomanPSMT          | it with the baseline, and computes label agreement and probability divergence.
+  x=  72.0 y= 499.0 size=14.0 font=TimesNewRomanPSMT          | It classifies the candidate as unchanged, authorised update, behavioural drift or
+  x=  72.0 y= 523.1 size=14.0 font=TimesNewRomanPSMT          | tampered. Every decision is written to an append-only audit database and
+  x=  72.0 y= 547.4 size=14.0 font=TimesNewRomanPSMT          | exported as JSON, CSV or PDF. Scenario tests separate authorised updates
+  x=  72.0 y= 571.5 size=14.0 font=TimesNewRomanPSMT          | from attacks.
+  x=  72.0 y= 607.6 size=14.0 font=TimesNewRomanPS-ItalicMT   | Keywords:
+  x= 149.7 y= 607.6 size=14.0 font=TimesNewRomanPS-ItalicMT   | Behavioural
+  x= 235.8 y= 607.6 size=14.0 font=TimesNewRomanPS-ItalicMT   | Fingerprinting,
+  x= 339.5 y= 607.6 size=14.0 font=TimesNewRomanPS-ItalicMT   | Machine
+  x= 405.6 y= 607.6 size=14.0 font=TimesNewRomanPS-ItalicMT   | Learning
+  x= 473.8 y= 607.6 size=14.0 font=TimesNewRomanPS-ItalicMT   | Security,
+  x=  72.0 y= 631.8 size=14.0 font=TimesNewRomanPS-ItalicMT   | Blockchain, Smart Contract, Model Integrity.
+
+===== PAGE 6 size=595x842 =====
+  x= 292.5 y= 791.0 size=11.0 font=ArialMT                    | VI
+  x= 229.5 y=  72.7 size=14.0 font=TimesNewRomanPS-BoldMT     | ABSTRACT (TAMIL)
+  x= 136.8 y= 112.3 size=12.5 font=NirmalaUI                  | இயந்திர
+  x= 215.1 y= 112.3 size=12.5 font=NirmalaUI                  | கற்றல்
+  x= 281.3 y= 112.3 size=12.5 font=NirmalaUI                  | மாதிரிகள்
+  x= 372.4 y= 112.3 size=12.5 font=NirmalaUI                  | இன்று
+  x= 434.6 y= 112.3 size=12.5 font=NirmalaUI                  | முக்கியமான
+  x=  72.0 y= 137.2 size=12.5 font=NirmalaUI                  | முடிவுகளை எடுக்கப் பயன்படுகின்றன. ஒரு மாதிரி அனுமதியின்றி
+  x=  72.0 y= 162.1 size=12.5 font=NirmalaUI                  | மாற்றப்பட்டால ோ,
+  x= 217.6 y= 162.1 size=12.5 font=NirmalaUI                  | வேற ொரு
+  x= 300.9 y= 162.1 size=12.5 font=NirmalaUI                  | மாதிரியால்
+  x= 398.5 y= 162.1 size=12.5 font=NirmalaUI                  | மாற்றப்பட்டால ோ
+  x=  72.0 y= 187.1 size=12.5 font=NirmalaUI                  | அதைக் கண்டறிவது கடினம். க ோப்பு ஹாஷிங் மற்றும் மின்னணு
+  x=  72.0 y= 212.0 size=12.5 font=NirmalaUI                  | கைய ொப்ப முறைகள் க ோப்பின் பைட்டுகள் மாறியிருப்பதை
+  x=  72.0 y= 237.0 size=12.5 font=NirmalaUI                  | மட்டுமே
+  x= 151.6 y= 237.0 size=12.5 font=NirmalaUI                  | காட்டுகின்றன;
+  x= 277.0 y= 237.0 size=12.5 font=NirmalaUI                  | சட்டப்பூர்வமான
+  x= 410.6 y= 237.0 size=12.5 font=NirmalaUI                  | மறுபயிற்சிக்கும்
+  x=  72.0 y= 262.0 size=12.5 font=NirmalaUI                  | தீங்கிழைக்கும் மாற்றத்திற்கும் இடையிலான வேறுபாட்டை அவை
+  x=  72.0 y= 286.7 size=12.5 font=NirmalaUI                  | அறிய முடியாது.
+  x= 136.8 y= 321.7 size=12.5 font=NirmalaUI                  | இந்த
+  x= 201.9 y= 321.7 size=12.5 font=NirmalaUI                  | ஆய்வறிக்கை,
+  x= 329.4 y= 321.7 size=12.5 font=NirmalaUI                  | மாதிரியின்
+  x= 438.1 y= 321.7 size=12.5 font=NirmalaUI                  | நடத்தையை
+  x=  72.0 y= 346.7 size=12.5 font=NirmalaUI                  | அடிப்படையாகக் க ொண்ட பிளாக்செயின் ஆதாரமுள்ள கைரேகை
+  x=  72.0 y= 371.7 size=12.5 font=NirmalaUI                  | முறையை (ModelSentinel) முன்ம ொழிகிறது. நிலையான குறிப்பு
+  x=  72.0 y= 396.6 size=12.5 font=NirmalaUI                  | தரவுத்த ொகுப்பில் மாதிரி அளிக்கும் கணிப்புகளைத் தரப்படுத்தி,
+  x=  72.0 y= 421.6 size=12.5 font=NirmalaUI                  | SHA-256 மூலம் ஹாஷ் செய்து ஒரு சிறிய நடத்தை கைரேகை
+  x=  72.0 y= 446.6 size=12.5 font=NirmalaUI                  | உருவாக்கப்படுகிறது.
+  x= 234.9 y= 446.6 size=12.5 font=NirmalaUI                  | இந்தக்
+  x= 296.6 y= 446.6 size=12.5 font=NirmalaUI                  | கைரேகை
+  x= 383.4 y= 446.6 size=12.5 font=NirmalaUI                  | ModelFingerprintRegistry
+  x=  72.0 y= 471.4 size=12.5 font=NirmalaUI                  | எனும் ஸ்மார்ட் ஒப்பந்தத்தில் பதிவு செய்யப்படுவதால், பின்னர்
+  x=  72.0 y= 496.4 size=12.5 font=NirmalaUI                  | நடைபெறும் மாற்றங்களைக் கண்டறிய முடியும். வேட்பு மாதிரிகள்
+  x=  72.0 y= 521.3 size=12.5 font=NirmalaUI                  | பாதுகாப்பான JSON விவரக்குறிப்புகளாகச் சமர்ப்பிக்கப்படுவதால்,
+  x=  72.0 y= 546.3 size=12.5 font=NirmalaUI                  | நம்பகமற்ற க ோப்புகள் இயக்கப்படுவதில்லை. கைரேகை ஒப்பீடு,
+  x=  72.0 y= 571.3 size=12.5 font=NirmalaUI                  | ஒப்பந்த
+  x= 139.9 y= 571.3 size=12.5 font=NirmalaUI                  | அளவு
+  x= 194.4 y= 571.3 size=12.5 font=NirmalaUI                  | மற்றும்
+  x= 258.2 y= 571.3 size=12.5 font=NirmalaUI                  | நிகழ்தகவு
+  x= 343.5 y= 571.3 size=12.5 font=NirmalaUI                  | வேறுபாடு
+  x= 426.8 y= 571.3 size=12.5 font=NirmalaUI                  | ஆகியவற்றின்
+  x=  72.0 y= 596.2 size=12.5 font=NirmalaUI                  | அடிப்படையில்
+  x= 193.1 y= 596.2 size=12.5 font=NirmalaUI                  | மாதிரி
+  x= 259.4 y= 596.2 size=12.5 font=NirmalaUI                  | மாற்றமில்லாதது,
+  x= 396.7 y= 596.2 size=12.5 font=NirmalaUI                  | அங்கீகரிக்கப்பட்ட
+  x=  72.0 y= 621.1 size=12.5 font=NirmalaUI                  | புதுப்பிப்பு, நடத்தை விலகல் அல்லது தீங்கிழைக்கும் மாற்றம் என
+  x=  72.0 y= 646.0 size=12.5 font=NirmalaUI                  | வகைப்படுத்தப்படுகிறது. முடிவுகள் தணிக்கைத் தளத்தில் பதிவு
+  x=  72.0 y= 670.9 size=12.5 font=NirmalaUI                  | செய்யப்பட்டு அறிக்கைகளாக வெளியிடப்படுகின்றன.
+
+===== PAGE 7 size=595x842 =====
+  x= 291.0 y= 791.0 size=11.0 font=ArialMT                    | VII
+  x= 211.5 y=  72.7 size=16.0 font=TimesNewRomanPS-BoldMT     | TABLE OF CONTENTS
+  x=  81.1 y= 113.3 size=11.0 font=TimesNewRomanPS-BoldMT     | CHAPTER NO
+  x= 288.2 y= 113.3 size=11.0 font=TimesNewRomanPS-BoldMT     | TITLE
+  x= 460.1 y= 113.3 size=11.0 font=TimesNewRomanPS-BoldMT     | PAGE NO
+  x= 168.1 y= 126.0 size=11.0 font=TimesNewRomanPS-BoldMT     | ABSTRACT (ENGLISH)
+  x= 481.1 y= 126.0 size=11.0 font=TimesNewRomanPS-BoldMT     | V
+  x= 168.1 y= 142.1 size=11.0 font=TimesNewRomanPS-BoldMT     | ABSTRACT (TAMIL)
+  x= 478.9 y= 142.1 size=11.0 font=TimesNewRomanPS-BoldMT     | VI
+  x= 168.1 y= 158.2 size=11.0 font=TimesNewRomanPS-BoldMT     | LIST OF FIGURES
+  x= 474.6 y= 158.2 size=11.0 font=TimesNewRomanPS-BoldMT     | VIII
+  x= 168.1 y= 174.2 size=11.0 font=TimesNewRomanPS-BoldMT     | LIST OF TABLES
+  x= 478.9 y= 174.2 size=11.0 font=TimesNewRomanPS-BoldMT     | IX
+  x= 115.0 y= 190.3 size=11.0 font=TimesNewRomanPS-BoldMT     | 1
+  x= 168.1 y= 190.3 size=11.0 font=TimesNewRomanPS-BoldMT     | INTRODUCTION
+  x= 482.3 y= 190.3 size=11.0 font=TimesNewRomanPS-BoldMT     | 1
+  x= 182.6 y= 203.0 size=11.0 font=TimesNewRomanPSMT          | 1.1  Introduction
+  x= 482.3 y= 203.0 size=11.0 font=TimesNewRomanPSMT          | 1
+  x= 182.6 y= 219.1 size=11.0 font=TimesNewRomanPSMT          | 1.2  Introduction to ModelSentinel
+  x= 482.3 y= 219.1 size=11.0 font=TimesNewRomanPSMT          | 2
+  x= 182.6 y= 235.2 size=11.0 font=TimesNewRomanPSMT          | 1.2.1  Behavioural Fingerprinting
+  x= 482.3 y= 235.2 size=11.0 font=TimesNewRomanPSMT          | 3
+  x= 182.6 y= 251.3 size=11.0 font=TimesNewRomanPSMT          | 1.3  Architecture Overview
+  x= 482.3 y= 251.3 size=11.0 font=TimesNewRomanPSMT          | 5
+  x= 115.0 y= 267.4 size=11.0 font=TimesNewRomanPS-BoldMT     | 2
+  x= 168.1 y= 267.4 size=11.0 font=TimesNewRomanPS-BoldMT     | LITERATURE REVIEW
+  x= 482.3 y= 267.4 size=11.0 font=TimesNewRomanPS-BoldMT     | 9
+  x= 182.6 y= 280.1 size=11.0 font=TimesNewRomanPSMT          | 2.9  Research Gap
+  x= 479.5 y= 280.1 size=11.0 font=TimesNewRomanPSMT          | 14
+  x= 115.0 y= 296.2 size=11.0 font=TimesNewRomanPS-BoldMT     | 3
+  x= 168.1 y= 296.2 size=11.0 font=TimesNewRomanPS-BoldMT     | SYSTEM ANALYSIS
+  x= 479.5 y= 296.2 size=11.0 font=TimesNewRomanPS-BoldMT     | 16
+  x= 182.6 y= 308.8 size=11.0 font=TimesNewRomanPSMT          | 3.1  Feasibility Study
+  x= 479.5 y= 308.8 size=11.0 font=TimesNewRomanPSMT          | 16
+  x= 182.6 y= 324.9 size=11.0 font=TimesNewRomanPSMT          | 3.2  Existing System
+  x= 479.5 y= 324.9 size=11.0 font=TimesNewRomanPSMT          | 17
+  x= 182.6 y= 341.1 size=11.0 font=TimesNewRomanPSMT          | 3.3  Proposed System
+  x= 479.5 y= 341.1 size=11.0 font=TimesNewRomanPSMT          | 19
+  x= 182.6 y= 357.1 size=11.0 font=TimesNewRomanPSMT          | 3.4  Advantages of the Proposed System
+  x= 479.5 y= 357.1 size=11.0 font=TimesNewRomanPSMT          | 20
+  x= 115.0 y= 373.2 size=11.0 font=TimesNewRomanPS-BoldMT     | 4
+  x= 168.1 y= 373.2 size=11.0 font=TimesNewRomanPS-BoldMT     | SYSTEM DESIGN
+  x= 479.5 y= 373.2 size=11.0 font=TimesNewRomanPS-BoldMT     | 22
+  x= 182.6 y= 385.8 size=11.0 font=TimesNewRomanPSMT          | 4.1  Activity Diagram
+  x= 479.5 y= 385.8 size=11.0 font=TimesNewRomanPSMT          | 22
+  x= 182.6 y= 402.0 size=11.0 font=TimesNewRomanPSMT          | 4.2  Collaboration Diagram
+  x= 479.5 y= 402.0 size=11.0 font=TimesNewRomanPSMT          | 23
+  x= 115.0 y= 418.1 size=11.0 font=TimesNewRomanPS-BoldMT     | 5
+  x= 168.1 y= 418.1 size=11.0 font=TimesNewRomanPS-BoldMT     | PROJECT MODULES
+  x= 479.5 y= 418.1 size=11.0 font=TimesNewRomanPS-BoldMT     | 25
+  x= 182.6 y= 430.7 size=11.0 font=TimesNewRomanPSMT          | 5.1  Flask Dashboard Module
+  x= 479.5 y= 430.7 size=11.0 font=TimesNewRomanPSMT          | 25
+  x= 182.6 y= 446.8 size=11.0 font=TimesNewRomanPSMT          | 5.2  Machine Learning Pipeline Module
+  x= 479.5 y= 446.8 size=11.0 font=TimesNewRomanPSMT          | 26
+  x= 182.6 y= 462.9 size=11.0 font=TimesNewRomanPSMT          | 5.3  Fingerprint Engine Module
+  x= 479.5 y= 462.9 size=11.0 font=TimesNewRomanPSMT          | 27
+  x= 182.6 y= 479.1 size=11.0 font=TimesNewRomanPSMT          | 5.4  Comparison and Anomaly Detection Module
+  x= 479.5 y= 479.1 size=11.0 font=TimesNewRomanPSMT          | 28
+  x= 182.6 y= 495.2 size=11.0 font=TimesNewRomanPSMT          | 5.5  Smart Contract Module
+  x= 479.5 y= 495.2 size=11.0 font=TimesNewRomanPSMT          | 29
+  x= 182.6 y= 511.2 size=11.0 font=TimesNewRomanPSMT          | 5.6  Audit Database Module
+  x= 479.5 y= 511.2 size=11.0 font=TimesNewRomanPSMT          | 30
+  x= 182.6 y= 527.3 size=11.0 font=TimesNewRomanPSMT          | 5.7  Reporting Module
+  x= 479.5 y= 527.3 size=11.0 font=TimesNewRomanPSMT          | 30
+  x= 182.6 y= 543.4 size=11.0 font=TimesNewRomanPSMT          | 5.8  Deployment and Execution
+  x= 479.5 y= 543.4 size=11.0 font=TimesNewRomanPSMT          | 31
+  x= 115.0 y= 559.5 size=11.0 font=TimesNewRomanPS-BoldMT     | 6
+  x= 168.1 y= 559.5 size=11.0 font=TimesNewRomanPS-BoldMT     | SYSTEM REQUIREMENTS
+  x= 479.5 y= 559.5 size=11.0 font=TimesNewRomanPS-BoldMT     | 32
+  x= 182.6 y= 572.2 size=11.0 font=TimesNewRomanPSMT          | 6.1  Introduction
+  x= 479.5 y= 572.2 size=11.0 font=TimesNewRomanPSMT          | 32
+  x= 182.6 y= 588.3 size=11.0 font=TimesNewRomanPSMT          | 6.2  Requirements
+  x= 479.5 y= 588.3 size=11.0 font=TimesNewRomanPSMT          | 32
+  x= 182.6 y= 604.4 size=11.0 font=TimesNewRomanPSMT          | 6.3  Server-Side Script
+  x= 479.5 y= 604.4 size=11.0 font=TimesNewRomanPSMT          | 33
+  x= 182.6 y= 620.5 size=11.0 font=TimesNewRomanPSMT          | 6.4  Programming Language
+  x= 479.5 y= 620.5 size=11.0 font=TimesNewRomanPSMT          | 34
+  x= 182.6 y= 636.6 size=11.0 font=TimesNewRomanPSMT          | 6.5  Testing and Results
+  x= 479.5 y= 636.6 size=11.0 font=TimesNewRomanPSMT          | 35
+  x= 115.0 y= 652.8 size=11.0 font=TimesNewRomanPS-BoldMT     | 7
+  x= 168.1 y= 652.8 size=11.0 font=TimesNewRomanPS-BoldMT     | CONCLUDING REMARKS
+  x= 479.5 y= 652.8 size=11.0 font=TimesNewRomanPS-BoldMT     | 42
+  x= 182.6 y= 665.4 size=11.0 font=TimesNewRomanPSMT          | 7.1  Conclusion
+  x= 479.5 y= 665.4 size=11.0 font=TimesNewRomanPSMT          | 42
+  x= 168.1 y= 681.4 size=11.0 font=TimesNewRomanPS-BoldMT     | REFERENCES
+  x= 479.5 y= 681.4 size=11.0 font=TimesNewRomanPS-BoldMT     | 44
+
+===== PAGE 8 size=595x842 =====
+  x= 289.5 y= 791.0 size=11.0 font=ArialMT                    | VIII
+  x= 237.4 y=  72.7 size=14.0 font=TimesNewRomanPS-BoldMT     | LIST OF FIGURES
+  x=  81.9 y= 112.8 size=14.0 font=TimesNewRomanPS-BoldMT     | FIGURE NO
+  x= 290.7 y= 112.8 size=14.0 font=TimesNewRomanPS-BoldMT     | TITLE
+  x= 469.1 y= 112.8 size=14.0 font=TimesNewRomanPS-BoldMT     | PAGE
+  x= 478.1 y= 128.9 size=14.0 font=TimesNewRomanPS-BoldMT     | NO
+  x= 102.9 y= 143.0 size=12.0 font=TimesNewRomanPSMT          | Fig. 1.1
+  x= 175.4 y= 143.0 size=12.0 font=TimesNewRomanPSMT          | Behavioural Fingerprint Generation and Verification
+  x= 485.6 y= 143.0 size=12.0 font=TimesNewRomanPSMT          | 5
+  x= 102.9 y= 156.8 size=12.0 font=TimesNewRomanPSMT          | Fig. 1.2
+  x= 175.4 y= 156.8 size=12.0 font=TimesNewRomanPSMT          | ModelSentinel System Architecture
+  x= 485.6 y= 156.8 size=12.0 font=TimesNewRomanPSMT          | 6
+  x= 102.9 y= 170.6 size=12.0 font=TimesNewRomanPSMT          | Fig. 1.3
+  x= 175.4 y= 170.6 size=12.0 font=TimesNewRomanPSMT          | Data Flow Diagram - Level 0
+  x= 485.6 y= 170.6 size=12.0 font=TimesNewRomanPSMT          | 7
+  x= 102.9 y= 184.4 size=12.0 font=TimesNewRomanPSMT          | Fig. 1.4
+  x= 175.4 y= 184.4 size=12.0 font=TimesNewRomanPSMT          | Data Flow Diagram - Level 1
+  x= 485.6 y= 184.4 size=12.0 font=TimesNewRomanPSMT          | 8
+  x= 102.9 y= 198.2 size=12.0 font=TimesNewRomanPSMT          | Fig. 4.1
+  x= 175.4 y= 198.2 size=12.0 font=TimesNewRomanPSMT          | Activity Diagram
+  x= 482.6 y= 198.2 size=12.0 font=TimesNewRomanPSMT          | 23
+  x= 102.9 y= 212.0 size=12.0 font=TimesNewRomanPSMT          | Fig. 4.2
+  x= 175.4 y= 212.0 size=12.0 font=TimesNewRomanPSMT          | Collaboration Diagram
+  x= 482.6 y= 212.0 size=12.0 font=TimesNewRomanPSMT          | 24
+  x= 102.9 y= 225.9 size=12.0 font=TimesNewRomanPSMT          | Fig. 5.1
+  x= 175.4 y= 225.9 size=12.0 font=TimesNewRomanPSMT          | Module Interaction Diagram
+  x= 482.6 y= 225.9 size=12.0 font=TimesNewRomanPSMT          | 25
+  x=  98.3 y= 239.7 size=12.0 font=TimesNewRomanPSMT          | Fig. 6.5.1
+  x= 175.4 y= 241.5 size=12.0 font=TimesNewRomanPSMT          | Behavioural Agreement Scores for Verification
+  x= 175.4 y= 253.5 size=12.0 font=TimesNewRomanPSMT          | Scenarios
+  x= 482.6 y= 239.7 size=12.0 font=TimesNewRomanPSMT          | 38
+
+===== PAGE 9 size=595x842 =====
+  x= 292.5 y= 791.0 size=11.0 font=ArialMT                    | IX
+  x= 240.9 y=  72.7 size=14.0 font=TimesNewRomanPS-BoldMT     | LIST OF TABLES
+  x=  85.3 y= 112.8 size=14.0 font=TimesNewRomanPS-BoldMT     | TABLE NO
+  x= 288.4 y= 112.8 size=14.0 font=TimesNewRomanPS-BoldMT     | TABLE
+  x= 469.1 y= 112.8 size=14.0 font=TimesNewRomanPS-BoldMT     | PAGE
+  x= 478.1 y= 128.9 size=14.0 font=TimesNewRomanPS-BoldMT     | NO
+  x=  98.7 y= 143.0 size=12.0 font=TimesNewRomanPSMT          | Table 2.1
+  x= 175.4 y= 143.0 size=12.0 font=TimesNewRomanPSMT          | Summary of Reviewed Literature
+  x= 485.6 y= 143.0 size=12.0 font=TimesNewRomanPSMT          | 9
+  x=  98.7 y= 156.8 size=12.0 font=TimesNewRomanPSMT          | Table 3.1
+  x= 175.4 y= 156.8 size=12.0 font=TimesNewRomanPSMT          | Comparison of Existing and Proposed Systems
+  x= 482.6 y= 156.8 size=12.0 font=TimesNewRomanPSMT          | 20
+  x=  98.7 y= 170.6 size=12.0 font=TimesNewRomanPSMT          | Table 5.1
+  x= 175.4 y= 170.6 size=12.0 font=TimesNewRomanPSMT          | List of Modules
+  x= 482.6 y= 170.6 size=12.0 font=TimesNewRomanPSMT          | 26
+  x=  98.7 y= 184.4 size=12.0 font=TimesNewRomanPSMT          | Table 5.2
+  x= 175.4 y= 184.4 size=12.0 font=TimesNewRomanPSMT          | Smart Contract Functions
+  x= 482.6 y= 184.4 size=12.0 font=TimesNewRomanPSMT          | 29
+  x=  98.7 y= 198.2 size=12.0 font=TimesNewRomanPSMT          | Table 5.3
+  x= 175.4 y= 198.2 size=12.0 font=TimesNewRomanPSMT          | Audit Database Schema
+  x= 482.6 y= 198.2 size=12.0 font=TimesNewRomanPSMT          | 30
+  x=  98.7 y= 212.0 size=12.0 font=TimesNewRomanPSMT          | Table 6.1
+  x= 175.4 y= 212.0 size=12.0 font=TimesNewRomanPSMT          | Hardware Requirements
+  x= 482.6 y= 212.0 size=12.0 font=TimesNewRomanPSMT          | 32
+  x=  98.7 y= 225.9 size=12.0 font=TimesNewRomanPSMT          | Table 6.2
+  x= 175.4 y= 225.9 size=12.0 font=TimesNewRomanPSMT          | Software Requirements
+  x= 482.6 y= 225.9 size=12.0 font=TimesNewRomanPSMT          | 33
+  x=  98.7 y= 239.7 size=12.0 font=TimesNewRomanPSMT          | Table 6.3
+  x= 175.4 y= 239.7 size=12.0 font=TimesNewRomanPSMT          | Test Environment
+  x= 482.6 y= 239.7 size=12.0 font=TimesNewRomanPSMT          | 35
+  x=  98.7 y= 253.5 size=12.0 font=TimesNewRomanPSMT          | Table 6.4
+  x= 175.4 y= 253.5 size=12.0 font=TimesNewRomanPSMT          | Functional Test Cases
+  x= 482.6 y= 253.5 size=12.0 font=TimesNewRomanPSMT          | 37
+  x=  98.7 y= 267.3 size=12.0 font=TimesNewRomanPSMT          | Table 6.5
+  x= 175.4 y= 267.3 size=12.0 font=TimesNewRomanPSMT          | Scenario-Based Verification Results
+  x= 482.6 y= 267.3 size=12.0 font=TimesNewRomanPSMT          | 37
+  x=  98.7 y= 281.1 size=12.0 font=TimesNewRomanPSMT          | Table 6.6
+  x= 175.4 y= 281.1 size=12.0 font=TimesNewRomanPSMT          | Measured Performance of the Prototype
+  x= 482.6 y= 281.1 size=12.0 font=TimesNewRomanPSMT          | 39
+
+===== PAGE 10 size=595x842 =====
+  x= 294.7 y= 791.0 size=11.0 font=ArialMT                    | 1
+  x= 247.0 y=  72.9 size=18.0 font=TimesNewRomanPS-BoldMT     | CHAPTER 1
+  x= 225.8 y= 103.9 size=18.0 font=TimesNewRomanPS-BoldMT     | INTRODUCTION
+  x=  72.0 y= 168.9 size=16.0 font=TimesNewRomanPS-BoldMT     | 1.1 INTRODUCTION
+  x= 136.8 y= 204.2 size=14.0 font=TimesNewRomanPSMT          | Machine learning has moved from experimental notebooks into
+  x=  72.0 y= 228.5 size=14.0 font=TimesNewRomanPSMT          | production systems that approve loans, screen medical images, rank search
+  x=  72.0 y= 252.6 size=14.0 font=TimesNewRomanPSMT          | results and control industrial processes. Once a model is deployed, it becomes a
+  x=  72.0 y= 276.7 size=14.0 font=TimesNewRomanPSMT          | valuable digital asset and, at the same time, a soft target. An adversary who can
+  x=  72.0 y= 300.9 size=14.0 font=TimesNewRomanPSMT          | reach the model store may replace the approved model with a backdoored clone,
+  x=  72.0 y= 325.1 size=14.0 font=TimesNewRomanPSMT          | alter a few parameters, or swap in a model trained on manipulated data. Because
+  x=  72.0 y= 349.2 size=14.0 font=TimesNewRomanPSMT          | the replacement still accepts the same input schema and usually returns
+  x=  72.0 y= 373.3 size=14.0 font=TimesNewRomanPSMT          | plausible predictions, such changes can remain undetected for months.
+  x= 136.8 y= 409.5 size=14.0 font=TimesNewRomanPSMT          | The conventional answer to this problem is file-level integrity
+  x=  72.0 y= 433.7 size=14.0 font=TimesNewRomanPSMT          | checking. A SHA-256 checksum of the model file, a digital signature from the
+  x=  72.0 y= 457.8 size=14.0 font=TimesNewRomanPSMT          | publisher, or a hash recorded in a centralized database can show that a file has
+  x=  72.0 y= 482.0 size=14.0 font=TimesNewRomanPSMT          | changed. These controls answer the question "are these the same bytes?" but not
+  x=  72.0 y= 506.1 size=14.0 font=TimesNewRomanPSMT          | the question that matters in operation: "is this still the model we approved, and
+  x=  72.0 y= 530.2 size=14.0 font=TimesNewRomanPSMT          | if it changed, was the change authorised?" A legitimate retraining run on fresh
+  x=  72.0 y= 554.5 size=14.0 font=TimesNewRomanPSMT          | data produces a completely different file and hash, so a file-based alarm cannot
+  x=  72.0 y= 578.6 size=14.0 font=TimesNewRomanPSMT          | separate routine model maintenance from an attack. This is the gap that
+  x=  72.0 y= 602.7 size=14.0 font=TimesNewRomanPSMT          | motivates the present work.
+  x= 136.8 y= 638.8 size=14.0 font=TimesNewRomanPSMT          | The attack surface of a production model spans the entire machine
+  x=  72.0 y= 663.1 size=14.0 font=TimesNewRomanPSMT          | learning lifecycle. During development, an attacker may poison the training data
+  x=  72.0 y= 687.2 size=14.0 font=TimesNewRomanPSMT          | or inject a trojan trigger. During packaging, the model file may be replaced,
+  x=  72.0 y= 711.3 size=14.0 font=TimesNewRomanPSMT          | pickled objects may carry malicious code, or hyperparameters may be silently
+  x=  72.0 y= 735.5 size=14.0 font=TimesNewRomanPSMT          | altered. During deployment, an adversary may substitute a different model
+
+===== PAGE 11 size=595x842 =====
+  x= 294.7 y= 791.0 size=11.0 font=ArialMT                    | 2
+  x=  72.0 y=  72.6 size=14.0 font=TimesNewRomanPSMT          | behind the same API, roll back to an older vulnerable version, or modify the
+  x=  72.0 y=  96.7 size=14.0 font=TimesNewRomanPSMT          | inference service so that it uses a different decision path. After deployment,
+  x=  72.0 y= 120.8 size=14.0 font=TimesNewRomanPSMT          | unauthorized fine-tuning, pruning, distillation and model extraction can all
+  x=  72.0 y= 145.1 size=14.0 font=TimesNewRomanPSMT          | change behaviour while preserving the public interface.
+  x= 136.8 y= 181.2 size=14.0 font=TimesNewRomanPSMT          | Each of these threats has received attention in isolation. Poisoning
+  x=  72.0 y= 205.3 size=14.0 font=TimesNewRomanPSMT          | defences examine training updates, watermarking schemes attempt to prove
+  x=  72.0 y= 229.5 size=14.0 font=TimesNewRomanPSMT          | ownership, and drift monitors watch the input distribution. What is often
+  x=  72.0 y= 253.7 size=14.0 font=TimesNewRomanPSMT          | missing is a simple, auditable mechanism that answers whether the model
+  x=  72.0 y= 277.8 size=14.0 font=TimesNewRomanPSMT          | currently serving requests is behaviourally the model that was approved.
+  x=  72.0 y= 301.9 size=14.0 font=TimesNewRomanPSMT          | ModelSentinel is designed around that question.
+  x=  72.0 y= 344.3 size=16.0 font=TimesNewRomanPS-BoldMT     | 1.2 INTRODUCTION TO MODELSENTINEL
+  x= 136.8 y= 379.7 size=14.0 font=TimesNewRomanPSMT          | ModelSentinel is a Flask-based framework that enrols a baseline
+  x=  72.0 y= 403.8 size=14.0 font=TimesNewRomanPSMT          | model, computes its behavioural fingerprint on a fixed reference set, and
+  x=  72.0 y= 428.0 size=14.0 font=TimesNewRomanPSMT          | registers
+  x= 143.9 y= 428.0 size=14.0 font=TimesNewRomanPSMT          | the
+  x= 185.3 y= 428.0 size=14.0 font=TimesNewRomanPSMT          | fingerprint
+  x= 269.6 y= 428.0 size=14.0 font=TimesNewRomanPSMT          | and
+  x= 314.1 y= 428.0 size=14.0 font=TimesNewRomanPSMT          | associated
+  x= 396.0 y= 428.0 size=14.0 font=TimesNewRomanPSMT          | metadata
+  x= 470.9 y= 428.0 size=14.0 font=TimesNewRomanPSMT          | in
+  x= 506.2 y= 428.0 size=14.0 font=TimesNewRomanPSMT          | the
+  x=  72.0 y= 452.2 size=14.0 font=TimesNewRomanPSMT          | ModelFingerprintRegistry smart contract on a local Hardhat blockchain. When
+  x=  72.0 y= 476.3 size=14.0 font=TimesNewRomanPSMT          | a candidate model is presented for verification, it is described by a safe JSON
+  x=  72.0 y= 500.4 size=14.0 font=TimesNewRomanPSMT          | descriptor containing its predictions on the same reference set. The framework
+  x=  72.0 y= 524.6 size=14.0 font=TimesNewRomanPSMT          | validates the descriptor, recomputes the fingerprint, retrieves the registered
+  x=  72.0 y= 548.8 size=14.0 font=TimesNewRomanPSMT          | record, and compares the two behaviours.
+  x= 136.8 y= 585.0 size=14.0 font=TimesNewRomanPSMT          | The comparison produces a label-agreement score and a probability-
+  x=  72.0 y= 609.1 size=14.0 font=TimesNewRomanPSMT          | divergence score. A decision engine uses configurable thresholds to classify the
+  x=  72.0 y= 633.2 size=14.0 font=TimesNewRomanPSMT          | candidate as unchanged, an authorised update, behavioural drift requiring
+  x=  72.0 y= 657.4 size=14.0 font=TimesNewRomanPSMT          | manual review, or a tampered/unauthorised model. The full evidence, including
+  x=  72.0 y= 681.6 size=14.0 font=TimesNewRomanPSMT          | the descriptor hash, both fingerprints, the comparison scores, the on-chain
+  x=  72.0 y= 705.7 size=14.0 font=TimesNewRomanPSMT          | transaction hash and the final decision, is written to an append-only audit
+  x=  72.0 y= 729.8 size=14.0 font=TimesNewRomanPSMT          | database and exported as JSON, CSV or PDF. A web dashboard provides
+
+===== PAGE 12 size=595x842 =====
+  x= 294.7 y= 791.0 size=11.0 font=ArialMT                    | 3
+  x=  72.0 y=  72.6 size=14.0 font=TimesNewRomanPSMT          | enrolment, verification, history and report pages, so the workflow can be
+  x=  72.0 y=  96.7 size=14.0 font=TimesNewRomanPSMT          | operated without command-line knowledge.
+  x= 136.8 y= 132.8 size=14.0 font=TimesNewRomanPSMT          | The objectives of the work are to design a behaviour-centric model
+  x=  72.0 y= 157.1 size=14.0 font=TimesNewRomanPSMT          | identity that is stable for an unchanged model and sensitive to meaningful
+  x=  72.0 y= 181.2 size=14.0 font=TimesNewRomanPSMT          | changes; to generate a compact, deterministic fingerprint from predictions on a
+  x=  72.0 y= 205.3 size=14.0 font=TimesNewRomanPSMT          | fixed, versioned reference set; to anchor fingerprints and model metadata in a
+  x=  72.0 y= 229.5 size=14.0 font=TimesNewRomanPSMT          | Solidity smart contract so that later alteration becomes evident; to analyse
+  x=  72.0 y= 253.7 size=14.0 font=TimesNewRomanPSMT          | candidate models through safe JSON descriptors without executing untrusted
+  x=  72.0 y= 277.8 size=14.0 font=TimesNewRomanPSMT          | model files; to distinguish authorised retraining from tampering using
+  x=  72.0 y= 301.9 size=14.0 font=TimesNewRomanPSMT          | agreement and divergence metrics with configurable thresholds; and to maintain
+  x=  72.0 y= 326.1 size=14.0 font=TimesNewRomanPSMT          | a complete, append-only audit trail with JSON, CSV and PDF reports for
+  x=  72.0 y= 350.3 size=14.0 font=TimesNewRomanPSMT          | auditors.
+  x= 136.8 y= 386.4 size=14.0 font=TimesNewRomanPSMT          | The scope of this project is the design, implementation and
+  x=  72.0 y= 410.6 size=14.0 font=TimesNewRomanPSMT          | evaluation of a prototype integrity verification framework for supervised
+  x=  72.0 y= 434.7 size=14.0 font=TimesNewRomanPSMT          | machine learning classifiers. The prototype supports tabular classification
+  x=  72.0 y= 458.8 size=14.0 font=TimesNewRomanPSMT          | models built with scikit-learn, a local Ethereum-compatible blockchain provided
+  x=  72.0 y= 483.0 size=14.0 font=TimesNewRomanPSMT          | by Hardhat, and a single-organization trust model in which the model owner and
+  x=  72.0 y= 507.2 size=14.0 font=TimesNewRomanPSMT          | the auditor use the same dashboard. Multi-tenant access control, public
+  x=  72.0 y= 531.3 size=14.0 font=TimesNewRomanPSMT          | blockchain deployment and support for large deep learning models are outside
+  x=  72.0 y= 555.4 size=14.0 font=TimesNewRomanPSMT          | the present scope and are discussed as future enhancements.
+  x=  72.0 y= 591.8 size=14.0 font=TimesNewRomanPS-BoldItal   | 1.2.1 Behavioural Fingerprinting
+  x= 136.8 y= 619.8 size=14.0 font=TimesNewRomanPSMT          | Two models that are functionally equivalent may have very different
+  x=  72.0 y= 643.9 size=14.0 font=TimesNewRomanPSMT          | files, while two models with almost identical files may behave differently on
+  x=  72.0 y= 668.1 size=14.0 font=TimesNewRomanPSMT          | rare inputs. File identity is therefore a poor proxy for behavioural identity. A
+  x=  72.0 y= 692.3 size=14.0 font=TimesNewRomanPSMT          | behavioural fingerprint captures a model's response to a fixed, representative set
+  x=  72.0 y= 716.4 size=14.0 font=TimesNewRomanPSMT          | of inputs. If the reference set and the serialization rules are fixed, the fingerprint
+  x=  72.0 y= 740.5 size=14.0 font=TimesNewRomanPSMT          | becomes a deterministic function of the model's decision behaviour. Any
+
+===== PAGE 23 size=595x842 =====
+  x= 291.6 y= 791.0 size=11.0 font=ArialMT                    | 14
+  x=  72.0 y=  72.6 size=14.0 font=TimesNewRomanPSMT          | consistency. The authors discuss the cost of verification and the conditions
+  x=  72.0 y=  96.7 size=14.0 font=TimesNewRomanPSMT          | under which a proof is meaningful.
+  x= 136.8 y= 132.8 size=14.0 font=TimesNewRomanPSMT          | Proof-of-learning provides strong process provenance, but it is
+  x=  72.0 y= 157.1 size=14.0 font=TimesNewRomanPSMT          | expensive and poorly suited to frequent post-deployment checks. ModelSentinel
+  x=  72.0 y= 181.2 size=14.0 font=TimesNewRomanPSMT          | deliberately chooses a lightweight behavioural check that can be run on every
+  x=  72.0 y= 205.3 size=14.0 font=TimesNewRomanPSMT          | release or even periodically in production. The two approaches are
+  x=  72.0 y= 229.5 size=14.0 font=TimesNewRomanPSMT          | complementary: proof-of-learning can establish how a baseline was produced,
+  x=  72.0 y= 253.7 size=14.0 font=TimesNewRomanPSMT          | while behavioural fingerprints verify what is actually deployed.
+  x=  72.0 y= 289.8 size=14.0 font=TimesNewRomanPSMT          | AUTHOR: H. Jia, M. Yaghini, C. A. Choquette-Choo, N. Dullerud, A. Thudi,
+  x=  72.0 y= 313.9 size=14.0 font=TimesNewRomanPSMT          | V. Chandrasekaran and N. Papernot
+  x=  72.0 y= 338.1 size=14.0 font=TimesNewRomanPSMT          | YEAR: 2021
+  x=  72.0 y= 380.5 size=16.0 font=TimesNewRomanPS-BoldMT     | 2.9 Research Gap
+  x= 136.8 y= 415.8 size=14.0 font=TimesNewRomanPSMT          | The literature shows three strong but separate ideas: behavioural
+  x=  72.0 y= 440.0 size=14.0 font=TimesNewRomanPSMT          | fingerprints for model identity [1], [7], blockchain anchoring for tamper-evident
+  x=  72.0 y= 464.2 size=14.0 font=TimesNewRomanPSMT          | records [2], [3], [6], and process provenance for training [8]. What is missing is
+  x=  72.0 y= 488.3 size=14.0 font=TimesNewRomanPSMT          | an integrated, operational framework that (i) defines a deterministic behavioural
+  x=  72.0 y= 512.4 size=14.0 font=TimesNewRomanPSMT          | identity, (ii) stores it in an immutable, versioned registry, (iii) analyses
+  x=  72.0 y= 536.6 size=14.0 font=TimesNewRomanPSMT          | candidates without executing untrusted files, (iv) separates legitimate retraining
+  x=  72.0 y= 560.8 size=14.0 font=TimesNewRomanPSMT          | from tampering with explicit metrics and thresholds, and (v) produces audit-
+  x=  72.0 y= 585.0 size=14.0 font=TimesNewRomanPSMT          | ready evidence. ModelSentinel addresses this gap.
+  x= 193.9 y= 618.3 size=11.0 font=TimesNewRomanPS-BoldMT     | Table 2.1: Summary of Reviewed Literature
+  x=  79.1 y= 639.9 size= 9.0 font=TimesNewRomanPS-BoldMT     | REF.
+  x= 129.5 y= 639.9 size= 9.0 font=TimesNewRomanPS-BoldMT     | AUTHOR / YEAR
+  x= 266.7 y= 639.9 size= 9.0 font=TimesNewRomanPS-BoldMT     | APPROACH
+  x= 372.3 y= 639.9 size= 9.0 font=TimesNewRomanPS-BoldMT     | LIMITATION FOR THIS PROBLEM
+  x=  84.0 y= 657.9 size= 9.0 font=TimesNewRomanPSMT          | [1]
+  x= 117.4 y= 657.9 size= 9.0 font=TimesNewRomanPSMT          | Yan et al., 2025
+  x= 224.4 y= 662.4 size= 9.0 font=TimesNewRomanPSMT          | Robustness fingerprint from model
+  x= 224.4 y= 673.4 size= 9.0 font=TimesNewRomanPSMT          | responses; ownership verification
+  x= 370.9 y= 662.4 size= 9.0 font=TimesNewRomanPSMT          | Ownership-centric; no versioned registry
+  x= 370.9 y= 673.4 size= 9.0 font=TimesNewRomanPSMT          | or operational decision procedure
+  x=  84.0 y= 691.4 size= 9.0 font=TimesNewRomanPSMT          | [2]
+  x= 117.4 y= 691.4 size= 9.0 font=TimesNewRomanPSMT          | Ying et al., 2025
+  x= 224.4 y= 695.9 size= 9.0 font=TimesNewRomanPSMT          | Blockchain-coordinated, incentivised
+  x= 224.4 y= 707.0 size= 9.0 font=TimesNewRomanPSMT          | federated learning
+  x= 370.9 y= 695.9 size= 9.0 font=TimesNewRomanPSMT          | Focus on training participants, not
+  x= 370.9 y= 707.0 size= 9.0 font=TimesNewRomanPSMT          | deployed model identity
+  x=  84.0 y= 725.0 size= 9.0 font=TimesNewRomanPSMT          | [3]
+  x= 117.4 y= 725.0 size= 9.0 font=TimesNewRomanPSMT          | Yazdaninejad et al., 2024
+  x= 224.4 y= 729.5 size= 9.0 font=TimesNewRomanPSMT          | Transparent on-chain evaluation in a
+  x= 224.4 y= 740.5 size= 9.0 font=TimesNewRomanPSMT          | decentralised marketplace
+  x= 370.9 y= 729.5 size= 9.0 font=TimesNewRomanPSMT          | Evaluates quality and fairness, not post-
+  x= 370.9 y= 740.5 size= 9.0 font=TimesNewRomanPSMT          | deployment substitution
+
+===== PAGE 35 size=595x842 =====
+  x= 291.6 y= 791.0 size=11.0 font=ArialMT                    | 26
+  x=  72.0 y=  72.6 size=14.0 font=TimesNewRomanPSMT          | from environment variables for the Hardhat RPC URL, contract address and
+  x=  72.0 y=  96.7 size=14.0 font=TimesNewRomanPSMT          | database path. The main routes are /, /enroll, /verify, /history, /report/<run_id>
+  x=  72.0 y= 120.8 size=14.0 font=TimesNewRomanPSMT          | and the JSON endpoints /api/fingerprint and /api/verify. Uploaded descriptors
+  x=  72.0 y= 145.1 size=14.0 font=TimesNewRomanPSMT          | are read with a size limit and parsed with a strict JSON parser; the application
+  x=  72.0 y= 169.2 size=14.0 font=TimesNewRomanPSMT          | never calls pickle, joblib or any other loader on user-supplied content.
+  x= 136.8 y= 205.3 size=14.0 font=TimesNewRomanPSMT          | The Verify route performs a short validation pass before calling the
+  x=  72.0 y= 229.5 size=14.0 font=TimesNewRomanPSMT          | comparison service. It checks the descriptor version, required fields, the number
+  x=  72.0 y= 253.7 size=14.0 font=TimesNewRomanPSMT          | of predictions, the manifest hash and the declared model identifier. Validation
+  x=  72.0 y= 277.8 size=14.0 font=TimesNewRomanPSMT          | failures return a structured error with a reason code, and the failure is written to
+  x=  72.0 y= 301.9 size=14.0 font=TimesNewRomanPSMT          | the audit database so that repeated invalid submissions are visible. Successful
+  x=  72.0 y= 326.1 size=14.0 font=TimesNewRomanPSMT          | verifications render a result page with the decision, scores, fingerprint
+  x=  72.0 y= 350.3 size=14.0 font=TimesNewRomanPSMT          | comparison and transaction reference.
+  x= 236.1 y= 383.7 size=11.0 font=TimesNewRomanPS-BoldMT     | Table 5.1: List of Modules
+  x= 136.0 y= 405.6 size= 9.5 font=TimesNewRomanPS-BoldMT     | MODULE
+  x= 340.1 y= 405.6 size= 9.5 font=TimesNewRomanPS-BoldMT     | RESPONSIBILITY
+  x= 109.3 y= 424.6 size= 9.5 font=TimesNewRomanPSMT          | Flask Dashboard Module
+  x= 245.6 y= 424.6 size= 9.5 font=TimesNewRomanPSMT          | Web interface, routing, session handling and report download
+  x=  89.7 y= 443.4 size= 9.5 font=TimesNewRomanPSMT          | Machine Learning Pipeline Module
+  x= 245.6 y= 443.4 size= 9.5 font=TimesNewRomanPSMT          | Dataset preparation, model training, reference prediction
+  x= 105.4 y= 462.4 size= 9.5 font=TimesNewRomanPSMT          | Fingerprint Engine Module
+  x= 245.6 y= 462.4 size= 9.5 font=TimesNewRomanPSMT          | Canonical JSON serialization and SHA-256 fingerprint generation
+  x=  87.5 y= 485.3 size= 9.5 font=TimesNewRomanPSMT          | Comparison and Anomaly Detection
+  x= 142.6 y= 497.6 size= 9.5 font=TimesNewRomanPSMT          | Module
+  x= 245.6 y= 481.2 size= 9.5 font=TimesNewRomanPSMT          | Agreement, divergence, thresholds and decision logic
+  x= 112.5 y= 516.5 size= 9.5 font=TimesNewRomanPSMT          | Smart Contract Module
+  x= 245.6 y= 516.5 size= 9.5 font=TimesNewRomanPSMT          | Registry contract, deployment, registration and verification
+  x= 112.0 y= 535.4 size= 9.5 font=TimesNewRomanPSMT          | Audit Database Module
+  x= 245.6 y= 535.4 size= 9.5 font=TimesNewRomanPSMT          | Persistent run history and hash-chained evidence
+  x= 122.3 y= 554.4 size= 9.5 font=TimesNewRomanPSMT          | Reporting Module
+  x= 245.6 y= 554.4 size= 9.5 font=TimesNewRomanPSMT          | JSON, CSV and PDF report generation
+  x=  72.0 y= 615.6 size=14.0 font=TimesNewRomanPS-BoldItal   | 5.2 Machine Learning Pipeline Module
+  x= 136.8 y= 645.7 size=14.0 font=TimesNewRomanPSMT          | The pipeline module prepares data, trains baseline and candidate
+  x=  72.0 y= 669.8 size=14.0 font=TimesNewRomanPSMT          | models, and produces reference predictions. The prototype uses a tabular dataset
+  x=  72.0 y= 694.1 size=14.0 font=TimesNewRomanPSMT          | with 4,000 samples, 20 numerical features and four classes. The data is split into
+  x=  72.0 y= 718.2 size=14.0 font=TimesNewRomanPSMT          | 70 percent training, 15 percent validation and 15 percent test. A stratified
+  x=  72.0 y= 742.3 size=14.0 font=TimesNewRomanPSMT          | sample of 500 test inputs is frozen as the reference set. The preprocessing
+
+===== PAGE 42 size=595x842 =====
+  x= 291.6 y= 791.0 size=11.0 font=ArialMT                    | 33
+  x=  93.5 y=  68.9 size= 9.5 font=TimesNewRomanPS-BoldMT     | COMPONENT
+  x= 202.4 y=  68.9 size= 9.5 font=TimesNewRomanPS-BoldMT     | MINIMUM SPECIFICATION
+  x= 398.8 y=  68.9 size= 9.5 font=TimesNewRomanPS-BoldMT     | RECOMMENDED
+  x= 114.1 y=  87.8 size= 9.5 font=TimesNewRomanPSMT          | Other
+  x= 180.8 y=  87.8 size= 9.5 font=TimesNewRomanPSMT          | Keyboard and mouse
+  x= 360.8 y=  91.9 size= 9.5 font=TimesNewRomanPSMT          | UPS for uninterrupted blockchain
+  x= 360.8 y= 104.2 size= 9.5 font=TimesNewRomanPSMT          | session
+  x=  72.0 y= 163.4 size=14.0 font=TimesNewRomanPS-BoldItal   | 6.2.2 Software Requirements
+  x= 136.8 y= 191.5 size=14.0 font=TimesNewRomanPSMT          | All software components are open source. Table 6.2 lists the tools
+  x=  72.0 y= 215.8 size=14.0 font=TimesNewRomanPSMT          | and their roles.
+  x= 217.4 y= 249.1 size=11.0 font=TimesNewRomanPS-BoldMT     | Table 6.2: Software Requirements
+  x= 108.5 y= 271.1 size= 9.5 font=TimesNewRomanPS-BoldMT     | SOFTWARE
+  x= 213.6 y= 271.1 size= 9.5 font=TimesNewRomanPS-BoldMT     | VERSION USED
+  x= 389.0 y= 271.1 size= 9.5 font=TimesNewRomanPS-BoldMT     | PURPOSE
+  x=  84.7 y= 290.1 size= 9.5 font=TimesNewRomanPSMT          | Windows / Linux / macOS
+  x= 202.4 y= 290.1 size= 9.5 font=TimesNewRomanPSMT          | Windows 11
+  x= 306.8 y= 290.1 size= 9.5 font=TimesNewRomanPSMT          | Host operating system
+  x= 122.3 y= 308.9 size= 9.5 font=TimesNewRomanPSMT          | Python
+  x= 202.4 y= 308.9 size= 9.5 font=TimesNewRomanPSMT          | 3.12
+  x= 306.8 y= 308.9 size= 9.5 font=TimesNewRomanPSMT          | Application, ML pipeline and scripting
+  x= 125.4 y= 327.9 size= 9.5 font=TimesNewRomanPSMT          | Flask
+  x= 202.4 y= 327.9 size= 9.5 font=TimesNewRomanPSMT          | 3.x
+  x= 306.8 y= 327.9 size= 9.5 font=TimesNewRomanPSMT          | Web dashboard and REST endpoints
+  x= 114.4 y= 346.7 size= 9.5 font=TimesNewRomanPSMT          | scikit-learn
+  x= 202.4 y= 346.7 size= 9.5 font=TimesNewRomanPSMT          | 1.5
+  x= 306.8 y= 346.7 size= 9.5 font=TimesNewRomanPSMT          | Model training and probability prediction
+  x= 104.3 y= 365.5 size= 9.5 font=TimesNewRomanPSMT          | NumPy / pandas
+  x= 202.4 y= 365.5 size= 9.5 font=TimesNewRomanPSMT          | 1.26 / 2.x
+  x= 306.8 y= 365.5 size= 9.5 font=TimesNewRomanPSMT          | Data handling and numerical operations
+  x= 118.5 y= 384.5 size= 9.5 font=TimesNewRomanPSMT          | Web3.py
+  x= 202.4 y= 384.5 size= 9.5 font=TimesNewRomanPSMT          | 7.x
+  x= 306.8 y= 384.5 size= 9.5 font=TimesNewRomanPSMT          | Smart contract interaction from Python
+  x= 120.6 y= 403.4 size= 9.5 font=TimesNewRomanPSMT          | Solidity
+  x= 202.4 y= 403.4 size= 9.5 font=TimesNewRomanPSMT          | 0.8.20
+  x= 306.8 y= 403.4 size= 9.5 font=TimesNewRomanPSMT          | ModelFingerprintRegistry smart contract
+  x= 120.4 y= 422.2 size= 9.5 font=TimesNewRomanPSMT          | Hardhat
+  x= 202.4 y= 422.2 size= 9.5 font=TimesNewRomanPSMT          | 2.22
+  x= 306.8 y= 422.2 size= 9.5 font=TimesNewRomanPSMT          | Local blockchain, compilation and contract tests
+  x= 121.9 y= 441.2 size= 9.5 font=TimesNewRomanPSMT          | SQLite
+  x= 202.4 y= 441.2 size= 9.5 font=TimesNewRomanPSMT          | 3.x
+  x= 306.8 y= 441.2 size= 9.5 font=TimesNewRomanPSMT          | Audit database
+  x= 115.3 y= 460.0 size= 9.5 font=TimesNewRomanPSMT          | ReportLab
+  x= 202.4 y= 460.0 size= 9.5 font=TimesNewRomanPSMT          | 4.x
+  x= 306.8 y= 460.0 size= 9.5 font=TimesNewRomanPSMT          | PDF report generation
+  x=  86.7 y= 479.0 size= 9.5 font=TimesNewRomanPSMT          | HTML / CSS / JavaScript
+  x= 202.4 y= 479.0 size= 9.5 font=TimesNewRomanPSMT          | HTML5 / CSS3 / ES6
+  x= 306.8 y= 479.0 size= 9.5 font=TimesNewRomanPSMT          | Dashboard templates and client-side behaviour
+  x= 129.6 y= 497.8 size= 9.5 font=TimesNewRomanPSMT          | Git
+  x= 202.4 y= 497.8 size= 9.5 font=TimesNewRomanPSMT          | 2.x
+  x= 306.8 y= 497.8 size= 9.5 font=TimesNewRomanPSMT          | Source control
+  x=  72.0 y= 559.0 size=14.0 font=TimesNewRomanPS-BoldItal   | 6.3 Server-Side Script
+  x= 136.8 y= 589.3 size=14.0 font=TimesNewRomanPSMT          | The server-side script is a Flask application that exposes the
+  x=  72.0 y= 613.4 size=14.0 font=TimesNewRomanPSMT          | enrolment, verification, history and report routes. Each route is a thin controller:
+  x=  72.0 y= 637.5 size=14.0 font=TimesNewRomanPSMT          | it validates the request, calls a service function and renders the result. The
+  x=  72.0 y= 661.6 size=14.0 font=TimesNewRomanPSMT          | service functions implement descriptor validation, fingerprint generation,
+  x=  72.0 y= 685.8 size=14.0 font=TimesNewRomanPSMT          | comparison, blockchain access, audit persistence and report generation.
+  x=  72.0 y= 710.0 size=14.0 font=TimesNewRomanPSMT          | Separating the routes from the services keeps the HTTP layer small and allows
+  x=  72.0 y= 734.1 size=14.0 font=TimesNewRomanPSMT          | the same logic to be exercised by unit tests and by the JSON API.
+
+===== PAGE 44 size=595x842 =====
+  x= 291.6 y= 791.0 size=11.0 font=ArialMT                    | 35
+  x=  72.0 y=  72.6 size=14.0 font=TimesNewRomanPSMT          | object-oriented and functional programming. Python was chosen for this project
+  x=  72.0 y=  96.7 size=14.0 font=TimesNewRomanPSMT          | because of its mature machine learning ecosystem and its clear syntax, which
+  x=  72.0 y= 120.8 size=14.0 font=TimesNewRomanPSMT          | keeps the application, the fingerprint engine, the comparison logic, the audit
+  x=  72.0 y= 145.1 size=14.0 font=TimesNewRomanPSMT          | layer and the reporting layer consistent.
+  x= 136.8 y= 181.2 size=14.0 font=TimesNewRomanPSMT          | The prototype also uses Solidity for the ModelFingerprintRegistry
+  x=  72.0 y= 205.3 size=14.0 font=TimesNewRomanPSMT          | contract, JavaScript for the Hardhat deployment and test scripts, SQL for the
+  x=  72.0 y= 229.5 size=14.0 font=TimesNewRomanPSMT          | audit database, and HTML, CSS and JavaScript for the dashboard templates.
+  x=  72.0 y= 253.7 size=14.0 font=TimesNewRomanPSMT          | Solidity is the contract language of the Ethereum Virtual Machine; it provides
+  x=  72.0 y= 277.8 size=14.0 font=TimesNewRomanPSMT          | the append-only storage and events that make the fingerprint record tamper-
+  x=  72.0 y= 301.9 size=14.0 font=TimesNewRomanPSMT          | evident. JavaScript and Hardhat provide a deterministic local chain and a
+  x=  72.0 y= 326.1 size=14.0 font=TimesNewRomanPSMT          | repeatable deployment process. SQLite supplies a zero-configuration relational
+  x=  72.0 y= 350.3 size=14.0 font=TimesNewRomanPSMT          | store, and ReportLab generates the PDF output.
+  x=  72.0 y= 388.5 size=14.0 font=TimesNewRomanPS-BoldItal   | 6.5 Testing and Results
+  x= 136.8 y= 418.6 size=14.0 font=TimesNewRomanPSMT          | This section describes how the prototype was tested, presents the
+  x=  72.0 y= 442.7 size=14.0 font=TimesNewRomanPSMT          | functional test cases and the scenario-based validation, and reports the measured
+  x=  72.0 y= 466.8 size=14.0 font=TimesNewRomanPSMT          | performance. The objective was not only to show that the code runs, but to
+  x=  72.0 y= 491.0 size=14.0 font=TimesNewRomanPSMT          | show that the decision logic separates legitimate updates from attacks and that
+  x=  72.0 y= 515.2 size=14.0 font=TimesNewRomanPSMT          | the evidence trail is complete.
+  x=  72.0 y= 551.5 size=14.0 font=TimesNewRomanPS-BoldItal   | 6.5.1 Testing Objectives and Environment
+  x= 136.8 y= 579.4 size=14.0 font=TimesNewRomanPSMT          | Testing pursued four objectives: verify each module against its
+  x=  72.0 y= 603.7 size=14.0 font=TimesNewRomanPSMT          | specification, verify the end-to-end enrolment and verification workflow, verify
+  x=  72.0 y= 627.8 size=14.0 font=TimesNewRomanPSMT          | behaviour under adversarial scenarios, and measure practical performance on
+  x=  72.0 y= 651.9 size=14.0 font=TimesNewRomanPSMT          | the target hardware. The test environment is summarised in Table 6.3. The same
+  x=  72.0 y= 676.0 size=14.0 font=TimesNewRomanPSMT          | machine hosted the Flask application, the Hardhat node and the SQLite
+  x=  72.0 y= 700.3 size=14.0 font=TimesNewRomanPSMT          | database, which is representative of a demonstration deployment.

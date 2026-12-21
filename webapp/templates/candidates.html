@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+{% block title %}Candidates{% endblock %}
+{% block page_eyebrow %}Model analysis{% endblock %}
+{% block page_title %}Candidate models{% endblock %}
+{% block page_subtitle %}Evaluate a candidate on the fixed reference dataset and compare it with the trusted baseline{% endblock %}
+{% block page_actions %}
+  <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('main.candidates') }}#upload">Upload descriptor</a>
+  <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('main.baseline') }}">View baseline</a>
+{% endblock %}
+
+{% block content %}
+<section class="row g-3">
+  <div class="col-xl-7">
+    <div class="panel h-100">
+      <div class="panel-header">
+        <div>
+          <h3 class="panel-title">Registered candidates</h3>
+          <p class="panel-subtitle">All candidates use the same 45 reference rows and preprocessing version.</p>
+        </div>
+        <span class="badge status-badge text-bg-light">{{ candidates|length }} registered{% if kind_breakdown %} · {{ kind_breakdown.get('clone', 0) }} control, {{ kind_breakdown.get('retrained', 0) }} retrain, {{ kind_breakdown.get('simulated_tamper', 0) }} tamper{% endif %}</span>
+      </div>
+
+      {% if candidates %}
+      <div class="table-responsive">
+        <table class="table table-modern align-middle mb-0">
+          <thead>
+            <tr>
+              <th>Candidate</th>
+              <th>Provenance</th>
+              <th>Fingerprint</th>
+              <th class="text-end">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in candidates %}
+            {% set c = item.entry %}
+            <tr>
+              <td>
+                <a class="fw-semibold text-decoration-none" href="{{ url_for('main.candidate_view', candidate_id=c.candidate_id) }}">{{ c.display_name }}</a>
+                <div class="text-muted small"><code>{{ c.candidate_id }}</code></div>
+                <div class="small text-muted mt-1">{{ c.expected_behavior }}</div>
+              </td>
+              <td>
+                <span class="badge status-badge text-bg-{{ c.kind|status_class }}">{{ c.kind|status_label }}</span>
+                <div class="text-muted small mt-1">{{ c.source }}</div>
+              </td>
+              <td>
+                {% if item.fingerprint %}
+                  <code class="hash" title="{{ item.fingerprint.fingerprint_hash }}">{{ item.fingerprint.fingerprint_hash|short_hash(12) }}</code>
+                  <div class="small text-success mt-1">Fingerprint generated</div>
+                {% else %}
+                  <span class="text-muted small">Not analyzed yet</span>
+                {% endif %}
+              </td>
+              <td class="text-end text-nowrap">
+                <a class="btn btn-xs btn-outline-secondary" href="{{ url_for('main.candidate_view', candidate_id=c.candidate_id) }}">Details</a>
+                <form class="d-inline" method="post" action="{{ url_for('main.analyze') }}" data-loading>
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                  <input type="hidden" name="candidate_id" value="{{ c.candidate_id }}">
+                  <button class="btn btn-xs btn-brand" type="submit">Analyze</button>
+                </form>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <div class="empty-state">
+        <h4>No candidates registered</h4>
+        <p>Generate the demonstration set with <code>python scripts/bootstrap.py</code> or upload a descriptor.</p>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="col-xl-5" id="upload">
+    <div class="panel h-100">
+      <div class="panel-header">
+        <div>
+          <h3 class="panel-title">Upload a candidate descriptor</h3>
+          <p class="panel-subtitle">Declarative JSON only. The server builds the model.</p>
+        </div>
+        <a class="panel-link" href="{{ url_for('main.descriptor_example') }}">Example .json</a>
+      </div>
+      <div class="security-note mb-3">
+        <strong>Safe by design.</strong> The application does not accept Python files,
+        joblib or pickle uploads. Arbitrary pickle loading can execute code. Uploaded
+        descriptors select only allow-listed behavior transforms applied to the trusted
+        baseline artifact.
+      </div>
+      <form method="post" action="{{ url_for('main.candidate_upload') }}" enctype="multipart/form-data" data-loading>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="mb-3">
+          <label class="form-label" for="descriptor_file">Descriptor file (.json)</label>
+          <input class="form-control form-control-sm" id="descriptor_file" name="descriptor_file" type="file" accept=".json,application/json">
+          <div class="form-text">Maximum {{ max_upload_bytes }} bytes. Filename is never used as a filesystem path.</div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="descriptor_json">Or paste JSON</label>
+          <textarea class="form-control form-control-sm font-monospace" id="descriptor_json" name="descriptor_json" rows="8" placeholder='{
+  "schema_version": "candidate-spec/1.0",
+  "candidate_id": "lab-example-shift",
+  "display_name": "Lab example shift",
+  "mode": "confidence_smoothing",
+  "params": {"blend": 0.25}
+}'></textarea>
+          <div class="form-text">Use either a file above <strong>or</strong> paste JSON here — not both.</div>
+        </div>
+        <button class="btn btn-brand btn-sm w-100" type="submit">Validate and register candidate</button>
+      </form>
+      <hr class="my-3">
+      <h4 class="subheading">Supported controlled behaviors</h4>
+      <ul class="compact-list">
+        <li><code>class_rotation</code> — rotates probabilities for a deterministic subset of rows.</li>
+        <li><code>confidence_smoothing</code> — blends probabilities toward uniform.</li>
+      </ul>
+      <p class="small text-muted mb-0">
+        Candidate IDs are unique. Uploads are bounded, validated field by field, and
+        stored as server-generated artifacts inside <code>data/models/candidates</code>.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="panel mt-3">
+  <div class="panel-header">
+    <div>
+      <h3 class="panel-title">Demonstration dataset</h3>
+      <p class="panel-subtitle">Generated samples include controls, legitimate retrains, and simulated tampering for demos.</p>
+    </div>
+  </div>
+  <div class="row g-3">
+    <div class="col-md-6 col-xl-3">
+      <div class="example-card">
+        <span class="badge status-badge text-bg-secondary">Control</span>
+        <h4>baseline-clone</h4>
+        <p>Identical behavior. Expected ~100% agreement and matching fingerprint.</p>
+      </div>
+    </div>
+    <div class="col-md-6 col-xl-3">
+      <div class="example-card">
+        <span class="badge status-badge text-bg-info">Legitimate retrain</span>
+        <h4>retrained-c100 / retrained-c05</h4>
+        <p>Same algorithm, different regularization. Often close; small shifts can still appear.</p>
+      </div>
+    </div>
+    <div class="col-md-6 col-xl-3">
+      <div class="example-card">
+        <span class="badge status-badge text-bg-info">Algorithm change</span>
+        <h4>retrained-tree</h4>
+        <p>Different model family (Decision Tree). Expect larger legitimate behavioral differences.</p>
+      </div>
+    </div>
+    <div class="col-md-6 col-xl-3">
+      <div class="example-card">
+        <span class="badge status-badge text-bg-danger">Simulated tamper</span>
+        <h4>tampered-*</h4>
+        <p>Label rotation / confidence smoothing. Look for mismatches, anomalies, and chain mismatch.</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

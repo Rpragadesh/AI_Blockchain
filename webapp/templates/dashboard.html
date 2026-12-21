@@ -1,0 +1,447 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block page_eyebrow %}Overview{% endblock %}
+{% block page_title %}Model integrity dashboard{% endblock %}
+{% block page_subtitle %}{{ project_title }}{% endblock %}
+{% block page_actions %}
+  <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('main.about') }}">How it works</a>
+  <a class="btn btn-sm btn-brand" href="{{ url_for('main.candidates') }}">Analyze a candidate</a>
+{% endblock %}
+
+{% block content %}
+{% set latest = context.latest_audit %}
+{% set latest_report = context.latest_report %}
+{% set chain = context.blockchain %}
+<section class="hero-card" id="overview">
+  <div class="hero-glow"></div>
+  <div class="row g-4 align-items-center position-relative">
+    <div class="col-xl-7">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="hero-chip">AI behavior analysis</span>
+        <span class="hero-chip">SHA-256 fingerprint</span>
+        <span class="hero-chip">Solidity registry</span>
+      </div>
+      <h2 class="hero-title">Trust is not a weight file. It is verifiable behavior.</h2>
+      <p class="hero-copy">
+        This framework exercises a trusted model and candidate models on a fixed reference
+        dataset, commits their predictions and probabilities to a canonical SHA-256
+        fingerprint, and checks that commitment against a trusted record anchored in a
+        blockchain smart contract.
+      </p>
+      <div class="d-flex flex-wrap gap-2">
+        <a class="btn btn-light btn-sm" href="{{ url_for('main.baseline') }}">Inspect trusted baseline</a>
+        <a class="btn btn-hero-ghost btn-sm" href="{{ url_for('main.blockchain') }}">View blockchain anchor</a>
+      </div>
+    </div>
+    <div class="col-xl-5">
+      <div class="hero-visual mb-3">
+        <canvas id="hero3d" aria-label="3D fingerprint and blockchain visualization" role="img"></canvas>
+        <div class="hero-visual-label">
+          <span>Live 3D fingerprint model · drag to rotate</span>
+          <span>Baseline ↔ Chain</span>
+        </div>
+      </div>
+      <div class="hero-status-card">
+        <div class="hero-status-label">Latest assessment</div>
+        {% if latest %}
+          <div class="hero-status-value">{{ latest.assessment|assessment_label }}</div>
+          <div class="hero-status-meta">{{ latest.candidate_name }}</div>
+          <div class="hero-status-row">
+            <span>Agreement</span><strong>{{ '%.2f'|format(latest.agreement) if latest.agreement is not none else '—' }}%</strong>
+          </div>
+          <div class="hero-status-row">
+            <span>Chain</span><strong>{{ latest.blockchain_status|status_label }}</strong>
+          </div>
+          <a class="hero-link" href="{{ url_for('main.comparison', audit_id=latest.audit_id) }}">Open comparison →</a>
+        {% else %}
+          <div class="hero-status-value">Awaiting first analysis</div>
+          <div class="hero-status-meta">The baseline is ready. Run a candidate analysis to create an auditable comparison.</div>
+          <a class="hero-link" href="{{ url_for('main.candidates') }}">Start analysis →</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-nav mt-3" id="section-nav">
+  <span class="label">Jump to</span>
+  <a href="#metrics">Metrics</a>
+  <a href="#features">Features</a>
+  <a href="#charts">Charts</a>
+  <a href="#recent">Recent audits</a>
+  <a href="#workflow">Workflow</a>
+</div>
+
+{% if not context.baseline.ready %}
+<div class="alert alert-warning d-flex flex-wrap justify-content-between align-items-center gap-2 mt-3">
+  <div><strong>Trusted baseline is not ready.</strong> {{ context.baseline.error or 'Initialize the baseline before running comparisons.' }}</div>
+  <a class="btn btn-sm btn-outline-dark" href="{{ url_for('main.baseline') }}">Open baseline page</a>
+</div>
+{% endif %}
+
+<section class="row g-3 mt-1" id="metrics">
+  <div class="col-sm-6 col-xl-3">
+    <div class="metric-card">
+      <div class="metric-icon bg-soft-success">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 12.5 9.5 17 19 7"/></svg>
+      </div>
+      <div class="metric-label">Trusted baseline</div>
+      <div class="metric-value">{{ 'Ready' if context.baseline.ready else 'Not ready' }}</div>
+      <div class="metric-foot">
+        <span class="badge status-badge text-bg-{{ 'success' if context.baseline.ready else 'danger' }}">{{ 'Verified locally' if context.baseline.ready else 'Action needed' }}</span>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <div class="metric-card">
+      <div class="metric-icon bg-soft-primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 3h6M10 3v5L5.5 17A2.5 2.5 0 0 0 7.7 21h8.6a2.5 2.5 0 0 0 2.2-4L14 8V3"/><path d="M7 15h10"/></svg>
+      </div>
+      <div class="metric-label">Candidate models</div>
+      <div class="metric-value">{{ context.candidate_count }}</div>
+      <div class="metric-foot"><a href="{{ url_for('main.candidates') }}">Manage candidates</a></div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <div class="metric-card">
+      <div class="metric-icon bg-soft-info">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>
+      </div>
+      <div class="metric-label">Latest agreement</div>
+      <div class="metric-value">{{ '%.1f'|format(latest.agreement) ~ '%' if latest and latest.agreement is not none else '—' }}</div>
+      <div class="metric-foot">{{ latest.candidate_name if latest else 'No analyses yet' }}</div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <div class="metric-card">
+      <div class="metric-icon bg-soft-warning">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3 2.8 19h18.4L12 3Z"/><path d="M12 9v4.5"/><circle cx="12" cy="16.6" r=".8" fill="currentColor" stroke="none"/></svg>
+      </div>
+      <div class="metric-label">Detected rule violations</div>
+      <div class="metric-value">{{ latest.anomaly_count if latest else '0' }}</div>
+      <div class="metric-foot">
+        {% if latest %}<a href="{{ url_for('main.comparison', audit_id=latest.audit_id) }}">Review latest findings</a>{% else %}No findings{% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="row g-3 mt-1">
+  <div class="col-sm-6 col-xl-3">
+    <div class="metric-card metric-card-compact">
+      <div class="d-flex justify-content-between align-items-start">
+        <div>
+          <div class="metric-label">Blockchain anchor</div>
+          <div class="d-flex align-items-center gap-2 mt-1">
+            <span class="chain-dot {% if chain.status == 'available' %}online{% else %}offline{% endif %}"></span>
+            <strong>{{ chain.status|status_label }}</strong>
+          </div>
+        </div>
+        <a class="metric-link" href="{{ url_for('main.blockchain') }}">Details</a>
+      </div>
+      <div class="metric-foot mt-2">
+        {% if chain.status == 'available' %}
+          {{ chain.network }} · {{ chain.contract_address|short_hash(8) }}
+        {% else %}
+          Local comparison available; on-chain claim unavailable.
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <div class="metric-card metric-card-compact">
+      <div class="d-flex justify-content-between align-items-start">
+        <div>
+          <div class="metric-label">Audit records</div>
+          <div class="metric-value fs-4">{{ context.audit_summary.total }}</div>
+        </div>
+        <a class="metric-link" href="{{ url_for('main.audits') }}">History</a>
+      </div>
+      <div class="metric-foot mt-2">{{ context.audit_summary.verified }} verified · {{ context.audit_summary.failed }} failed</div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <div class="metric-card metric-card-compact">
+      <div class="d-flex justify-content-between align-items-start">
+        <div>
+          <div class="metric-label">Candidate fingerprints</div>
+          <div class="metric-value fs-4">{{ context.candidates|selectattr('fingerprint')|list|length }}</div>
+        </div>
+        <a class="metric-link" href="{{ url_for('main.candidates') }}">Models</a>
+      </div>
+      <div class="metric-foot mt-2">of {{ context.candidate_count }} registered candidates analyzed</div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <div class="metric-card metric-card-compact">
+      <div class="d-flex justify-content-between align-items-start">
+        <div>
+          <div class="metric-label">Baseline trained</div>
+          <div class="metric-value fs-6">{{ context.baseline.trained_at|datetime }}</div>
+        </div>
+        <a class="metric-link" href="{{ url_for('main.baseline') }}">Model</a>
+      </div>
+      <div class="metric-foot mt-2">{{ context.baseline.algorithm or '—' }}</div>
+    </div>
+  </div>
+</section>
+
+
+<div class="panel mt-3 reveal-3d" id="visual-metrics">
+  <div class="panel-header">
+    <div>
+      <h3 class="panel-title">Live metrics model</h3>
+      <p class="panel-subtitle">A 3D view representing baseline, candidate, and verification signals.</p>
+    </div>
+    <span class="badge status-badge text-bg-light">3D model</span>
+  </div>
+  <div class="model-3d-slot"><canvas id="model3dMetrics" aria-label="3D metrics model" role="img"></canvas><div class="model-label">Metrics cube model · drag to rotate</div></div>
+</div>
+
+<section class="panel mt-3" id="features">
+  <div class="panel-header">
+    <div>
+      <h3 class="panel-title">Platform features</h3>
+      <p class="panel-subtitle">Core capabilities of this project — scroll sideways to explore each module.</p>
+    </div>
+    <span class="scroll-hint">Scroll →</span>
+  </div>
+  <div class="feature-scroll">
+    <a class="feature-3d-card reveal-3d reveal-delay-1 feature-link-card" href="{{ url_for('main.feature_detail', slug='behavioral-fingerprinting') }}">
+      <div class="feature-3d-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3 4 7l8 4 8-4-8-4Z"/><path d="m4 12 8 4 8-4"/><path d="m4 17 8 4 8-4"/></svg></div>
+      <h4>Behavioral Fingerprinting</h4>
+      <p>Builds a deterministic SHA-256 fingerprint from predictions/probabilities on a fixed reference dataset.</p>
+      <span class="feature-3d-tag">Core ML</span>
+      <span class="feature-open">Open page →</span>
+    </a>
+    <a class="feature-3d-card reveal-3d reveal-delay-2 feature-link-card" href="{{ url_for('main.feature_detail', slug='blockchain-anchor') }}">
+      <div class="feature-3d-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10 13a5 5 0 0 0 7.1 0l3.5-3.5a5 5 0 0 0-7.1-7.1l-2 2"/><path d="M14 11a5 5 0 0 0-7.1 0l-3.5 3.5a5 5 0 1 0 7.1 7.1l2-2"/></svg></div>
+      <h4>Blockchain Anchor</h4>
+      <p>Registers the trusted baseline fingerprint on a local Hardhat smart contract for tamper-evident verification.</p>
+      <span class="feature-3d-tag">Solidity + Web3</span>
+      <span class="feature-open">Open page →</span>
+    </a>
+    <a class="feature-3d-card reveal-3d reveal-delay-3 feature-link-card" href="{{ url_for('main.feature_detail', slug='drift-anomaly-rules') }}">
+      <div class="feature-3d-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></div>
+      <h4>Drift & Anomaly Rules</h4>
+      <p>Transparent thresholds flag prediction disagreement and probability divergence — not a black-box “attack” label.</p>
+      <span class="feature-3d-tag">Explainable</span>
+      <span class="feature-open">Open page →</span>
+    </a>
+    <a class="feature-3d-card reveal-3d reveal-delay-4 feature-link-card" href="{{ url_for('main.feature_detail', slug='audit-reports') }}">
+      <div class="feature-3d-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg></div>
+      <h4>Audit Reports</h4>
+      <p>Every analysis is saved as an audit record with exportable JSON, CSV, and PDF evidence.</p>
+      <span class="feature-3d-tag">Reports</span>
+      <span class="feature-open">Open page →</span>
+    </a>
+    <a class="feature-3d-card reveal-3d reveal-delay-1 feature-link-card" href="{{ url_for('main.feature_detail', slug='safe-candidate-upload') }}">
+      <div class="feature-3d-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2 3 6.5V11c0 5.25 3.8 9.74 9 11 5.2-1.26 9-5.75 9-11V6.5L12 2Z"/><path d="m9 12 2 2 4-5"/></svg></div>
+      <h4>Safe Candidate Upload</h4>
+      <p>Accepts JSON descriptors only (no pickle/joblib uploads). Server builds candidates from allow-listed behaviors.</p>
+      <span class="feature-3d-tag">Security</span>
+      <span class="feature-open">Open page →</span>
+    </a>
+  </div>
+</section>
+<div class="panel mt-3 reveal-3d" id="visual-analysis">
+  <div class="panel-header">
+    <div>
+      <h3 class="panel-title">Analysis 3D model</h3>
+      <p class="panel-subtitle">A 3D view representing agreement, drift, and anomaly signals across analyses.</p>
+    </div>
+    <span class="badge status-badge text-bg-light">3D model</span>
+  </div>
+  <div class="model-3d-slot"><canvas id="model3dCharts" aria-label="3D chart model" role="img"></canvas><div class="model-label">Analysis pyramid model</div></div>
+</div>
+
+<section class="row g-3 mt-1" id="charts">
+  <div class="col-xl-7">
+    <div class="panel h-100">
+      <div class="panel-header">
+        <div>
+          <h3 class="panel-title">Agreement over time</h3>
+          <p class="panel-subtitle">Prediction agreement for recent candidate analyses. Blockchain status is shown separately.</p>
+        </div>
+        <span class="badge status-badge text-bg-light">Last {{ chart_data.labels|length }} runs</span>
+      </div>
+      {% if chart_data.labels %}
+        <div class="chart-wrap"><canvas id="agreementChart" aria-label="Prediction agreement chart" role="img"></canvas></div>
+        <div class="chart-legend">
+          <span><i class="legend-dot dot-primary"></i>No significant difference</span>
+          <span><i class="legend-dot dot-warning"></i>Suspicious change</span>
+          <span><i class="legend-dot dot-danger"></i>Verification failed</span>
+        </div>
+      {% else %}
+        <div class="empty-state">
+          <div class="empty-icon">∿</div>
+          <h4>No analyses recorded yet</h4>
+          <p>Analyze the identical baseline clone first, then a tampered candidate to see the contrast.</p>
+          <a class="btn btn-sm btn-brand" href="{{ url_for('main.candidates') }}">Go to candidates</a>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+  <div class="col-xl-5">
+    <div class="panel h-100">
+      <div class="panel-header">
+        <div>
+          <h3 class="panel-title">Detection policy</h3>
+          <p class="panel-subtitle">Transparent thresholds, not an opaque attack classifier.</p>
+        </div>
+        <a class="panel-link" href="{{ url_for('main.about') }}">Explain</a>
+      </div>
+      <ul class="policy-list">
+        <li>
+          <span>Minimum prediction agreement</span>
+          <strong>{{ thresholds.min_prediction_agreement }}%</strong>
+        </li>
+        <li>
+          <span>Maximum mean probability shift</span>
+          <strong>{{ thresholds.max_mean_probability_shift }}</strong>
+        </li>
+        <li>
+          <span>Maximum single probability shift</span>
+          <strong>{{ thresholds.max_max_probability_shift }}</strong>
+        </li>
+        <li>
+          <span>Maximum accuracy drop</span>
+          <strong>{{ thresholds.max_accuracy_drop }}</strong>
+        </li>
+      </ul>
+      <div class="info-callout">
+        <strong>Behavioral anomaly ≠ attack.</strong>
+        A legitimate retrain can cross a threshold. The report separates behavioral
+        evidence, fingerprint mismatch, and on-chain verification.
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="panel mt-3" id="recent">
+  <div class="panel-header">
+    <div>
+      <h3 class="panel-title">Recent audit history</h3>
+      <p class="panel-subtitle">Local records supplement the blockchain; they are not themselves tamper-proof.</p>
+    </div>
+    <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('main.audits') }}">View all audits</a>
+  </div>
+  {% if context.recent_audits %}
+  <div class="table-responsive">
+    <table class="table table-modern align-middle mb-0">
+      <thead>
+        <tr>
+          <th>When</th>
+          <th>Candidate</th>
+          <th>Assessment</th>
+          <th class="text-end">Agreement</th>
+          <th class="text-end">Rules fired</th>
+          <th>Chain</th>
+          <th class="text-end">Report</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in context.recent_audits %}
+        <tr>
+          <td class="text-nowrap text-muted small">{{ row.created_at|datetime }}</td>
+          <td>
+            <div class="fw-semibold">{{ row.candidate_name }}</div>
+            <div class="text-muted small">{{ row.candidate_id }}</div>
+          </td>
+          <td><span class="badge status-badge text-bg-{{ row.assessment|assessment_class }}">{{ row.assessment|assessment_label }}</span></td>
+          <td class="text-end">{{ '%.2f'|format(row.agreement) ~ '%' if row.agreement is not none else '—' }}</td>
+          <td class="text-end">{{ row.anomaly_count }}</td>
+          <td><span class="badge status-badge text-bg-{{ row.blockchain_status|status_class }}">{{ row.blockchain_status|status_label }}</span></td>
+          <td class="text-end text-nowrap">
+            <a class="btn btn-xs btn-outline-secondary" href="{{ url_for('main.comparison', audit_id=row.audit_id) }}">View</a>
+            <a class="btn btn-xs btn-outline-secondary" href="{{ url_for('main.export_audit', audit_id=row.audit_id, format_name='json') }}">JSON</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty-state compact">
+    <h4>No audit records</h4>
+    <p>Analyses will appear here with fingerprint hashes, verification results, and export links.</p>
+  </div>
+  {% endif %}
+</section>
+
+<div class="panel mt-3 reveal-3d" id="visual-trust-chain">
+  <div class="panel-header">
+    <div>
+      <h3 class="panel-title">Trust-chain 3D model</h3>
+      <p class="panel-subtitle">A 3D view of the baseline-to-blockchain verification flow.</p>
+    </div>
+    <span class="badge status-badge text-bg-light">3D model</span>
+  </div>
+  <div class="model-3d-slot"><canvas id="model3dWorkflow" aria-label="3D workflow model" role="img"></canvas><div class="model-label">Blockchain trust-chain model</div></div>
+</div>
+
+<section class="panel mt-3" id="workflow">
+  <div class="panel-header">
+    <div>
+      <h3 class="panel-title">End-to-end workflow</h3>
+      <p class="panel-subtitle">Every stage is implemented and connected to the dashboard.</p>
+    </div>
+  </div>
+  <div class="workflow-grid">
+    <div class="workflow-step"><span>01</span><strong>Fixed reference data</strong><p>45 Iris samples, SHA-256 verified.</p></div>
+    <div class="workflow-step"><span>02</span><strong>Behavioral fingerprint</strong><p>Canonical predictions and probabilities.</p></div>
+    <div class="workflow-step"><span>03</span><strong>Candidate analysis</strong><p>Same preprocessing, same inputs.</p></div>
+    <div class="workflow-step"><span>04</span><strong>Threshold detection</strong><p>Agreement, divergence, metric delta.</p></div>
+    <div class="workflow-step"><span>05</span><strong>On-chain verification</strong><p>Compare with the registered hash.</p></div>
+    <div class="workflow-step"><span>06</span><strong>Auditable export</strong><p>JSON, CSV, PDF and local history.</p></div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+{% if chart_data.labels %}
+<script src="{{ url_for('static', filename='vendor/chart.umd.min.js') }}"></script>
+<script>
+  (function () {
+    const raw = {{ chart_data|tojson }};
+    const canvas = document.getElementById('agreementChart');
+    if (!canvas || !window.Chart) return;
+    const colors = raw.assessments.map(function (assessment) {
+      if (assessment === 'verification_failed') return '#dc3545';
+      if (assessment === 'suspicious_behavioral_change') return '#f59e0b';
+      return '#2563eb';
+    });
+    new Chart(canvas, {
+      type: 'bar',
+      data: {
+        labels: raw.labels,
+        datasets: [{
+          label: 'Prediction agreement (%)',
+          data: raw.agreement,
+          backgroundColor: colors,
+          borderRadius: 6,
+          maxBarThickness: 38
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              title: function (items) { return raw.candidates[items[0].dataIndex]; },
+              label: function (item) { return item.parsed.y.toFixed(2) + '% agreement'; }
+            }
+          }
+        },
+        scales: {
+          y: { beginAtZero: false, min: 0, max: 100, grid: { color: 'rgba(148,163,184,0.15)' }, ticks: { callback: function(v){ return v + '%'; }, color: '#9aa8bc' } },
+          x: { grid: { display: false }, ticks: { color: '#9aa8bc', maxRotation: 0, autoSkip: true } }
+        }
+      }
+    });
+  })();
+</script>
+{% endif %}
+{% endblock %}

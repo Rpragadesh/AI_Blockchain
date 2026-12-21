@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Runtime data and generated artifacts
+data/audit.db
+data/reports/*.json
+data/reports/*.csv
+data/reports/*.pdf
+data/uploads/*
+data/models/**/*.joblib
+data/fingerprints/*.json
+data/fingerprints/candidates/*.json
+data/reference/*
+!data/reference/.gitkeep
+!data/models/.gitkeep
+!data/reports/.gitkeep
+!data/uploads/.gitkeep
+
+# Node / Hardhat
+blockchain/node_modules/
+blockchain/cache/
+blockchain/artifacts/
+blockchain/deployments/*.json
+blockchain/typechain-types/
+blockchain/coverage/
+blockchain/.env
+
+# Logs and editor files
+*.log
+.DS_Store
+.idea/
+.vscode/

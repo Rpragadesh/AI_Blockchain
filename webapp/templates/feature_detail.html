@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}{{ feature.title }}{% endblock %}
+{% block page_eyebrow %}Feature{% endblock %}
+{% block page_title %}{{ feature.title }}{% endblock %}
+{% block page_subtitle %}{{ feature.summary }}{% endblock %}
+{% block page_actions %}
+  <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('main.dashboard') }}#features">Back to features</a>
+  <a class="btn btn-sm btn-brand" href="{{ url_for('main.' + feature.link[0]) }}">{{ feature.link[1] }}</a>
+{% endblock %}
+
+{% block content %}
+<section class="panel reveal-3d">
+  <div class="panel-header">
+    <div>
+      <h3 class="panel-title">{{ feature.title }}</h3>
+      <p class="panel-subtitle">{{ feature.summary }}</p>
+    </div>
+    <span class="badge status-badge text-bg-light">{{ feature.tag }}</span>
+  </div>
+  <div class="row g-3">
+    <div class="col-lg-7">
+      <div class="model-3d-slot mb-3" style="height:320px;">
+        <canvas id="featureHero3d" data-feature="{{ slug }}" aria-label="{{ feature.title }} 3D model" role="img" style="height:320px;"></canvas>
+        <div class="model-label">{{ feature.title }} · 3D view</div>
+      </div>
+    </div>
+    <div class="col-lg-5">
+      <div class="mini-stat mb-3">
+        <div class="label">Feature</div>
+        <div class="value" style="font-size:1rem;">{{ feature.title }}</div>
+      </div>
+      <div class="mini-stat mb-3">
+        <div class="label">Category</div>
+        <div class="value" style="font-size:1rem;">{{ feature.tag }}</div>
+      </div>
+      <div class="info-callout">
+        <strong>Project note.</strong>
+        This feature is part of the ModelSentinel workflow and is connected to the dashboard, analysis, and audit flow.
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="panel mt-3 reveal-3d">
+  <div class="panel-header">
+    <div>
+      <h3 class="panel-title">What this feature does</h3>
+      <p class="panel-subtitle">Key points for this capability.</p>
+    </div>
+  </div>
+  <div class="workflow-grid">
+    {% for point in feature.points %}
+    <div class="workflow-step reveal-3d">
+      <span>0{{ loop.index }}</span>
+      <strong>{{ feature.title }}</strong>
+      <p>{{ point }}</p>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="panel mt-3 reveal-3d">
+  <div class="panel-header">
+    <div>
+      <h3 class="panel-title">All features</h3>
+      <p class="panel-subtitle">Open each feature page one by one.</p>
+    </div>
+  </div>
+  <div class="feature-scroll">
+    {% for key, item in feature_pages.items() %}
+    <a class="feature-3d-card reveal-3d" href="{{ url_for('main.feature_detail', slug=key) }}" style="text-decoration:none; color:inherit; display:block;">
+      <div class="feature-3d-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3 4 7l8 4 8-4-8-4Z"/><path d="m4 12 8 4 8-4"/><path d="m4 17 8 4 8-4"/></svg></div>
+      <h4>{{ item.title }}</h4>
+      <p>{{ item.summary }}</p>
+      <span class="feature-3d-tag">{{ item.tag }}</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

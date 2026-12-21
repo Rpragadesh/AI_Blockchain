@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% block title %}Audit {{ audit_id }}{% endblock %}
+{% block page_eyebrow %}Audit record{% endblock %}
+{% block page_title %}Audit {{ report.audit_id }}{% endblock %}
+{% block page_subtitle %}{{ report.candidate.display_name }} · {{ report.created_at|datetime }}{% endblock %}
+{% block page_actions %}
+  <form method="post" action="{{ url_for('main.analyze') }}" class="d-inline" data-loading>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="candidate_id" value="{{ report.candidate.candidate_id }}">
+    <button class="btn btn-sm btn-brand" type="submit">Re-run analysis</button>
+  </form>
+  <div class="dropdown">
+    <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Export</button>
+    <ul class="dropdown-menu dropdown-menu-end">
+      <li><a class="dropdown-item" href="{{ url_for('main.export_audit', audit_id=audit_id, format_name='json') }}">Download JSON</a></li>
+      <li><a class="dropdown-item" href="{{ url_for('main.export_audit', audit_id=audit_id, format_name='csv') }}">Download CSV</a></li>
+      <li><a class="dropdown-item" href="{{ url_for('main.export_audit', audit_id=audit_id, format_name='pdf') }}">Download PDF</a></li>
+    </ul>
+  </div>
+  <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('main.audits') }}">All audits</a>
+  <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('main.comparison', audit_id=audit_id) }}">Open comparison</a>
+{% endblock %}
+
+{% block content %}
+{% set assessment = report.final_assessment %}
+{% set chain = report.blockchain_verification %}
+<section class="assessment-banner assessment-{{ assessment.assessment }}">
+  <div class="assessment-main">
+    <span class="badge status-badge text-bg-{{ assessment.assessment|assessment_class }}">{{ assessment.assessment|assessment_label }}</span>
+    <h2>{{ assessment.headline }}</h2>
+    <p>{{ assessment.explanation }}</p>
+  </div>
+  <div class="assessment-side">
+    <div class="assessment-score">
+      <span>{{ '%.2f'|format(report.fingerprint_comparison.agreement.agreement_percentage) }}%</span>
+      <small>prediction agreement</small>
+    </div>
+  </div>
+</section>
+
+<section class="row g-3 mt-1">
+  <div class="col-xl-8">
+    <div class="panel h-100">
+      <div class="panel-header">
+        <div>
+          <h3 class="panel-title">Report summary</h3>
+          <p class="panel-subtitle">Full details, probability shifts, and canonical documents are in the comparison view.</p>
+        </div>
+      </div>
+      <ul class="detail-list">
+        <li><span>Model ID</span><strong><code>{{ report.model_id }}</code></strong></li>
+        <li><span>Candidate</span><strong>{{ report.candidate.display_name }} ({{ report.candidate.candidate_id }})</strong></li>
+        <li><span>Candidate kind</span><strong>{{ report.candidate.kind|status_label }}</strong></li>
+        <li><span>Baseline fingerprint</span><strong class="hash-break">{{ report.baseline.fingerprint_hash }}</strong></li>
+        <li><span>Candidate fingerprint</span><strong class="hash-break">{{ report.candidate.fingerprint_hash }}</strong></li>
+        <li><span>Prediction agreement</span><strong>{{ '%.2f'|format(report.fingerprint_comparison.agreement.agreement_percentage) }}% ({{ report.fingerprint_comparison.agreement.n_mismatches }} mismatches)</strong></li>
+        <li><span>Mean probability shift</span><strong>{{ report.fingerprint_comparison.probability_divergence.mean_total_variation if report.fingerprint_comparison.probability_divergence.available else 'Unavailable' }}</strong></li>
+        <li><span>Blockchain verification</span><strong>{{ chain.status|status_label }}</strong></li>
+        <li><span>Registration transaction</span><strong class="hash-break">{{ chain.transaction_hash or 'Not available' }}</strong></li>
+        <li><span>Report file</span><strong><code>{{ report.report_path }}</code></strong></li>
+      </ul>
+    </div>
+  </div>
+  <div class="col-xl-4">
+    <div class="panel h-100">
+      <div class="panel-header"><div><h3 class="panel-title">Exports</h3><p class="panel-subtitle">Machine-readable and printable.</p></div></div>
+      <div class="d-grid gap-2">
+        <a class="btn btn-outline-secondary" href="{{ url_for('main.export_audit', audit_id=audit_id, format_name='json') }}">Download JSON report</a>
+        <a class="btn btn-outline-secondary" href="{{ url_for('main.export_audit', audit_id=audit_id, format_name='csv') }}">Download CSV summary</a>
+        <a class="btn btn-outline-secondary" href="{{ url_for('main.export_audit', audit_id=audit_id, format_name='pdf') }}">Download PDF report</a>
+      </div>
+      <hr class="my-3">
+      <div class="info-callout">
+        Local audit history is supplementary. The on-chain hash anchor is the
+        independent integrity reference for the registered baseline fingerprint.
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="panel mt-3">
+  <div class="panel-header">
+    <div>
+      <h3 class="panel-title">Detected rules</h3>
+      <p class="panel-subtitle">{{ report.fingerprint_comparison.anomaly_count }} behavioral rule violation(s).</p>
+    </div>
+    <span class="badge status-badge text-bg-{{ report.fingerprint_comparison.max_severity|status_class }}">{{ report.fingerprint_comparison.max_severity|status_label }}</span>
+  </div>
+  <div class="table-responsive">
+    <table class="table table-modern mb-0">
+      <thead><tr><th>Rule</th><th>Severity</th><th>Message</th></tr></thead>
+      <tbody>
+        {% for anomaly in report.fingerprint_comparison.anomalies %}
+        <tr>
+          <td><code>{{ anomaly.code }}</code></td>
+          <td><span class="badge status-badge text-bg-{{ anomaly.severity|status_class }}">{{ anomaly.severity|status_label }}</span></td>
+          <td class="small">{{ anomaly.message }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="panel mt-3">
+  <div class="panel-header">
+    <div>
+      <h3 class="panel-title">Limitations recorded with this report</h3>
+      <p class="panel-subtitle">The report intentionally distinguishes evidence from proof.</p>
+    </div>
+  </div>
+  <ul class="limitation-list">
+    {% for item in report.scope_and_limitations %}<li>{{ item }}</li>{% endfor %}
+  </ul>
+</section>
+{% endblock %}
