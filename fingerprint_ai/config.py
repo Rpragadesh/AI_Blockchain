@@ -150,7 +150,12 @@ def load_settings() -> Settings:
     A fresh object is intentional: tests and command-line tools can point the
     application at isolated temporary directories through environment vars.
     """
-    data_dir = _resolve_path(os.getenv("FINGERPRINT_DATA_DIR"), PROJECT_ROOT / "data")
+    default_data = PROJECT_ROOT / "data"
+    # Vercel/serverless deployments have a read-only project filesystem.
+    # Use /tmp for runtime data unless the user explicitly configured a path.
+    if os.getenv("VERCEL") and not os.getenv("FINGERPRINT_DATA_DIR"):
+        default_data = Path("/tmp/modelsentinel-data")
+    data_dir = _resolve_path(os.getenv("FINGERPRINT_DATA_DIR"), default_data)
     blockchain_dir = PROJECT_ROOT / "blockchain"
     deployment_file = _resolve_path(
         os.getenv("CONTRACT_DEPLOYMENT_FILE"),
