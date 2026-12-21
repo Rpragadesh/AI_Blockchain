@@ -17,8 +17,8 @@ _startup_error = None
 try:
     from webapp import create_app
 
-    # Skip heavy bootstrap on serverless cold start; UI can still load.
-    app = create_app(initialize=False)
+    # Initialize demo data on serverless cold start (stored in /tmp).
+    app = create_app(initialize=True)
 except Exception:
     _startup_error = traceback.format_exc()
 

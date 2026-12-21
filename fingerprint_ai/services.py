@@ -112,6 +112,17 @@ def ensure_bootstrap(
         loaded = load_baseline(settings)
         generate_sample_candidates(settings, reference, loaded.estimator)
 
+    # Seed a couple of demo audit records when none exist (useful for fresh/serverless deploys).
+    try:
+        if not audit.list_audits(settings, limit=1):
+            for candidate in list_candidates(settings)[:2]:
+                try:
+                    analyze_candidate(settings, candidate["candidate_id"], verify_on_chain=False)
+                except Exception:
+                    logger.warning("Could not seed demo audit for %s", candidate.get("candidate_id"))
+    except Exception:
+        logger.warning("Could not seed demo audit records")
+
     return baseline_status(settings)
 
 
