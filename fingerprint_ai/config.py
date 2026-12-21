@@ -157,9 +157,12 @@ def load_settings() -> Settings:
         default_data = Path("/tmp/modelsentinel-data")
     data_dir = _resolve_path(os.getenv("FINGERPRINT_DATA_DIR"), default_data)
     blockchain_dir = PROJECT_ROOT / "blockchain"
+    default_deployment_file = blockchain_dir / "deployments" / "localhost.json"
+    if os.getenv("VERCEL") and not os.getenv("CONTRACT_DEPLOYMENT_FILE"):
+        default_deployment_file = data_dir / "blockchain" / "localhost.json"
     deployment_file = _resolve_path(
         os.getenv("CONTRACT_DEPLOYMENT_FILE"),
-        blockchain_dir / "deployments" / "localhost.json",
+        default_deployment_file,
     )
     artifact_file = _resolve_path(
         os.getenv("CONTRACT_ARTIFACT_FILE"),
