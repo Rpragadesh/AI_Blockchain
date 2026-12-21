@@ -26,8 +26,11 @@ def configure_logging(debug: bool) -> None:
     )
 
 
+# WSGI entrypoint for production servers (gunicorn/render/etc.)
+app = create_app()
+
+
 def main() -> int:
-    app = create_app()
     settings = app.config["SETTINGS"]
     configure_logging(settings.flask_debug)
 
