@@ -1,4 +1,5 @@
-from webapp import create_app
+﻿from webapp import create_app
 
 # Vercel Python runtime looks for a module-level `app` (Flask) entrypoint.
-app = create_app()
+# Skip heavy bootstrap on serverless cold start; the UI can still load.
+app = create_app(initialize=False)
